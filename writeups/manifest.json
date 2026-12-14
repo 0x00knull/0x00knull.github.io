@@ -1,0 +1,48 @@
+[
+  {
+    "edition": "2026",
+    "slug": "aoc-2026-day-00-snow-trail",
+    "title": "Snow Trail",
+    "platform": "thm",
+    "category": "advent",
+    "difficulty": "medium",
+    "os": "windows",
+    "ip": "",
+    "date": "Dec 2, 2026",
+    "timestamp": 1796169600000,
+    "tags": [
+      "TryHackMe",
+      "Advent of Cyber 2026",
+      "Digital Forensics",
+      "Incident Response",
+      "Cybersecurity"
+    ],
+    "summary": "A screenshot-backed walkthrough of the Snow Trail room, covering device selection, evidence recovery, network-log review, QR-code phishing, and IoT containment.",
+    "image": "writeups/images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png",
+    "url": "writeups/aoc-2026-day-00-snow-trail.html",
+    "publishedAt": 1796571704212
+  },
+  {
+    "edition": "",
+    "slug": "forest",
+    "title": "Forest - Active Directory Exploitation",
+    "platform": "htb",
+    "category": "machine",
+    "difficulty": "hard",
+    "os": "windows",
+    "ip": "10.10.10.161",
+    "date": "Mar 15, 2026",
+    "timestamp": 1773532800000,
+    "tags": [
+      "ActiveDirectory",
+      "Kerberos",
+      "AS-REPRoasting",
+      "BloodHound",
+      "DCSync"
+    ],
+    "summary": "A technical security assessment and attack chain breakdown of Forest, a Windows Active Directory domain controller on Hack The Box. Demonstrates AS-REP Roasting, BloodHound access control analysis, and DCSync rights exploitation.",
+    "image": "Forest.png",
+    "url": "writeups/forest.html",
+    "publishedAt": 1796275861230
+  }
+]

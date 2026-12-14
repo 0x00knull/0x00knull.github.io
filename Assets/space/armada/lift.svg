@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="176" viewBox="0 0 200 88">
+  <defs>
+    <linearGradient id="hull" x2=".17" y2="1">
+      <stop stop-color="#ccdded"/><stop offset=".19" stop-color="#748ba1"/><stop offset=".55" stop-color="#445871"/><stop offset=".57" stop-color="#152b44"/><stop offset="1" stop-color="#050d1d"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".65" y2="1">
+      <stop stop-color="#d5f8ff"/><stop offset=".3" stop-color="#61b5d2"/><stop offset=".45" stop-color="#124360"/><stop offset="1" stop-color="#081426"/>
+    </linearGradient>
+    <g id="pod">
+      <path d="M10 1H67L89 10 83 16 64 22H10L3 17V7Z" fill="url(#hull)"/>
+      <path d="M11 3H65L73 7H13Z" fill="#a2b0ba"/>
+      <path d="M13 6H29L37 15 17 14Z" fill="#34546f"/>
+      <path d="M17 19H67" stroke="#56657c" stroke-width="1.5"/>
+      <path d="M5 6V18" stroke="#84f8ff" stroke-width="4"/>
+      <path d="M47 4H58L66 17 54 19Z" fill="#d8a060"/>
+      <path d="M10 1H62" stroke="#def1ff" stroke-width="1.8"/>
+    </g>
+    <pattern id="ribs" patternUnits="userSpaceOnUse" width="13" height="28">
+      <rect x="1" y="1" width="10" height="26" fill="url(#hull)" rx="1"/>
+      <path d="M2 3H11M4 17H9" stroke="#89cbe3" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#172438" d="M21 20 8 5H27L76 25 112 17 144 26 147 64 79 75 23 65Z"/>
+  <use href="#pod" x="23" y="5"/>
+  <path d="M12 41 43 24 89 19 153 22 178 32 196 47 184 60 149 65 39 61 13 56Z" fill="url(#hull)"/>
+  <path d="M19 39 56 28 150 23 175 34 158 41 45 44Z" fill="#c5d6e2"/>
+  <path d="M26 38 58 30 87 28 72 41Z" fill="#68829a"/>
+  <path d="M8 41H85V61H19L8 54Z" fill="#263848"/>
+  <path d="M9 42V55" stroke="#60d9fa" stroke-width="6"/>
+  <path d="M87 36H149V61H87Z" fill="#0a1625"/>
+  <path d="M84 30H149L145 58H84Z" fill="url(#ribs)"/>
+  <path d="M152 27 170 32 188 45 151 40Z" fill="url(#glass)"/>
+  <path d="M150 41 188 46 195 50 171 57 149 57Z" fill="#294157"/>
+  <path d="M153 44 186 48" stroke="#99e7f5" stroke-width="2"/>
+  <path d="M68 38 111 39 71 71 38 68 57 52Z" fill="url(#hull)"/>
+  <path d="M50 60 71 40H91L67 57Z" fill="#d7e1e6"/>
+  <use href="#pod" transform="translate(8 57) scale(1.11 1.18)"/>
+</svg>

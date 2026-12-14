@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="143" viewBox="0 0 143 143">
+  <defs>
+    <pattern id="a" width="13" height="13" patternUnits="userSpaceOnUse">
+      <path stroke="#fff" stroke-width=".9" stroke-dasharray="1 6 1 3 1 4 2 3 1 1 1 5 1 2 1 3"
+        d="M0 0h13v1H0v1h13v1H0v1h13v1H0v1h13v1H0v1h13v1H0v1h13v1H0v1h13"/>
+    </pattern>
+    <pattern id="b" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path stroke="#000" stroke-width=".8" stroke-dasharray="2 4 1 2 1 3 2 1 1 6 1 3 1 4"
+        d="M0 0v11h1V0h1v11h1V0h1v11h1V0h1v11h1V0h1v11h1V0h1v11h1V0"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h143v143H0z" fill="url(#a)" opacity=".55"/>
+  <path d="M0 0h143v143H0z" fill="url(#b)" opacity=".73"/>
+</svg>

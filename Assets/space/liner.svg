@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120">
+  <defs>
+    <linearGradient id="porcelain" x2="0" y2="1">
+      <stop stop-color="#fff3d6"/><stop offset=".22" stop-color="#bdc5c1"/><stop offset=".62" stop-color="#68909e"/>
+      <stop offset=".64" stop-color="#2a4659"/><stop offset=".96" stop-color="#152531"/>
+    </linearGradient>
+    <linearGradient id="orb" x2=".6" y2="1">
+      <stop stop-color="#82c0d2"/><stop offset=".58" stop-color="#214455"/><stop offset="1" stop-color="#101d29"/>
+    </linearGradient>
+    <pattern id="cabins" width="19" height="5" patternUnits="userSpaceOnUse">
+      <rect width="19" height="5" fill="#162838"/>
+      <path d="M0 2.5h6m3 0h2m3 0h3" stroke="#ffc16f" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <path d="m106 46 71-40h30l-29 40Zm49 30-49 38h-23l28-46Z" fill="#355266"/>
+  <path d="M14 46Q41 31 128 44L263 39Q314 26 347 36L459 63 477 72Q391 96 214 88L83 82 21 68Z" fill="url(#porcelain)"/>
+  <path d="M31 42h32L12 4h33l91 43-19 12-76-4Z" fill="url(#porcelain)"/>
+  <path d="M23 8h21l69 33-23-3Z" fill="#a46541"/>
+  <path d="M40 43q74 3 106 12l140-8 31-9 39 2 100 24-19 3-128-13-111 7-67 1Z" fill="url(#orb)"/>
+  <path d="M366 43q65 12 88 24l-38-1-44-14Z" fill="#121d28"/>
+  <path d="M104 49h181v5H104Zm32 8h168v5H136Z" fill="url(#cabins)"/>
+  <path d="M158 69Q273 47 411 64L315 73 181 74Z" fill="#abb7b4"/>
+  <path d="M202 76 365 69 289 79Z" fill="#a8744d"/>
+  <path d="M430 74q-69 22-261 15L90 80l139 1Z" fill="#101e2b"/>
+  <path d="m73 55-44 9-20 13 64 2 175-11-114-4Z" fill="url(#porcelain)"/>
+  <path d="M10 77h66m234 8h24m89-13h9" stroke="#cfe6e6" stroke-width="2"/>
+  <path d="m64 82 18 12 95-21-94 6Zm130-41 49-19 26 1-19 17Z" fill="#364e5d"/>
+  <path d="M12 48h29l10 10-5 14-34-4Z" fill="#1a2b36"/>
+  <path d="M14 49v18m-3 10h17" stroke="#adedff" stroke-width="4"/>
+</svg>

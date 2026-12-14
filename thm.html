@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THM Archives | Red Team Ops</title>
+    
+    <link rel="icon" href="Assets/knull-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advent-calendar.css?v=multi-filters">
+    <link rel="stylesheet" href="css/thm-rooms.css?v=edition-sections">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="thm-page">
+    <nav class="navbar">
+        <div class="logo"><img src="Assets/knull-logo.png" alt="" class="logo-mark"></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="writeups.html" class="active">Write-Ups</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <section class="htb-archive">
+        <div class="container">
+            
+            <div class="archive-header">
+                <p class="sec-kicker">TryHackMe</p>
+                <h1>Write-ups</h1>
+            </div>
+
+            <nav class="thm-switch" aria-label="Writeup collection">
+                <a href="#rooms" aria-current="page">Rooms</a>
+                <a href="#advent-of-cyber">Advent of Cyber</a>
+            </nav>
+
+            <section id="aoc-editions" aria-label="Advent of Cyber editions" hidden></section>
+            <section id="aoc-year" aria-labelledby="aoc-heading" hidden>
+                <a class="aoc-back" href="#advent-of-cyber" aria-label="Back to Advent of Cyber editions"><span aria-hidden="true">←</span> Back</a>
+                <div class="aoc-heading-row">
+                    <h2 id="aoc-heading" tabindex="-1"></h2>
+                    <a class="aoc-source"></a>
+                    <dl class="archive-counts" aria-live="polite" aria-atomic="true">
+                        <div><dt>Total writeups</dt><dd id="aoc-total">0</dd></div>
+                        <div><dt>Showing</dt><dd id="aoc-showing">0</dd></div>
+                    </dl>
+                </div>
+                <form class="aoc-filters" role="search" aria-label="Filter Advent writeups">
+                    <label>Search<input type="search" name="query" placeholder="Search by day, title, or tag"></label>
+                    <div class="aoc-tag-field">
+                        <span id="aoc-tag-label">Tags</span>
+                        <details class="aoc-tag-picker" data-filter="tag" data-all="All tags" name="advent-filters">
+                            <summary aria-labelledby="aoc-tag-label aoc-tag-value"><span id="aoc-tag-value">All tags</span></summary>
+                            <div class="aoc-tag-menu">
+                                <input type="search" id="aoc-tag-search" aria-label="Find a tag" placeholder="Find a tag…">
+                                <div class="aoc-tag-options" role="group" aria-labelledby="aoc-tag-label"></div>
+                                <p class="aoc-tag-empty" hidden>No matching tags.</p>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="aoc-tag-field">
+                        <span id="aoc-difficulty-label">Difficulty</span>
+                        <details class="aoc-tag-picker" data-filter="difficulty" data-all="All difficulties" name="advent-filters">
+                            <summary aria-labelledby="aoc-difficulty-label aoc-difficulty-value"><span id="aoc-difficulty-value">All difficulties</span></summary>
+                            <div class="aoc-tag-menu">
+                                <div class="aoc-tag-options" role="group" aria-labelledby="aoc-difficulty-label"></div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="aoc-tag-field">
+                        <span id="aoc-os-label">OS</span>
+                        <details class="aoc-tag-picker" data-filter="os" data-all="All OS" name="advent-filters">
+                            <summary aria-labelledby="aoc-os-label aoc-os-value"><span id="aoc-os-value">All OS</span></summary>
+                            <div class="aoc-tag-menu">
+                                <div class="aoc-tag-options" role="group" aria-labelledby="aoc-os-label"></div>
+                            </div>
+                        </details>
+                    </div>
+                </form>
+                <p class="aoc-results" role="status"></p>
+                <div class="aoc-days writeup-grid"></div>
+            </section>
+
+            <section id="thm-rooms" class="archive-directory" aria-labelledby="room-directory-title">
+                <div class="room-directory-heading">
+                    <h2 id="room-directory-title">Room directory</h2>
+                    <dl class="archive-counts" aria-live="polite" aria-atomic="true">
+                        <div><dt>Total writeups</dt><dd id="room-total">0</dd></div>
+                        <div><dt>Showing</dt><dd id="count-display">0</dd></div>
+                    </dl>
+                </div>
+                <div class="room-toolbar" role="search" aria-label="Search and filter rooms">
+                    <label class="room-search">
+                        <span class="room-magnifier" aria-hidden="true"></span>
+                        <input type="search" id="searchInput" aria-label="Search rooms" placeholder="Search rooms…">
+                    </label>
+                    <div class="custom-dropdown" id="dd-tags">
+                        <button class="room-filter" type="button" onclick="toggleDD('dd-tags')" aria-expanded="false" aria-controls="room-tags-options">
+                            <span class="dd-text">Tags</span><span class="room-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown-content" id="room-tags-options">
+                            <input class="room-tag-search" type="search" id="tag-search" aria-label="Find a tag" placeholder="Find a tag…" oninput="filterList('tag-search','list-tags')">
+                            <div class="checkbox-list" id="list-tags"></div>
+                        </div>
+                    </div>
+                    <div class="custom-dropdown" id="dd-os">
+                        <button class="room-filter" type="button" onclick="toggleDD('dd-os')" aria-expanded="false" aria-controls="room-os-options">
+                            <span class="dd-text">OS</span><span class="room-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown-content" id="room-os-options">
+                            <div class="checkbox-list" id="list-os"></div>
+                        </div>
+                    </div>
+                    <div class="custom-dropdown" id="dd-diff">
+                        <button class="room-filter" type="button" onclick="toggleDD('dd-diff')" aria-expanded="false" aria-controls="room-diff-options">
+                            <span class="dd-text">Difficulty</span><span class="room-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown-content" id="room-diff-options">
+                            <div class="checkbox-list" id="list-diff"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="writeupGrid" class="writeup-grid" data-page="thm"></div>
+                <svg class="room-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+                    <symbol id="room-os-network" viewBox="0 0 24 24">
+                        <rect x="8" y="2.5" width="8" height="6" rx="1.2"/>
+                        <path d="M12 8.5v4m-7 3v-3h14v3"/>
+                        <rect x="1.5" y="15.5" width="7" height="5.5" rx="1.2"/>
+                        <rect x="15.5" y="15.5" width="7" height="5.5" rx="1.2"/>
+                    </symbol>
+                    <symbol id="room-os-other" viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/>
+                    </symbol>
+                    <symbol id="room-book" viewBox="0 0 24 24">
+                        <path d="M12 6c-3-2-6-2.4-10-1v14c4-1.4 7-1 10 1 3-2 6-2.4 10-1V5c-4-1.4-7-1-10 1Zm0 0v14"/>
+                    </symbol>
+                </svg>
+                <template id="room-record-template">
+                    <article class="room-record">
+                        <header class="room-identity">
+                            <h3></h3>
+                            <div class="room-art" aria-hidden="true"><span class="room-mark"></span></div>
+                        </header>
+                        <dl class="room-specs">
+                            <div><dt>OS</dt><dd class="room-platform">
+                                <svg class="room-icon" aria-hidden="true"><use></use></svg><span></span>
+                            </dd></div>
+                            <div><dt>Difficulty</dt><dd class="room-difficulty"></dd></div>
+                        </dl>
+                        <ul class="room-tags tags-row" aria-label="Tags"></ul>
+                        <a class="room-action"><svg class="room-icon" aria-hidden="true"><use href="#room-book"></use></svg><span>Read writeup</span><span class="room-arrow" aria-hidden="true">→</span></a>
+                    </article>
+                </template>
+                <div id="noResults" class="room-empty" hidden>
+                    <h3>No matching rooms</h3>
+                    <button id="reset-room-filters" type="button">Clear search and filters</button>
+                </div>
+                <noscript><p>Enable JavaScript to browse and filter room writeups.</p></noscript>
+            </section>
+        </div>
+    </section>
+
+    <template id="archive-meter">
+        <svg class="room-gauge" viewBox="0 0 24 18" aria-hidden="true">
+            <path class="gauge-track" d="M3 14a9 9 0 0 1 18 0"/>
+            <path class="gauge-value" pathLength="100" d="M3 14a9 9 0 0 1 18 0"/>
+            <path class="gauge-needle" d="M12 14V8"/>
+            <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
+        </svg><span></span>
+    </template>
+    <footer></footer>
+
+    <script src="js/catalog.js"></script>
+    <script src="js/catalog-archive.js?v=edition-sections"></script>
+    <script src="js/archive-cards.js?v=recent-platform"></script>
+    <script src="js/thm-rooms.js?v=archive-layout"></script>
+    <script src="js/advent-archive.js?v=recent-platform"></script>
+    <script src="js/main.js?v=archive-layout"></script>
+</body>
+</html>

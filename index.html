@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thejus K | Red Team Operator</title>
+
+    <link rel="icon" href="Assets/knull-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/thm-rooms.css?v=recent-platform">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><img src="Assets/knull-logo.png" alt="" class="logo-mark"></div>
+        <ul class="nav-links">
+            <li><a href="#" class="active" aria-current="page">Home</a></li>
+            <li><a href="writeups.html">Write-Ups</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <h1>Thejus <em>K</em></h1>
+                <p class="hero-split"><span class="typing-effect">Red Team Operator.</span><span class="typing-cursor">|</span></p>
+                <p class="hero-tag">
+                    I test how far an account can reach across networks and web applications, and document the controls that would limit that access.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn primary-btn"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+                    <a href="projects.html" class="btn secondary-btn"><i class="fa-solid fa-folder-open"></i> Projects</a>
+                </div>
+            </div>
+
+            <aside class="hero-terminal-wrap" aria-label="Attack simulation terminal">
+                <div class="terminal-chrome">
+                    <div class="terminal-chrome-top">
+                        <div class="tc-dots">
+                            <span class="tc-dot tc-red"></span>
+                            <span class="tc-dot tc-yellow"></span>
+                            <span class="tc-dot tc-green"></span>
+                        </div>
+                        <span class="tc-title">0x00knull@cypher : ~</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-output"></div>
+                </div>
+            </aside>
+        </div>
+    </header>
+
+    <section id="about" class="page-section">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-copy">
+                    <h2 class="sec-title">About <em>me</em></h2>
+                    <p>I am <strong>Thejus K</strong>, an offensive security specialist with expertise in <strong>penetration testing</strong>, <strong>enterprise adversary simulation</strong>, and <strong>vulnerability analysis</strong>. By methodically assessing enterprise attack surfaces against modern adversary tradecraft, I help organizations identify defensive gaps and implement resilient remediation strategies.</p>
+                    <!-- <a href="resume.pdf" target="_blank" rel="noopener" class="btn primary-btn"><i class="fa-solid fa-file-pdf"></i> Resume</a> -->
+                </div>
+                <section class="experience" aria-labelledby="experience-heading">
+                    <h3 id="experience-heading">Work experience</h3>
+                    <div class="experience-card">
+                        <a class="experience-company" href="https://www.v1olet.co.uk/" target="_blank" rel="noopener noreferrer">
+                            <span>v1olet Security Ltd</span>
+                            <img src="Assets/v1icon.webp" alt="" width="82" height="38">
+                        </a>
+                        <h4>Red Team Operator &amp; Penetration Tester</h4>
+                        <p class="experience-tenure">
+                            <span>Contractor</span>
+                            <span><time datetime="2026-10-28">28 October 2026</time> – present</span>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section id="arsenal" class="page-section">
+        <div class="container">
+            <h2 class="sec-title"><em>Certificates</em></h2>
+            <p class="sec-lead">My certifications cover penetration testing, network security, and security operations.</p>
+
+            <!-- VERIFIED CREDENTIAL DECK — RED TEAM SMARTCARD PASSES -->
+            <div class="cert-deck reveal">
+
+                <!-- 01: CEH v13 SMARTCARD PASS -->
+                <div class="cert-card cert-pass">
+                    <!-- Lanyard clip slot -->
+                    <div class="pass-slot"></div>
+
+                    <!-- Pass Top: Issuer & Classification -->
+                    <div class="pass-header">
+                        <span class="pass-issuer"><i class="fa-solid fa-shield-halved"></i> EC-COUNCIL</span>
+                    </div>
+
+                    <!-- Pass Microchip & Contactless Waves -->
+                    <div class="pass-chip-row">
+                        <div class="smart-chip">
+                            <span class="chip-trace-h"></span>
+                            <span class="chip-trace-v"></span>
+                            <span class="chip-core"></span>
+                        </div>
+                        <div class="pass-rfid">
+                            <svg viewBox="0 0 24 24" class="rfid-svg">
+                                <path d="M7 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M10 8a6 6 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M13 10a3 3 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="pass-monogram">CEH</span>
+                    </div>
+
+                    <!-- Pass Identity -->
+                    <div class="pass-id-block">
+                        <h3 class="pass-title">CEH v13</h3>
+                        <p class="pass-desc">Certified Ethical Hacker</p>
+                    </div>
+
+                    <!-- Laser Barcode -->
+                    <div class="pass-barcode-wrap">
+                        <div class="pass-barcode"></div>
+                    </div>
+
+                    <!-- Tactile Scan Action -->
+                    <button class="cert-view-btn pass-action" data-cert="CEH v13" data-issuer="EC-Council" data-img="Assets/Certs/CEH.png">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>VIEW CREDENTIAL</span>
+                        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                    </button>
+                </div>
+
+                <!-- 02: CNSP SMARTCARD PASS -->
+                <div class="cert-card cert-pass">
+                    <div class="pass-slot"></div>
+
+                    <div class="pass-header">
+                        <span class="pass-issuer"><i class="fa-solid fa-shield-halved"></i> SECOPS GROUP</span>
+                    </div>
+
+                    <div class="pass-chip-row">
+                        <div class="smart-chip">
+                            <span class="chip-trace-h"></span>
+                            <span class="chip-trace-v"></span>
+                            <span class="chip-core"></span>
+                        </div>
+                        <div class="pass-rfid">
+                            <svg viewBox="0 0 24 24" class="rfid-svg">
+                                <path d="M7 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M10 8a6 6 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M13 10a3 3 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="pass-monogram">CNSP</span>
+                    </div>
+
+                    <div class="pass-id-block">
+                        <h3 class="pass-title">CNSP</h3>
+                        <p class="pass-desc">Certified Network Security Practitioner</p>
+                    </div>
+
+                    <div class="pass-barcode-wrap">
+                        <div class="pass-barcode"></div>
+                    </div>
+
+                    <button class="cert-view-btn pass-action" data-cert="CNSP" data-issuer="SecOps Group" data-img="Assets/Certs/CNSP.png">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>VIEW CREDENTIAL</span>
+                        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                    </button>
+                </div>
+
+                <!-- 03: CSA SMARTCARD PASS -->
+                <div class="cert-card cert-pass">
+                    <div class="pass-slot"></div>
+
+                    <div class="pass-header">
+                        <span class="pass-issuer"><i class="fa-solid fa-shield-halved"></i> EC-COUNCIL</span>
+                    </div>
+
+                    <div class="pass-chip-row">
+                        <div class="smart-chip">
+                            <span class="chip-trace-h"></span>
+                            <span class="chip-trace-v"></span>
+                            <span class="chip-core"></span>
+                        </div>
+                        <div class="pass-rfid">
+                            <svg viewBox="0 0 24 24" class="rfid-svg">
+                                <path d="M7 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M10 8a6 6 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M13 10a3 3 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="pass-monogram">CSA</span>
+                    </div>
+
+                    <div class="pass-id-block">
+                        <h3 class="pass-title">CSA</h3>
+                        <p class="pass-desc">Certified SOC Analyst</p>
+                    </div>
+
+                    <div class="pass-barcode-wrap">
+                        <div class="pass-barcode"></div>
+                    </div>
+
+                    <button class="cert-view-btn pass-action" data-cert="CSA" data-issuer="EC-Council" data-img="Assets/Certs/CSA.png">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>VIEW CREDENTIAL</span>
+                        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- SKILLS GRID -->
+            <h2 class="sec-title sub-section-label" id="skills"><em>Skills</em></h2>
+            <div class="skills-grid">
+
+                <div class="skill-card reveal" style="--reveal-delay: 0ms">
+                    <div class="skill-top">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <h3 class="skill-title">Network Penetration Testing</h3>
+                    <p class="skill-desc">
+                        Structured evaluation of internal and external network infrastructure, from service discovery through to the exploitation of misconfigurations and abuse of excessive privileges. Active Directory attack path analysis identifies how an adversary could escalate access and compromise the domain.
+                    </p>
+
+                </div>
+
+                <div class="skill-card reveal" style="--reveal-delay: 120ms">
+                    <div class="skill-top">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-bug" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <h3 class="skill-title">Web Application Penetration Testing</h3>
+                    <p class="skill-desc">
+                        Comprehensive security assessments of web applications and APIs, aligned with the OWASP Top 10 and OWASP API Security Top 10. Each finding is validated with demonstrated impact and paired with clear, actionable remediation guidance.
+                    </p>
+
+                </div>
+
+                <div class="skill-card reveal" style="--reveal-delay: 240ms">
+                    <div class="skill-top">
+                        <div class="skill-icon-box">
+                            <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <h3 class="skill-title">Red Teaming</h3>
+                    <p class="skill-desc">
+                        I design objective-driven adversary simulations that emulate the tactics and techniques of relevant threat actors. My reporting maps each action to the engagement objective, highlights detection and response gaps, and provides actionable recommendations to strengthen defensive coverage.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TOOLING SECTION -->
+            <h2 class="sec-title sub-section-label" id="tooling"><em>Tooling</em></h2>
+            <div class="tool-arsenal-box reveal">
+                <ul class="tool-list" aria-labelledby="tooling">
+                    <li><a href="https://github.com/BishopFox/sliver" target="_blank" rel="noopener noreferrer" aria-description="Cross-platform command-and-control framework for adversary emulation."><span class="tool-icon" aria-hidden="true"><img src="Assets/silverc2.png" alt=""></span>Sliver</a></li>
+                    <li><a href="https://www.cobaltstrike.com/product/features" target="_blank" rel="noopener noreferrer" aria-description="Commercial adversary simulation platform built around the Beacon agent."><span class="tool-icon" aria-hidden="true"><img src="Assets/CobaltStrike.jpg" alt=""></span>Cobalt Strike</a></li>
+                    <li><a href="https://www.metasploit.com/" target="_blank" rel="noopener noreferrer" aria-description="Modular penetration testing framework for validating vulnerabilities and assessing their impact."><span class="tool-icon" aria-hidden="true"><img src="Assets/metasploit.svg" alt=""></span>Metasploit Framework</a></li>
+                    <li><a href="https://github.com/gentilkiwi/mimikatz" target="_blank" rel="noopener noreferrer" aria-description="Windows security research tool for examining logon credentials and Kerberos tickets."><span class="tool-icon" aria-hidden="true"><img src="Assets/mimikatz.png" alt=""></span>Mimikatz</a></li>
+                    <li><a href="https://bloodhound.specterops.io/home" target="_blank" rel="noopener noreferrer" aria-description="Maps identity relationships to reveal paths to privileged access in Active Directory and Microsoft Entra ID."><span class="tool-icon" aria-hidden="true"><img src="Assets/bloodhound.svg" alt=""></span>BloodHound</a></li>
+                    <li><a href="https://github.com/fortra/impacket" target="_blank" rel="noopener noreferrer" aria-description="Python library and example utilities for working with network protocols including SMB and Microsoft RPC."><span class="tool-icon" aria-hidden="true"><img src="Assets/impacket.png" alt=""></span>Impacket</a></li>
+                    <li><a href="https://github.com/Pennyw0rth/NetExec" target="_blank" rel="noopener noreferrer" aria-description="Assesses network services and authentication across hosts, with support for protocols including SMB and LDAP."><span class="tool-icon" aria-hidden="true"><img src="Assets/NetExec.png" alt=""></span>NetExec</a></li>
+                    <li><a href="https://github.com/lgandx/Responder" target="_blank" rel="noopener noreferrer" aria-description="Tests exposure to spoofed local name resolution and the resulting disclosure of authentication material."><span class="tool-icon" aria-hidden="true"><img src="Assets/Responder.svg" alt=""></span>Responder</a></li>
+                    <li><a href="https://github.com/ly4k/Certipy" target="_blank" rel="noopener noreferrer" aria-description="Examines Active Directory Certificate Services configurations for weaknesses in certificate authorities and templates."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-certificate"></i></span>Certipy</a></li>
+                    <li><a href="https://portswigger.net/burp" target="_blank" rel="noopener noreferrer" aria-description="Web security toolkit for intercepting, inspecting, and replaying HTTP requests."><span class="tool-icon" aria-hidden="true"><img src="Assets/Burp Suite.png" alt=""></span>Burp Suite</a></li>
+                    <li><a href="https://www.caido.io/" target="_blank" rel="noopener noreferrer" aria-description="Web auditing toolkit for inspecting HTTP traffic, replaying requests, and organizing tests into workflows."><span class="tool-icon" aria-hidden="true"><img src="Assets/caido.color.webp" alt=""></span>Caido</a></li>
+                    <li><a href="https://sqlmap.org/" target="_blank" rel="noopener noreferrer" aria-description="Tests application inputs for SQL injection and identifies the underlying database system."><span class="tool-icon" aria-hidden="true"><img src="Assets/Sqlmap.png" alt=""></span>sqlmap</a></li>
+                    <li><a href="https://github.com/ffuf/ffuf" target="_blank" rel="noopener noreferrer" aria-description="Web fuzzer that varies parts of an HTTP request and filters the responses to identify interesting differences."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>ffuf</a></li>
+                    <li><a href="https://github.com/OJ/gobuster" target="_blank" rel="noopener noreferrer" aria-description="Discovers web paths, virtual hosts, and DNS subdomains using wordlists."><span class="tool-icon" aria-hidden="true"><img src="Assets/gobuster.svg" alt=""></span>Gobuster</a></li>
+                    <li><a href="https://github.com/xmendez/wfuzz" target="_blank" rel="noopener noreferrer" aria-description="Substitutes test values into HTTP requests and compares the responses during web application testing."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>Wfuzz</a></li>
+                    <li><a href="https://github.com/sullo/nikto" target="_blank" rel="noopener noreferrer" aria-description="Checks web servers for exposed files, outdated software, and configuration issues."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>Nikto</a></li>
+                    <li><a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer" aria-description="Zed Attack Proxy supports manual web testing and automated vulnerability scanning."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>ZAP</a></li>
+                    <li><a href="https://nmap.org/" target="_blank" rel="noopener noreferrer" aria-description="Discovers hosts, open ports, and listening services to build an inventory of a network."><span class="tool-icon" aria-hidden="true"><img src="Assets/nmap.png" alt=""></span>Nmap</a></li>
+                    <li><a href="https://github.com/bee-san/RustScan" target="_blank" rel="noopener noreferrer" aria-description="Discovers open TCP ports and can pass the results to Nmap for service identification."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span>RustScan</a></li>
+                    <li><a href="https://www.tenable.com/products/nessus" target="_blank" rel="noopener noreferrer" aria-description="Tenable scanner for identifying known vulnerabilities and configuration issues on systems and network devices."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-bug"></i></span>Nessus</a></li>
+                    <li><a href="https://www.wireshark.org/" target="_blank" rel="noopener noreferrer" aria-description="Captures live network traffic and decodes protocols in saved packet traces."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></span>Wireshark</a></li>
+                    <li><a href="https://github.com/jpillora/chisel" target="_blank" rel="noopener noreferrer" aria-description="Carries TCP or UDP traffic through an HTTP tunnel secured with SSH."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-arrows-split-up-and-left"></i></span>Chisel</a></li>
+                    <li><a href="https://github.com/nicocha30/ligolo-ng" target="_blank" rel="noopener noreferrer" aria-description="Routes network traffic through an agent using a virtual network interface."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></span>Ligolo-ng</a></li>
+                    <li><a href="https://hashcat.net/hashcat/" target="_blank" rel="noopener noreferrer" aria-description="Tests password candidates against hashes offline using supported CPUs and GPUs."><span class="tool-icon" aria-hidden="true"><i class="fa-solid fa-lock-open"></i></span>hashcat</a></li>
+                </ul>
+                <p class="tool-description" aria-hidden="true"><span class="is-visible">Hover over a tool to see its description.</span></p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CERTIFICATE MODAL -->
+    <dialog class="credential-dialog" id="certModal" aria-label="Certificate">
+        <button class="credential-close" type="button" aria-label="Close certificate" autofocus>&times;</button>
+        <img class="credential-image" alt="">
+    </dialog>
+
+    <section id="ops" class="page-section">
+        <div class="container">
+            <div class="ops-head">
+                <div>
+                    <h2 class="sec-title">Recent <em>write-ups</em></h2>
+                </div>
+                <a href="writeups.html" class="btn secondary-btn">Full archive</a>
+            </div>
+
+            <div class="ops-grid" id="recent-writeups"></div>
+            <p id="recent-status" hidden></p>
+                <svg class="room-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+                    <symbol id="room-os-network" viewBox="0 0 24 24">
+                        <rect x="8" y="2.5" width="8" height="6" rx="1.2"/>
+                        <path d="M12 8.5v4m-7 3v-3h14v3"/>
+                        <rect x="1.5" y="15.5" width="7" height="5.5" rx="1.2"/>
+                        <rect x="15.5" y="15.5" width="7" height="5.5" rx="1.2"/>
+                    </symbol>
+                    <symbol id="room-os-other" viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/>
+                    </symbol>
+                    <symbol id="room-book" viewBox="0 0 24 24">
+                        <path d="M12 6c-3-2-6-2.4-10-1v14c4-1.4 7-1 10 1 3-2 6-2.4 10-1V5c-4-1.4-7-1-10 1Zm0 0v14"/>
+                    </symbol>
+                </svg>
+                <template id="room-record-template">
+                    <article class="room-record">
+                        <header class="room-identity">
+                            <h3></h3>
+                            <div class="room-art" aria-hidden="true"><span class="room-mark"></span></div>
+                        </header>
+                        <dl class="room-specs">
+                            <div><dt>Platform</dt><dd class="recent-platform"></dd></div>
+                            <div><dt>OS</dt><dd class="room-platform">
+                                <svg class="room-icon" aria-hidden="true"><use></use></svg><span></span>
+                            </dd></div>
+                            <div><dt>Difficulty</dt><dd class="room-difficulty"></dd></div>
+                        </dl>
+                        <ul class="room-tags tags-row" aria-label="Tags"></ul>
+                        <a class="room-action"><svg class="room-icon" aria-hidden="true"><use href="#room-book"></use></svg><span>Read writeup</span><span class="room-arrow" aria-hidden="true">→</span></a>
+                    </article>
+                </template>
+        </div>
+    </section>
+
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2 class="sec-title">Get in <em>touch</em></h2>
+            <p class="sec-lead">Have a question, a project idea, or just want to connect? Feel free to reach out.</p>
+
+            <div class="contact-grid">
+                <div class="contact-panel">
+                    <h3><i class="fa-regular fa-envelope"></i> Mail</h3>
+                    <p>Have a question, a project idea, or just want to connect? Feel free to reach out!</p>
+                    <div class="mail-stack">
+                        <a href="javascript:void(0)" class="email-btn"
+                            onclick="copyToClipboard('thejusk404@gmail.com', this)">
+                            thejusk404@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-panel">
+                    <h3><i class="fa-solid fa-globe"></i> Digital Footprint</h3>
+                    <div class="social-grid-buttons">
+                        <a href="https://github.com/rootshadowcypher" target="_blank" class="social-btn btn-github"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://linkedin.com/in/thejus-k" target="_blank" class="social-btn btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                        <a href="https://x.com/ShadowC69580" target="_blank" class="social-btn btn-x">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                <path fill="#ffffff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                            X [Twitter]
+                        </a>
+                        <a href="https://app.hackthebox.com/users/1944277" target="_blank" class="social-btn btn-htb">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                                <path fill="#9fef00" d="M6 33.601V14.4c0-.46.246-.88.634-1.105L23.381 3.71a1.25 1.25 0 0 1 1.228 0l16.757 9.585c.389.225.634.645.634 1.105v19.202c0 .46-.245.88-.634 1.105l-16.757 9.586a1.23 1.23 0 0 1-1.218 0L6.634 34.706A1.28 1.28 0 0 1 6 33.601m20.9 5.136 11.09-6.343a.75.75 0 0 0 .368-.644V19.177c0-.563-.603-.921-1.084-.645l-11.09 6.343a.75.75 0 0 0-.368.644v12.573c0 .563.603.921 1.084.645m-4.726-.645V25.52a.75.75 0 0 0-.368-.644l-11.08-6.343c-.48-.276-1.084.082-1.084.645V31.75a.75.75 0 0 0 .368.644l11.08 6.343c.48.276 1.084-.082 1.084-.645m2.179-16.42 10.987-6.28c.491-.287.491-1.013 0-1.29l-10.987-6.28a.74.74 0 0 0-.716 0l-10.977 6.28c-.491.287-.491 1.013 0 1.29l10.977 6.28a.74.74 0 0 0 .716 0" />
+                            </svg>
+                            Hack The Box
+                        </a>
+                        <a href="https://tryhackme.com/p/shadow0x0806" target="_blank" class="social-btn btn-thm">
+                            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true">
+                                <path fill="#ea2c2c" d="M10.705 0C7.54 0 4.902 2.285 4.349 5.291a4.525 4.525 0 0 0 -4.107 4.5 4.525 4.525 0 0 0 4.52 4.52h6.761a0.625 0.625 0 1 0 0 -1.25H4.761a3.273 3.273 0 0 1 -3.27 -3.27A3.273 3.273 0 0 1 6.59 7.08a0.625 0.625 0 0 0 0.7 -1.035 4.488 4.488 0 0 0 -1.68 -0.69 5.223 5.223 0 0 1 5.096 -4.104 5.221 5.221 0 0 1 5.174 4.57 4.489 4.489 0 0 0 -0.488 0.305 0.625 0.625 0 1 0 0.731 1.013 3.245 3.245 0 0 1 1.912 -0.616 3.278 3.278 0 0 1 3.203 2.61 0.625 0.625 0 0 0 1.225 -0.251 4.533 4.533 0 0 0 -4.428 -3.61 4.54 4.54 0 0 0 -0.958 0.105C16.556 2.328 13.9 0 10.705 0zm5.192 10.64a0.925 0.925 0 0 0 -0.462 0.108 0.913 0.913 0 0 0 -0.313 0.29 1.27 1.27 0 0 0 -0.175 0.427 2.39 2.39 0 0 0 -0.054 0.514c0 0.181 0.018 0.353 0.054 0.517 0.036 0.164 0.095 0.307 0.175 0.43a0.899 0.899 0 0 0 0.313 0.297c0.127 0.073 0.281 0.11 0.462 0.11 0.18 0 0.334 -0.037 0.46 -0.11a0.897 0.897 0 0 0 0.309 -0.296c0.08 -0.124 0.137 -0.267 0.173 -0.431 0.036 -0.164 0.054 -0.336 0.054 -0.517 0 -0.18 -0.018 -0.352 -0.054 -0.514a1.271 1.271 0 0 0 -0.173 -0.426 0.901 0.901 0 0 0 -0.309 -0.291 0.917 0.917 0 0 0 -0.46 -0.108zm6.486 0a0.925 0.925 0 0 0 -0.462 0.108 0.913 0.913 0 0 0 -0.313 0.29 1.27 1.27 0 0 0 -0.175 0.427 2.39 2.39 0 0 0 -0.053 0.514c0 0.181 0.017 0.353 0.053 0.517 0.036 0.164 0.095 0.307 0.175 0.43a0.899 0.899 0 0 0 0.313 0.297c0.127 0.073 0.281 0.11 0.462 0.11 0.18 0 0.334 -0.037 0.46 -0.11a0.897 0.897 0 0 0 0.31 -0.296c0.078 -0.124 0.136 -0.267 0.172 -0.431 0.036 -0.164 0.054 -0.336 0.054 -0.517 0 -0.18 -0.018 -0.352 -0.054 -0.514a1.271 1.271 0 0 0 -0.173 -0.426 0.901 0.901 0 0 0 -0.308 -0.291 0.916 0.916 0 0 0 -0.461 -0.108zm-8.537 0.068 -0.84 0.618 0.313 0.43 0.476 -0.368v1.877h0.603v-2.557zm6.486 0 -0.841 0.618 0.314 0.43 0.477 -0.368v1.877h0.603v-2.557zm-4.435 0.445c0.08 0 0.143 0.028 0.193 0.084 0.05 0.057 0.087 0.127 0.114 0.21 0.026 0.083 0.044 0.173 0.054 0.269a2.541 2.541 0 0 1 0 0.533c-0.01 0.097 -0.028 0.187 -0.054 0.27a0.584 0.584 0 0 1 -0.114 0.21 0.243 0.243 0 0 1 -0.193 0.085 0.248 0.248 0 0 1 -0.195 -0.086 0.584 0.584 0 0 1 -0.118 -0.209 1.245 1.245 0 0 1 -0.056 -0.27 2.645 2.645 0 0 1 0 -0.533c0.01 -0.096 0.029 -0.186 0.056 -0.27a0.583 0.583 0 0 1 0.118 -0.209 0.25 0.25 0 0 1 0.195 -0.084zm6.486 0c0.08 0 0.144 0.028 0.193 0.084 0.05 0.057 0.087 0.127 0.114 0.21 0.027 0.083 0.044 0.173 0.054 0.269a2.541 2.541 0 0 1 0 0.533c-0.01 0.097 -0.027 0.187 -0.054 0.27a0.584 0.584 0 0 1 -0.114 0.21 0.243 0.243 0 0 1 -0.193 0.085 0.249 0.249 0 0 1 -0.195 -0.086 0.581 0.581 0 0 1 -0.117 -0.209 1.245 1.245 0 0 1 -0.056 -0.27 2.642 2.642 0 0 1 0 -0.533c0.01 -0.096 0.028 -0.186 0.056 -0.27a0.58 0.58 0 0 1 0.117 -0.209 0.25 0.25 0 0 1 0.195 -0.084zm-2.191 3.51a0.93 0.93 0 0 0 -0.463 0.109 0.908 0.908 0 0 0 -0.312 0.291c-0.08 0.122 -0.139 0.263 -0.175 0.426a2.383 2.383 0 0 0 -0.054 0.514c0 0.18 0.018 0.353 0.054 0.516 0.036 0.164 0.094 0.308 0.175 0.432a0.91 0.91 0 0 0 0.312 0.296 0.92 0.92 0 0 0 0.463 0.11c0.18 0 0.333 -0.037 0.46 -0.11a0.892 0.892 0 0 0 0.308 -0.296 1.32 1.32 0 0 0 0.174 -0.432c0.036 -0.163 0.054 -0.335 0.054 -0.516 0 -0.18 -0.018 -0.352 -0.054 -0.514a1.274 1.274 0 0 0 -0.174 -0.426 0.89 0.89 0 0 0 -0.309 -0.291 0.918 0.918 0 0 0 -0.46 -0.108zm-6.402 0.07 -0.841 0.617 0.314 0.43 0.476 -0.369v1.878h0.604v-2.557zm2.125 0 -0.841 0.617 0.314 0.43 0.477 -0.369v1.878h0.603v-2.557zm2.116 0 -0.84 0.617 0.313 0.43 0.477 -0.369v1.878h0.603v-2.557zm2.16 0.443c0.08 0 0.144 0.028 0.194 0.085a0.605 0.605 0 0 1 0.114 0.21c0.026 0.083 0.044 0.172 0.053 0.269a2.639 2.639 0 0 1 0 0.532 1.28 1.28 0 0 1 -0.053 0.27 0.585 0.585 0 0 1 -0.114 0.21 0.244 0.244 0 0 1 -0.193 0.085 0.25 0.25 0 0 1 -0.196 -0.085 0.589 0.589 0 0 1 -0.117 -0.21 1.245 1.245 0 0 1 -0.056 -0.27 2.597 2.597 0 0 1 0 -0.532c0.01 -0.097 0.028 -0.186 0.056 -0.27a0.589 0.589 0 0 1 0.117 -0.209 0.249 0.249 0 0 1 0.196 -0.085zm-6.729 3.073a0.676 0.676 0 0 0 -0.335 0.078 0.661 0.661 0 0 0 -0.227 0.211 0.91 0.91 0 0 0 -0.127 0.31c-0.027 0.118 -0.04 0.242 -0.04 0.373s0.013 0.256 0.04 0.375a0.93 0.93 0 0 0 0.127 0.313 0.65 0.65 0 0 0 0.227 0.215c0.092 0.053 0.204 0.08 0.335 0.08a0.655 0.655 0 0 0 0.334 -0.08 0.65 0.65 0 0 0 0.225 -0.215c0.057 -0.09 0.1 -0.194 0.125 -0.313a1.75 1.75 0 0 0 0.04 -0.375c0 -0.13 -0.014 -0.255 -0.04 -0.373a0.931 0.931 0 0 0 -0.125 -0.31 0.658 0.658 0 0 0 -0.225 -0.21 0.667 0.667 0 0 0 -0.334 -0.08zm3.086 0a0.675 0.675 0 0 0 -0.336 0.078 0.661 0.661 0 0 0 -0.226 0.211 0.907 0.907 0 0 0 -0.127 0.31 1.69 1.69 0 0 0 -0.04 0.373c0 0.131 0.013 0.256 0.04 0.375a0.928 0.928 0 0 0 0.127 0.313c0.058 0.09 0.134 0.162 0.226 0.215 0.093 0.053 0.205 0.08 0.336 0.08a0.655 0.655 0 0 0 0.334 -0.08 0.65 0.65 0 0 0 0.224 -0.215c0.058 -0.09 0.1 -0.194 0.126 -0.313a1.752 1.752 0 0 0 0 -0.748 0.94 0.94 0 0 0 -0.126 -0.31 0.657 0.657 0 0 0 -0.224 -0.21 0.667 0.667 0 0 0 -0.334 -0.08zm5.108 0a0.675 0.675 0 0 0 -0.336 0.078 0.661 0.661 0 0 0 -0.226 0.211 0.91 0.91 0 0 0 -0.127 0.31c-0.027 0.118 -0.04 0.242 -0.04 0.373s0.013 0.256 0.04 0.375a0.931 0.931 0 0 0 0.127 0.313c0.058 0.09 0.134 0.162 0.226 0.215 0.093 0.053 0.205 0.08 0.336 0.08a0.65 0.65 0 0 0 0.224 -0.215c0.058 -0.09 0.1 -0.194 0.126 -0.313a1.75 1.75 0 0 0 0.04 -0.375c0 -0.13 -0.014 -0.255 -0.04 -0.373a0.943 0.943 0 0 0 -0.126 -0.31 0.657 0.657 0 0 0 -0.224 -0.21 0.668 0.668 0 0 0 -0.334 -0.08zm-6.658 0.05 -0.61 0.448 0.227 0.311 0.346 -0.266v1.362h0.438v-1.856zm3.068 0 -0.61 0.448 0.227 0.311 0.346 -0.266v1.362h0.438v-1.856zm5.108 0 -0.611 0.448 0.228 0.311 0.346 -0.266v1.362h0.438v-1.856zm-9.712 0.322c0.058 0 0.105 0.02 0.14 0.062a0.421 0.421 0 0 1 0.083 0.151 0.96 0.96 0 0 1 0.04 0.196 1.932 1.932 0 0 1 0 0.386 0.954 0.954 0 0 1 -0.04 0.197 0.421 0.421 0 0 1 -0.083 0.152 0.176 0.176 0 0 1 -0.14 0.061 0.18 0.18 0 0 1 -0.141 -0.06 0.427 0.427 0 0 1 -0.085 -0.153 0.887 0.887 0 0 1 -0.041 -0.197 1.96 1.96 0 0 1 0 -0.386 0.893 0.893 0 0 1 0.04 -0.196 0.42 0.42 0 0 1 0.086 -0.151 0.181 0.181 0 0 1 0.141 -0.062zm3.086 0c0.058 0 0.104 0.02 0.14 0.062a0.421 0.421 0 0 1 0.082 0.151 0.94 0.94 0 0 1 0.04 0.196 1.906 1.906 0 0 1 0 0.386 0.93 0.93 0 0 1 -0.04 0.197 0.421 0.421 0 0 1 -0.082 0.152 0.176 0.176 0 0 1 -0.14 0.061 0.18 0.18 0 0 1 -0.141 -0.06 0.42 0.42 0 0 1 -0.086 -0.153 0.846 0.846 0 0 1 -0.04 -0.197 1.965 1.965 0 0 1 -0.011 -0.195c0 -0.057 0.004 -0.121 0.01 -0.191a0.849 0.849 0 0 1 0.041 -0.196 0.42 0.42 0 0 1 0.086 -0.151 0.182 0.182 0 0 1 0.141 -0.062zm5.108 0c0.058 0 0.104 0.02 0.14 0.062a0.421 0.421 0 0 1 0.082 0.151 0.92 0.92 0 0 1 0.04 0.196 1.963 1.963 0 0 1 0 0.386 0.943 0.943 0 0 1 -0.04 0.197 0.421 0.421 0 0 1 -0.082 0.152 0.177 0.177 0 0 1 -0.14 0.061 0.18 0.18 0 0 1 -0.142 -0.06 0.437 0.437 0 0 1 -0.085 -0.153 0.95 0.95 0 0 1 -0.04 -0.197 1.965 1.965 0 0 1 -0.011 -0.195c0 -0.057 0.004 -0.121 0.01 -0.191a0.959 0.959 0 0 1 0.04 -0.196 0.47 0.47 0 0 1 0.086 -0.151 0.181 0.181 0 0 1 0.142 -0.062zm-1.684 1.814a0.675 0.675 0 0 0 -0.336 0.079 0.66 0.66 0 0 0 -0.227 0.21 0.91 0.91 0 0 0 -0.127 0.31 1.731 1.731 0 0 0 0 0.748 0.939 0.939 0 0 0 0.127 0.314c0.059 0.09 0.134 0.162 0.227 0.215 0.093 0.053 0.205 0.08 0.336 0.08a0.66 0.66 0 0 0 0.334 -0.08 0.648 0.648 0 0 0 0.224 -0.215c0.058 -0.09 0.1 -0.195 0.126 -0.314a1.737 1.737 0 0 0 -0.001 -0.747 0.928 0.928 0 0 0 -0.125 -0.31 0.65 0.65 0 0 0 -0.224 -0.211 0.668 0.668 0 0 0 -0.334 -0.079zm3.063 0a0.676 0.676 0 0 0 -0.336 0.079 0.664 0.664 0 0 0 -0.227 0.21 0.906 0.906 0 0 0 -0.127 0.31 1.74 1.74 0 0 0 0 0.748 0.936 0.936 0 0 0 0.127 0.314 0.66 0.66 0 0 0 0.227 0.215c0.092 0.053 0.204 0.08 0.336 0.08a0.654 0.654 0 0 0 0.334 -0.08 0.648 0.648 0 0 0 0.223 -0.215c0.058 -0.09 0.1 -0.195 0.126 -0.314a1.74 1.74 0 0 0 0 -0.747 0.928 0.928 0 0 0 -0.126 -0.31 0.65 0.65 0 0 0 -0.223 -0.211 0.666 0.666 0 0 0 -0.334 -0.079zm-1.545 0.05 -0.611 0.448 0.228 0.312 0.346 -0.267v1.363h0.438v-1.856zm-1.518 0.323c0.057 0 0.104 0.02 0.14 0.061a0.42 0.42 0 0 1 0.082 0.152 0.91 0.91 0 0 1 0.04 0.195 1.966 1.966 0 0 1 0 0.387 0.951 0.951 0 0 1 -0.04 0.197 0.421 0.421 0 0 1 -0.082 0.152 0.177 0.177 0 0 1 -0.14 0.06 0.18 0.18 0 0 1 -0.142 -0.06 0.428 0.428 0 0 1 -0.085 -0.152 0.914 0.914 0 0 1 -0.04 -0.197 1.96 1.96 0 0 1 -0.011 -0.195c0 -0.058 0.003 -0.122 0.01 -0.192a0.923 0.923 0 0 1 0.041 -0.195c0.02 -0.06 0.048 -0.11 0.085 -0.152a0.181 0.181 0 0 1 0.142 -0.061zm3.063 0c0.057 0 0.104 0.02 0.14 0.061a0.42 0.42 0 0 1 0.082 0.152 0.94 0.94 0 0 1 0.04 0.195 1.91 1.91 0 0 1 0 0.387 0.93 0.93 0 0 1 -0.04 0.197 0.422 0.422 0 0 1 -0.083 0.152 0.175 0.175 0 0 1 -0.14 0.06 0.18 0.18 0 0 1 -0.141 -0.06 0.423 0.423 0 0 1 -0.085 -0.152 0.907 0.907 0 0 1 -0.04 -0.197 1.95 1.95 0 0 1 0 -0.387 0.915 0.915 0 0 1 0.04 -0.195c0.02 -0.06 0.048 -0.11 0.085 -0.152a0.182 0.182 0 0 1 0.142 -0.061zm-9.713 0.185a0.465 0.465 0 0 0 -0.232 0.055 0.456 0.456 0 0 0 -0.157 0.146 0.627 0.627 0 0 0 -0.089 0.215 1.168 1.168 0 0 0 -0.027 0.259c0 0.09 0.009 0.177 0.027 0.26a0.648 0.648 0 0 0 0.089 0.216c0.04 0.063 0.093 0.112 0.157 0.149a0.459 0.459 0 0 0 0.232 0.056c0.09 0 0.168 -0.02 0.231 -0.056a0.45 0.45 0 0 0 0.156 -0.149 0.67 0.67 0 0 0 0.087 -0.217 1.218 1.218 0 0 0 0 -0.518 0.647 0.647 0 0 0 -0.087 -0.215 0.448 0.448 0 0 0 -0.156 -0.146 0.458 0.458 0 0 0 -0.23 -0.055zm1.052 0.035 -0.423 0.31 0.158 0.217 0.24 -0.185v0.944h0.303v-1.286zm-1.052 0.224c0.04 0 0.073 0.014 0.097 0.042a0.284 0.284 0 0 1 0.057 0.105 0.69 0.69 0 0 1 0.028 0.136c0.004 0.049 0.007 0.092 0.007 0.133 0 0.04 -0.003 0.086 -0.007 0.135a0.684 0.684 0 0 1 -0.028 0.136 0.285 0.285 0 0 1 -0.057 0.105 0.123 0.123 0 0 1 -0.097 0.043 0.125 0.125 0 0 1 -0.098 -0.043 0.298 0.298 0 0 1 -0.059 -0.105 0.612 0.612 0 0 1 -0.028 -0.136 1.39 1.39 0 0 1 0 -0.268 0.62 0.62 0 0 1 0.028 -0.136 0.297 0.297 0 0 1 0.06 -0.105 0.125 0.125 0 0 1 0.097 -0.042zm3.775 1.394a0.463 0.463 0 0 0 -0.232 0.054 0.452 0.452 0 0 0 -0.157 0.146 0.621 0.621 0 0 0 -0.088 0.214 1.19 1.19 0 0 0 0 0.519 0.641 0.641 0 0 0 0.088 0.217 0.46 0.46 0 0 0 0.157 0.15 0.458 0.458 0 0 0 0.232 0.054 0.454 0.454 0 0 0 0.232 -0.055 0.45 0.45 0 0 0 0.155 -0.149 0.664 0.664 0 0 0 0.087 -0.217 1.189 1.189 0 0 0 0 -0.519 0.642 0.642 0 0 0 -0.087 -0.214 0.446 0.446 0 0 0 -0.155 -0.146 0.459 0.459 0 0 0 -0.232 -0.054zm1.052 0.034 -0.423 0.31 0.158 0.216 0.24 -0.185v0.945h0.303V22.68zm-1.052 0.223c0.04 0 0.073 0.014 0.098 0.043a0.3 0.3 0 0 1 0.057 0.105 0.643 0.643 0 0 1 0.027 0.135 1.31 1.31 0 0 1 0 0.268 0.654 0.654 0 0 1 -0.027 0.137 0.307 0.307 0 0 1 -0.057 0.105 0.124 0.124 0 0 1 -0.098 0.042 0.125 0.125 0 0 1 -0.098 -0.042 0.293 0.293 0 0 1 -0.059 -0.105 0.618 0.618 0 0 1 -0.028 -0.137 1.364 1.364 0 0 1 0 -0.268 0.612 0.612 0 0 1 0.028 -0.135 0.287 0.287 0 0 1 0.06 -0.105 0.123 0.123 0 0 1 0.097 -0.043z" />
+                            </svg>
+                            TryHackMe
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer></footer>
+
+    <template id="archive-meter">
+        <svg class="room-gauge" viewBox="0 0 24 18" aria-hidden="true">
+            <path class="gauge-track" d="M3 14a9 9 0 0 1 18 0"/>
+            <path class="gauge-value" pathLength="100" d="M3 14a9 9 0 0 1 18 0"/>
+            <path class="gauge-needle" d="M12 14V8"/>
+            <circle cx="12" cy="14" r="1.5" fill="currentColor"/>
+        </svg><span></span>
+    </template>
+    <script src="js/catalog.js"></script>
+    <script src="js/archive-cards.js"></script>
+    <script src="js/main.js?v=recent-platform"></script>
+</body>
+
+</html>

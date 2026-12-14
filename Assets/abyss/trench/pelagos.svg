@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180" fill="none">
+  <defs>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#a2c4cd"/>
+      <stop offset=".045" stop-color="#608296"/>
+      <stop offset=".16" stop-color="#416578"/>
+      <stop offset=".37" stop-color="#264558"/>
+      <stop offset=".55" stop-color="#142e3c"/>
+      <stop offset=".76" stop-color="#091923"/>
+      <stop offset=".92" stop-color="#05111b"/>
+      <stop offset="1" stop-color="#253f4a"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#defdff"/>
+      <stop offset=".1" stop-color="#567889"/>
+      <stop offset=".38" stop-color="#2a4253"/>
+      <stop offset=".68" stop-color="#081721"/>
+      <stop offset=".86" stop-color="#071018"/>
+      <stop offset="1" stop-color="#496572"/>
+    </linearGradient>
+    <linearGradient id="fin" x1=".2" y1=".1" x2=".9" y2=".8">
+      <stop stop-color="#597783"/>
+      <stop offset=".22" stop-color="#1f3645"/>
+      <stop offset=".56" stop-color="#263d4d"/>
+      <stop offset="1" stop-color="#081723"/>
+    </linearGradient>
+    <linearGradient id="ochre" x2="0" y2="1">
+      <stop stop-color="#fbc288"/>
+      <stop offset=".09" stop-color="#d08342"/>
+      <stop offset=".36" stop-color="#96512d"/>
+      <stop offset=".64" stop-color="#532b1d"/>
+      <stop offset="1" stop-color="#1b1d1e"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1=".2" x2=".1" y2=".8">
+      <stop stop-color="#274653"/>
+      <stop offset=".19" stop-color="#0b202c"/>
+      <stop offset=".4" stop-color="#08151c"/>
+      <stop offset="1" stop-color="#02070d"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".36" cy=".08" r=".67" gradientTransform="translate(0 .047) scale(1 .49)">
+      <stop stop-color="#ceeff5" stop-opacity=".59"/>
+      <stop offset=".47" stop-color="#7fb4c9" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#7fb4c9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="optic" cx=".36" cy=".35">
+      <stop stop-color="#93dbec"/>
+      <stop offset=".21" stop-color="#225b6a"/>
+      <stop offset=".45" stop-color="#041a28"/>
+      <stop offset=".78" stop-color="#07111e"/>
+      <stop offset="1" stop-color="#336479"/>
+    </radialGradient>
+    <pattern id="grain" width="113" height="19" patternUnits="userSpaceOnUse">
+      <path d="M3 1h46m16 0h30M-3 5h24m39-1h39M22 8h60M7 12h72m9 0h19M44 16h57M3 18h17" stroke="#e8fbff" stroke-opacity=".09" stroke-width=".7"/>
+      <path d="M4 4h33m-1 3h11M8 10h52m-8 5h44M12 16h22" stroke="#050e18" stroke-opacity=".2" stroke-width=".6"/>
+    </pattern>
+    <pattern id="vents" width="6" height="12" patternUnits="userSpaceOnUse">
+      <path d="M1 0v12" stroke="#86a7ad" stroke-opacity=".62"/>
+      <path d="M3 0v12" stroke="#020e18" stroke-width="3"/>
+    </pattern>
+    <path id="shell" d="M79 83C145 75 185 62 251 58Q402 50 560 52C621 52 668 63 685 85Q700 105 673 121C637 143 540 142 452 141L285 138C193 135 154 118 79 111Z"/>
+    <clipPath id="skin"><use href="#shell"/></clipPath>
+    <g id="joint">
+      <path d="M0 0C-9 29-7 71 0 92" stroke="#02101b" stroke-width="2.1" opacity=".8"/>
+      <path d="M1 0C-7 29-6 71 1 92" stroke="#aec5cf" stroke-width=".85" opacity=".56"/>
+      <path d="M-6 10v68" stroke="#accdd6" stroke-dasharray="1.5 11" opacity=".57" stroke-width="2"/>
+    </g>
+    <g id="port">
+      <ellipse rx="9" ry="8.4" fill="url(#rim)"/>
+      <circle r="6.4" fill="#040b11"/>
+      <circle r="4.5" fill="url(#optic)"/>
+      <path d="M-4-3l3-2" stroke="#8eb3bb" stroke-width=".85"/>
+    </g>
+  </defs>
+
+  <!-- Tail planes and the submerged propulsor shroud. -->
+  <path d="M84 91 62 18Q64 12 80 13L99 16 191 74 179 90Z" fill="url(#fin)"/>
+  <path d="M64 17 82 16 109 87 95 87Z" fill="#0a1a27" opacity=".66"/>
+  <path d="M66 15Q79 11 99 17L183 70" stroke="#a0c2ca" stroke-width="2"/>
+  <path d="M68 25 108 24 123 34 72 34Z" fill="url(#ochre)"/>
+  <path d="M88 105 66 163 95 164 183 115Z" fill="url(#fin)"/>
+  <path d="M74 143 69 161 94 161 122 145Z" fill="#07141e"/>
+  <path d="M70 163 95 164 161 128" stroke="#3c5966"/>
+  <rect x="20" y="86" width="91" height="23" rx="11" fill="url(#rim)"/>
+  <path d="M34 77 54 91 77 95 56 102 29 119Z" fill="#192934"/>
+  <path d="M23 68Q43 72 47 91V104Q41 124 21 126Z" fill="#070f19"/>
+  <path d="m21 70 14 23v9l-13 23M36 74 27 91v12l9 17" stroke="#536d71" stroke-width="4"/>
+  <path d="M17 65H48L61 73Q69 96 59 123L48 130H17Q24 98 17 65Z" fill="url(#rim)"/>
+  <path d="M17 65Q10 98 17 130H26Q21 99 26 65Z" fill="#0a1f2c"/>
+  <path d="M17 65Q12 85 16 101M24 65H46L59 73" stroke="#91bac4" stroke-width="2"/>
+  <path d="M46 68Q54 95 46 127" stroke="#091c29" stroke-width="3"/>
+  <ellipse cx="15" cy="97" rx="4" ry="28" fill="#06101a"/>
+  <path d="M18 92H65V103H17L8 98Z" fill="url(#rim)"/>
+
+  <!-- Low instrument fairing, sampling inlets, acoustic receivers. -->
+  <path d="M285 58 328 48 353 31H385L398 49 431 55Z" fill="url(#fin)"/>
+  <path d="M323 50 352 32H385L397 48" stroke="#638693" stroke-width="2"/>
+  <path d="M352 34H364V51H343Z" fill="#081a27"/>
+  <path d="M367 34H383V51H367Z" fill="url(#vents)"/>
+  <rect x="350" y="27" width="36" height="6" rx="3" fill="url(#rim)"/>
+  <path d="M353 28V18H355V28M366 28V23H379V28Z" fill="#597681"/>
+  <rect x="369" y="21" width="8" height="4" rx="1.5" fill="#f5aa55"/>
+  <path d="M253 56V47H264V56M551 56 559 45H584L597 56M511 139 514 148H535L547 139" fill="url(#rim)"/>
+  <path d="M561 45H583M255 47H263" stroke="#a5bfc4"/>
+
+  <!-- Pressure hull, external cladding and circumferential seals. -->
+  <use href="#shell" fill="url(#body)"/>
+  <g clip-path="url(#skin)">
+    <path d="M62 75 246 55Q235 94 246 142L76 117Z" fill="#0a1c27" opacity=".34"/>
+    <path d="M275 52H320Q313 86 319 123L276 129Z" fill="#8db4c1" opacity=".13"/>
+    <path d="M418 49Q408 91 417 140H480Q470 85 481 49Z" fill="url(#ochre)"/>
+    <path d="M422 52Q414 84 417 119M472 50Q465 86 470 127" stroke="#e0b08c" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M174 61Q165 86 174 130L191 131Q182 85 194 60Z" fill="url(#ochre)"/>
+    <path d="M549 52Q545 80 549 140L615 138Q608 75 616 51Z" fill="#648ea0" opacity=".14"/>
+    <use href="#shell" fill="url(#sheen)"/>
+    <use href="#shell" fill="url(#grain)"/>
+    <path d="M43 94C232 74 411 70 598 77L672 83M132 112Q432 132 626 118" stroke="#03101b" stroke-opacity=".65" stroke-width="1.1"/>
+    <path d="M137 85Q337 61 578 66L653 72" stroke="#b1e1ee" stroke-width="1.3" opacity=".43"/>
+    <path d="M300 58Q443 52 574 56L601 60" stroke="#ddf6f6" stroke-width="2.1" opacity=".55"/>
+    <use href="#joint" x="120" y="59"/>
+    <use href="#joint" x="174" y="58"/>
+    <use href="#joint" x="194" y="58"/>
+    <use href="#joint" x="247" y="55"/>
+    <use href="#joint" x="318" y="52"/>
+    <use href="#joint" x="418" y="49"/>
+    <use href="#joint" x="481" y="49"/>
+    <use href="#joint" x="552" y="49"/>
+    <use href="#joint" x="615" y="51"/>
+    <path d="M183 97Q401 88 587 91L597 101 585 114Q377 120 208 110Z" fill="#233b47"/>
+    <path d="M177 96Q377 86 584 89L596 100 581 111Q386 116 210 109Z" fill="url(#glass)"/>
+    <path d="M229 96Q431 89 570 92" stroke="#91bac7" stroke-width=".9" opacity=".44"/>
+    <path d="M231 98H312V107H231ZM331 96H407V108H331Z" fill="url(#vents)" opacity=".45"/>
+    <path d="M427 94H466V110H427Z" fill="#061622"/>
+    <path d="M432 97H461M432 101H461M432 105H461" stroke="#324a56" stroke-width="2"/>
+    <path d="M499 91V112M540 91V112" stroke="#47616c" stroke-width="1.7"/>
+    <path d="M333 71 342 63H392L401 71 398 83H335Z" fill="#1d3544" stroke="#627887"/>
+    <path d="M341 70H394" stroke="#a5c7ce" stroke-width="3" stroke-dasharray="3 5"/>
+    <path d="M500 64H531L535 70 530 74H498Z" fill="#294957"/>
+    <path d="M597 76Q642 61 697 94L695 120Q646 132 604 116L596 106Z" fill="url(#glass)"/>
+    <path d="M608 75 637 74 673 82M612 118 662 122" stroke="#799eae" stroke-width="1.6" opacity=".52"/>
+    <path d="M567 54Q639 55 670 77" stroke="#9fc7cd" stroke-width="2"/>
+    <path d="M557 59Q617 57 652 72" stroke="#b6d7de" opacity=".62"/>
+    <path d="M143 117Q216 134 440 136L574 137" stroke="#254251" stroke-width="2"/>
+  </g>
+  <path d="M84 83C154 74 185 62 251 58Q389 51 546 52L587 53" stroke="#ccebf2" stroke-width="1.55"/>
+  <path d="M136 81 190 79M250 60 302 58M345 54 390 53" stroke="#ecffff" stroke-width="2" opacity=".7"/>
+
+  <!-- Sampling boom, physical fasteners and optical payload. -->
+  <path d="M198 91Q210 96 192 102L76 113 55 103 116 96Z" fill="#04121e" opacity=".65"/>
+  <path d="M82 92 196 90Q209 94 198 98L72 107H55L51 101Z" fill="url(#rim)"/>
+  <path d="M54 100 112 94 193 91" stroke="#87a8b4" stroke-width="1.8"/>
+  <path d="M90 94 86 105M135 94 130 102" stroke="#101c29" stroke-width="2.5"/>
+  <path d="M68 100 45 105 56 110 101 105Z" fill="url(#fin)"/>
+  <path d="M210 85 235 83M263 81 296 80M491 80 535 81M561 81 587 82" stroke="#a8c6cb" stroke-width="2.8" stroke-dasharray="1.5 6" opacity=".5"/>
+  <use href="#port" transform="translate(566 101) scale(.78)"/>
+  <use href="#port" transform="translate(625 95) scale(1.4)"/>
+  <use href="#port" transform="translate(652 103) scale(.85)"/>
+  <path d="M674 89H685Q693 98 689 109L676 113 671 108V94Z" fill="url(#rim)"/>
+  <ellipse cx="681" cy="101" rx="6" ry="9" fill="#051c2b"/>
+  <ellipse cx="682" cy="101" rx="4.4" ry="6.4" fill="#a8eaff"/>
+  <ellipse cx="683" cy="101" rx="3.1" ry="5" fill="#f2ffff"/>
+  <path d="M607 103H612M303 82H308" stroke="#8edee9" stroke-width="2"/>
+  <path d="M145 88H153M520 82H525" stroke="#f9af6b" stroke-width="2"/>
+</svg>

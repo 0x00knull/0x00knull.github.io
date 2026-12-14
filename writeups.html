@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Archives | Write-Ups</title>
+
+    <link rel="icon" href="Assets/knull-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><img src="Assets/knull-logo.png" alt="" class="logo-mark"></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="active">Write-Ups</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <section class="writeups-hub">
+        <div class="container">
+            <h1 class="sec-title">Write-<em>ups</em></h1>
+            <p class="sec-lead">Browse writeups by platform.</p>
+
+            <div class="platforms-grid">
+                <div class="platform-card htb-card">
+                    <div class="card-icon">
+                        <img src="Assets/HTB.jpeg" alt="Hack The Box" class="platform-logo-img">
+                    </div>
+                    <h2>Hack The Box</h2>
+                    <p class="card-status">Total writeups <span class="status-live htb-live">…</span></p>
+                    <p class="card-desc">
+                        Hands-on cybersecurity labs featuring vulnerable machines, real-world attack scenarios, and
+                        penetration-testing challenges. Practice exploitation across Windows, Linux, Active Directory,
+                        web, and more.
+                    </p>
+                    <a href="htb.html" class="access-btn access-btn-htb">
+                        <span class="btn-prompt"><i class="fa-solid fa-terminal"></i></span>
+                        <span class="btn-text">Access archive</span>
+                        <span class="btn-arrow"><i class="fa-solid fa-arrow-right-long"></i></span>
+                    </a>
+                </div>
+
+                <div class="platform-card thm-card">
+                    <div class="card-icon">
+                        <img src="Assets/tryhackme.svg" alt="TryHackMe" width="48" height="48">
+                    </div>
+                    <h2>TryHackMe</h2>
+                    <p class="card-status">Total writeups <span class="status-live thm-live">…</span></p>
+                    <p class="card-desc">
+                        Interactive cybersecurity labs covering networking, exploitation, privilege escalation, web
+                        security, and more. Learn through practical challenges and real-world environments.
+                    </p>
+                    <a href="thm.html" class="access-btn access-btn-thm">
+                        <span class="btn-prompt"><i class="fa-solid fa-terminal"></i></span>
+                        <span class="btn-text">Access archive</span>
+                        <span class="btn-arrow"><i class="fa-solid fa-arrow-right-long"></i></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer></footer>
+
+    <script src="js/catalog.js"></script>
+    <script src="js/catalog-hub.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

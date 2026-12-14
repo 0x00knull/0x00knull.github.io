@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1072" viewBox="0 0 235 268" role="img" aria-labelledby="title desc">
+<title id="title">Imperial TIE fighter — colored vector</title><desc id="desc">Perspective view of a classic twin ion engine fighter, with charcoal solar panels, silver-gray frames and a blue-black cockpit.</desc>
+<defs>
+<linearGradient id="alloy" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#e1e6e9"/><stop offset=".28" stop-color="#aebac3"/><stop offset=".62" stop-color="#83919d"/><stop offset="1" stop-color="#53616e"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b9c5ce"/><stop offset="1" stop-color="#36434e"/></linearGradient>
+<linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#344552"/><stop offset=".38" stop-color="#202d38"/><stop offset="1" stop-color="#0c151e"/></linearGradient>
+<linearGradient id="sideCell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263643"/><stop offset="1" stop-color="#101923"/></linearGradient>
+<radialGradient id="sphere" cx="34%" cy="25%" r="78%"><stop stop-color="#e1e8ed"/><stop offset=".46" stop-color="#a6b3bf"/><stop offset=".8" stop-color="#657482"/><stop offset="1" stop-color="#34414c"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#7792a4"/><stop offset=".36" stop-color="#344f62"/><stop offset=".72" stop-color="#162631"/><stop offset="1" stop-color="#0c151d"/></linearGradient>
+<linearGradient id="pylon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c7d2da"/><stop offset=".45" stop-color="#8898a6"/><stop offset="1" stop-color="#40505c"/></linearGradient>
+<pattern id="solarGrid" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(10)"><path d="M0 0H4.2V4.2" fill="none" stroke="#8ba0ae" stroke-opacity=".18" stroke-width=".28"/><path d="M0 1.1H4.2" stroke="#080f17" stroke-opacity=".38" stroke-width=".25"/></pattern>
+<pattern id="fineGrid" width="3" height="4.3" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><path d="M0 0H3V4.3" fill="none" stroke="#90a4b1" stroke-opacity=".16" stroke-width=".27"/></pattern>
+<style>.edge{stroke:#17212a;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}.seam{fill:none;stroke:#3e4c58;stroke-width:.62;stroke-linejoin:round;stroke-linecap:round}.highlight{fill:none;stroke:#e1e8ed;stroke-opacity:.7;stroke-width:.7;stroke-linejoin:round;stroke-linecap:round}.cell{stroke:#14202a;stroke-width:1;stroke-linejoin:round}.bolt{fill:#d4dce2;stroke:#43515c;stroke-width:.35}</style>
+<clipPath id="cockpitClip"><ellipse cx="110" cy="138.6" rx="16.6" ry="21.1" transform="rotate(-9 110 138.6)"/></clipPath>
+</defs>
+<g id="port-wing">
+<path class="edge" fill="url(#bevel)" d="M13 31 76 34 99 119 95 212 43 250 8 155Z"/>
+<path class="edge" fill="url(#alloy)" d="M13 31 73 33.8 95.8 119 92 210 43 247 8 155Z"/>
+
+<path class="cell" fill="url(#cell)" d="M19 37 68 39 57.8 108 53 113Z"/><path fill="url(#solarGrid)" d="M19 37 68 39 57.8 108 53 113Z"/>
+<path class="cell" fill="url(#sideCell)" d="M73 42 94.2 117 73 120 63 110Z"/><path fill="url(#solarGrid)" d="M73 42 94.2 117 73 120 63 110Z"/>
+<path class="cell" fill="url(#cell)" d="M17 44 13.5 145 42.2 131 49 116Z"/><path fill="url(#solarGrid)" d="M17 44 13.5 145 42.2 131 49 116Z"/>
+<path class="cell" fill="url(#sideCell)" d="M12.5 151 40.5 139 51 157 41.4 228Z"/><path fill="url(#solarGrid)" d="M12.5 151 40.5 139 51 157 41.4 228Z"/>
+<path class="cell" fill="url(#cell)" d="M56 160 64 156 88.7 207.3 46 238Z"/><path fill="url(#solarGrid)" d="M56 160 64 156 88.7 207.3 46 238Z"/>
+<path class="cell" fill="url(#sideCell)" d="M69 151 75 143 91.4 150 89.7 199Z"/><path fill="url(#solarGrid)" d="M69 151 75 143 91.4 150 89.7 199Z"/>
+<path class="highlight" d="M14.8 33.5 72.8 36.3 95 119 M10.7 153 43.4 245 90.4 209"/>
+<path class="seam" d="M76 34 74 40 M95 212 92 210 M43 250 43 247 M9 155 13 151"/>
+<path class="seam" d="M48 135 43 142 M58 116 54 113 M64 154 68 150"/>
+<path class="edge" fill="url(#bevel)" d="M57 123 65 118 74 124 73 145 65 151 57 143 54 135Z"/>
+<path class="highlight" d="M57 126 65 121 71 125"/>
+</g>
+<g id="port-pylon">
+<path class="edge" fill="url(#pylon)" d="M66 125 98 114 104 151 70 145 63 139 63 131Z"/>
+<path fill="#c9d2d9" stroke="#53616e" stroke-width=".65" d="M66 125 98 116 99 123 68 131 64 135Z"/>
+<path class="seam" d="M72 125 75 145 M85 121 87 148"/>
+<path fill="#455563" d="M78 129 92 125 93 127.5 78.5 131.5Z"/>
+</g>
+<g id="cockpit-pod">
+<path class="edge" fill="url(#sphere)" d="M90 124C95 110 107 101 122 103 139 104 151 116 154 131 158 149 146 163 129 165 112 168 96 157 91 145 88 137 88 131 90 124Z"/>
+<path class="seam" d="M108 106Q125 110 130 119L147 114 M124 156Q137 151 151 146 M130 119Q144 132 144 150 M113 105 115 110 M133 105 137 109"/>
+<path fill="#566572" stroke="#27343e" stroke-width=".65" d="M139 117 146 119 150 127 145 125Z M139 154 149 149 146 155 137 160Z"/>
+<path class="highlight" d="M96 116Q108 102 124 106"/>
+<ellipse cx="110" cy="138.6" rx="19" ry="23.3" transform="rotate(-9 110 138.6)" fill="url(#bevel)" stroke="#15212a" stroke-width="1.1"/>
+<ellipse cx="110" cy="138.6" rx="16.6" ry="21.1" transform="rotate(-9 110 138.6)" fill="url(#glass)" stroke="#15212a" stroke-width=".75"/>
+<g clip-path="url(#cockpitClip)">
+<path d="M90 124Q105 112 122 122L123 126Q105 119 92 131Z" fill="#d1e1ed" opacity=".20"/>
+<path d="M95 147Q112 151 127 141L127 148Q110 159 98 155Z" fill="#7ba7bd" opacity=".15"/>
+
+<path d="M110 138.6 110.00 111.60" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 110.00 111.60" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 126.97 119.51" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 126.97 119.51" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 134.00 138.60" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 134.00 138.60" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 126.97 157.69" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 126.97 157.69" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 110.00 165.60" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 110.00 165.60" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 93.03 157.69" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 93.03 157.69" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 86.00 138.60" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 86.00 138.60" stroke="#a1afba" stroke-width="1.05"/>
+<path d="M110 138.6 93.03 119.51" stroke="#14212a" stroke-width="2.15"/><path d="M110 138.6 93.03 119.51" stroke="#a1afba" stroke-width="1.05"/>
+</g><ellipse cx="110" cy="138.6" rx="6.1" ry="8.2" transform="rotate(-9 110 138.6)" fill="#8d9ca9" stroke="#18242e" stroke-width=".9"/><ellipse cx="110" cy="138.6" rx="4.8" ry="6.6" transform="rotate(-9 110 138.6)" fill="#101b25" stroke="#c3d0d9" stroke-width=".38"/>
+<path class="highlight" d="M93.2 133Q94 121 104 117"/>
+<path d="M122 161 124 161.6 M128 161 130 160.6" stroke="#b25445" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+<g id="starboard-pylon">
+<path class="edge" fill="url(#pylon)" d="M148 118 162 123 169 130 168 143 160 148 148 146Q145 132 148 118Z"/>
+<path class="seam" d="M153 121 152 146 M157 123 156 147"/>
+<path class="highlight" d="M149 120 161 125"/>
+</g>
+<g id="starboard-wing">
+<path class="edge" fill="url(#bevel)" d="M162 12 207 20 227 117 223 232 185 264 157.5 145Z"/>
+<path class="edge" fill="url(#alloy)" d="M162 12 204 19.7 224 117.6 220.2 229.5 184.8 260 157.5 145Z"/>
+
+<path class="cell" fill="url(#cell)" d="M168 18 201.5 24.5 194 106 189.6 109Z"/><path fill="url(#fineGrid)" d="M168 18 201.5 24.5 194 106 189.6 109Z"/>
+<path class="cell" fill="url(#sideCell)" d="M204 30 223.4 117 209.3 125 200 108Z"/><path fill="url(#fineGrid)" d="M204 30 223.4 117 209.3 125 200 108Z"/>
+<path class="cell" fill="url(#cell)" d="M166 30 161.8 140 182.5 130.4 188 113Z"/><path fill="url(#fineGrid)" d="M166 30 161.8 140 182.5 130.4 188 113Z"/>
+<path class="cell" fill="url(#sideCell)" d="M162.5 147 183.7 137.7 194.5 156.5 181.7 245Z"/><path fill="url(#fineGrid)" d="M162.5 147 183.7 137.7 194.5 156.5 181.7 245Z"/>
+<path class="cell" fill="url(#cell)" d="M198.5 160 202 159.6 217.8 229 185 255Z"/><path fill="url(#fineGrid)" d="M198.5 160 202 159.6 217.8 229 185 255Z"/>
+<path class="cell" fill="url(#sideCell)" d="M207 151 214 134 223 129 219 218.5Z"/><path fill="url(#fineGrid)" d="M207 151 214 134 223 129 219 218.5Z"/>
+<path class="highlight" d="M164 14.5 202.4 22 222 117 M159.5 145 185 257 218.8 228"/>
+<path class="seam" d="M207 20 204 19.7 M227 117 224 117.6 M223 232 220.2 229.5 M185 264 184.8 260"/>
+<path class="seam" d="M185 133 189.5 137 M198 113 202 117 M199 154 204 151"/>
+<path fill="url(#bevel)" stroke="#3b4853" stroke-width=".7" d="M190 116 199 112 205 122 205 144 199 155 192 152 185 136Z"/>
+<path fill="url(#alloy)" stroke="#4a5965" stroke-width=".65" d="M192 121 199 118 202 125 202 143 198 150 194 147 188.5 135Z"/>
+<path class="highlight" d="M192 121 199 118 202 125"/>
+</g>
+
+<g id="port-hardware">
+<circle class="bolt" cx="15.5" cy="35" r=".65"/>
+<circle class="bolt" cx="71" cy="37" r=".65"/>
+<circle class="bolt" cx="11" cy="154" r=".65"/>
+<circle class="bolt" cx="43" cy="242" r=".65"/>
+<circle class="bolt" cx="90" cy="209" r=".65"/>
+<circle class="bolt" cx="94" cy="120" r=".65"/>
+<circle class="bolt" cx="52" cy="119" r=".65"/>
+<circle class="bolt" cx="55" cy="155" r=".65"/>
+</g>
+<g id="starboard-hardware">
+<circle class="bolt" cx="164.5" cy="16" r=".65"/>
+<circle class="bolt" cx="202.2" cy="22" r=".65"/>
+<circle class="bolt" cx="160" cy="145" r=".65"/>
+<circle class="bolt" cx="185" cy="258" r=".65"/>
+<circle class="bolt" cx="218.5" cy="228" r=".65"/>
+<circle class="bolt" cx="222" cy="119" r=".65"/>
+<circle class="bolt" cx="190" cy="114" r=".65"/>
+<circle class="bolt" cx="196" cy="155" r=".65"/>
+</g>
+</svg>

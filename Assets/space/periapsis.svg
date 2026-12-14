@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-540 -360 1080 720">
+<defs>
+ <clipPath id="disc"><circle r="214"/></clipPath>
+ <radialGradient id="cloud">
+  <stop stop-color="#7692a3"/><stop offset=".69" stop-color="#6d8898"/><stop offset=".92" stop-color="#9aa4aa"/><stop offset="1" stop-color="#e0d7c8"/>
+ </radialGradient>
+ <radialGradient id="night" cx=".67" cy=".24" r=".82">
+  <stop stop-color="#050911"/><stop offset=".48" stop-color="#06101b" stop-opacity=".99"/>
+  <stop offset=".78" stop-color="#0c2131" stop-opacity=".94"/><stop offset=".9" stop-color="#192d3e" stop-opacity=".77"/>
+  <stop offset=".99" stop-color="#925e47" stop-opacity=".47"/><stop offset="1" stop-color="#ffcb88" stop-opacity=".39"/>
+ </radialGradient>
+ <linearGradient id="limb" x1=".4" y1=".05" x2=".1" y2=".84">
+  <stop stop-color="#799fae" stop-opacity="0"/><stop offset=".47" stop-color="#78cbea" stop-opacity=".55"/>
+  <stop offset=".89" stop-color="#ffda9a"/><stop offset="1" stop-color="#fff4dc"/>
+ </linearGradient>
+ <linearGradient id="ring" x1="0" y1=".5" x2="1" y2=".5">
+  <stop stop-color="#c5eaed" stop-opacity="0"/><stop offset=".19" stop-color="#fff3d2" stop-opacity=".73"/>
+  <stop offset=".54" stop-color="#9fb6c7" stop-opacity=".13"/><stop offset=".85" stop-color="#abd9ee" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#acc9d8" stop-opacity="0"/>
+ </linearGradient>
+ <radialGradient id="halo"><stop offset=".82" stop-color="#9ecfd6" stop-opacity="0"/><stop offset=".9" stop-color="#9ecfd6" stop-opacity=".21"/><stop offset="1" stop-color="#9ecfd6" stop-opacity="0"/></radialGradient>
+</defs>
+<circle r="238" fill="url(#halo)"/>
+<g clip-path="url(#disc)">
+ <circle r="214" fill="url(#cloud)"/>
+ <g transform="rotate(-26)">
+  <path d="M-230 105Q-10 194 212 102M-192 129Q-10 203 190 124M-168 155Q0 214 170 156" stroke="#d5d5c6" stroke-width="10" fill="none" opacity=".26"/>
+  <path d="M-223 61Q-20 152 233 63M-171 136Q18 201 188 128M-146 168Q47 222 152 160M-225-25Q34 68 218-25" stroke="#dfe8ed" stroke-width="6" opacity=".24" fill="none"/>
+  <path d="M-230 96Q-14 178 213 98M-166 151Q51 216 180 151M-170 160Q12 221 194 147M-202 102Q32 197 210 105" stroke="#243347" stroke-width="2.8" fill="none" opacity=".57"/>
+ </g>
+ <circle r="214" fill="url(#night)"/>
+ <circle r="213" fill="none" stroke="url(#limb)" stroke-width="4"/>
+</g>
+<circle r="214" fill="none" stroke="url(#limb)" stroke-width="1.1"/>
+<g transform="rotate(-23)" fill="none" stroke="url(#ring)">
+ <path d="M-505 0C-460 96 453 102 505 0" stroke-width="1.3"/>
+ <path d="M-490 0C-432 92 448 95 490 0" stroke-width="5" opacity=".64"/>
+ <path d="M-478 0C-432 85 428 92 478 0" stroke-width="1"/>
+ <path d="M-460 0C-425 77 421 84 460 0" stroke-width="7" opacity=".52"/>
+ <path d="M-429 0C-395 72 389 77 429 0" stroke-width="2.2"/>
+ <path d="M-424 0C-379 69 392 71 424 0" stroke-width=".9"/>
+ <path d="M-400 0C-361 62 354 69 400 0" stroke-width=".75"/>
+</g>
+</svg>

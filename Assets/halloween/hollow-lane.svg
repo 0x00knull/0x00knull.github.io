@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 352">
+  <defs>
+    <pattern id="scratches" width="12" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+      <path d="m0 2 6-.4m4 4 2-.2" stroke="#d299ab" stroke-width=".85" opacity=".53"/>
+    </pattern>
+    <g id="tree">
+      <path fill="#222126" d="m-38 3 23-8 6-46-6-40-20-17-18-6-19-20 21 14 15 7-5-16-13-19 17 15 9 24 13 9-3-29 5-17-12-24 16 18 8-23-4 30-6 16 4 24 8 17 7-32 17-22 9-30-3 33 17-8 14-15-9 17-21 13-14 22-3 32 14-14 2-13 1 10 22-11-12 12-10 5-18 19-2 29 4 25 18 14-20-4-8-4-14 6 6-7Z"/>
+      <g fill="none" stroke="#28252a" stroke-linecap="round">
+        <path d="m-67-130-6-11-6-3m10 12-11-3m35 6-1-14-5-10m57-15 5-8-1-10m-23 24-1-10-7-7m55 39 5-12-1-8m23-10 6-8m-11 14 10-2m-19 50 11-10m-102-46-8-5" stroke-width="1.6"/>
+        <path d="m-6-7 6-39-4-31m6 62 1-28m-13-47-12-14m38 25 7-20" stroke="#997a70" stroke-width=".95"/>
+      </g>
+    </g>
+    <g id="grass" fill="#242328"><path d="m0 0-6-15 9 12-1-22 5 19 4-15-1 18 8-8-5 12Z"/></g>
+    <g id="stone" fill="#39333b" stroke="#252329" stroke-width="1.7">
+      <path d="M-9 0v-17q1-10 9-10 9 0 9 10V0Z"/><path d="M-5-15h9m-8 3h7" stroke="#8d7373" stroke-width="1"/>
+    </g>
+    <path id="slope" d="M0 302q85-32 155-30t144-16q63-19 127-10 38 4 63-2 60-14 109 7 64 24 162 1v100H0Z"/>
+  </defs>
+  <g opacity=".85"><use href="#tree" transform="translate(236 268) scale(-.29 .32)"/><use href="#tree" transform="translate(565 252) scale(.38)"/></g>
+  <use href="#slope" fill="#44354c"/><use href="#slope" fill="url(#scratches)"/>
+  <!-- The lane curves back to the manor door. -->
+  <path fill="#af7e82" d="M431 245q-27 7-57 10-57 8-22 18 18 5 52 8 52 8 7 23-48 18-137 48h176q20-11 49-23 62-28 2-44-35-8-99-15-59-7-9-14 31-5 45-11Z"/>
+  <g fill="none" stroke="#493d45" stroke-linecap="round" opacity=".8">
+    <path d="M414 252q-76 13-27 18t94 15m-152 60q57-21 92-29t39-19m-48 50q75-26 76-39m-129 18 25-9m94-14 8-4m-97-20 14 2m39 14 13-3m-27 24 18-6m-43-33 11 2"/>
+  </g>
+  <!-- The entrance crosses the bend at y=297. The rails end at its two stone posts. -->
+  <g fill="none" stroke="#26252b" stroke-linecap="round">
+    <path d="M178 275q126-8 249 9m-249-2q129-7 249 10M527 284q54-4 112-19m-112 27q56-4 112-19" stroke-width="2.6"/>
+    <path d="m185 288-1-18m25 17-1-19m25 18-1-18m26 18-1-19m27 20-1-19m28 21-1-20m27 23-1-21m26 24-1-21m27 24-1-22m25 24-1-22M548 294l1-20m19 17 1-20m19 16 1-19m19 14 1-20m20 14 1-18" stroke-width="3.2"/>
+  </g>
+  <g><use href="#stone" transform="translate(600 258) rotate(12) scale(.64)"/><use href="#stone" transform="translate(631 265) rotate(-7) scale(.85)"/>
+    <use href="#stone" transform="translate(660 265) rotate(10) scale(.6)"/>
+    <path d="m613 256 2-24m-8 7 14 1" fill="none" stroke="#302a31" stroke-width="4"/>
+  </g>
+  <use href="#tree" transform="translate(691 287) scale(1.15 1.2)"/>
+  <path fill="#242429" d="M0 323q60-25 116-22 61 6 115-3 40-8 70-4-59 5-97 26-33 19-69 32H0Zm466 29q71-26 114-48 59-31 106-23 37 6 74-10v81Z"/>
+  <g fill="none" stroke="#796563" stroke-width=".9" opacity=".84">
+    <path d="M503 346q67-26 103-43 36-16 61-15m-124 55q53-29 88-39m-604 13q42-13 78-10m-50 14 43-9m545-20 14-2m22-1 11 1"/>
+  </g>
+  <use href="#grass" transform="translate(64 311) scale(.66)"/><use href="#grass" transform="translate(110 304) scale(.5)"/>
+  <use href="#grass" transform="translate(585 310) scale(.61)"/><use href="#grass" transform="translate(711 293) scale(.95)"/>
+</svg>

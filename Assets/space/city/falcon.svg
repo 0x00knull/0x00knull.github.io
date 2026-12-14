@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="940" viewBox="18 19 185 235" role="img" aria-labelledby="title desc">
+<title id="title">Colored Millennium Falcon inspired spacecraft</title>
+<desc id="desc">Top-down colored vector spacecraft with twin forward mandibles, offset cockpit, circular hull, weathered sci-fi plating and blue engine glow.</desc>
+<defs>
+  <linearGradient id="hullPaint" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ebe5dc"/>
+    <stop offset="55%" stop-color="#d7d0c6"/>
+    <stop offset="100%" stop-color="#bdb5aa"/>
+  </linearGradient>
+  <linearGradient id="hullPaint2" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0%" stop-color="#f2ede4"/>
+    <stop offset="100%" stop-color="#c7beb2"/>
+  </linearGradient>
+  <linearGradient id="darkMetal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#5d6169"/>
+    <stop offset="60%" stop-color="#363b43"/>
+    <stop offset="100%" stop-color="#20242c"/>
+  </linearGradient>
+  <linearGradient id="midMetal" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0%" stop-color="#a9adb4"/>
+    <stop offset="100%" stop-color="#6b7178"/>
+  </linearGradient>
+  <linearGradient id="rimMetal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#e7e0d5"/>
+    <stop offset="100%" stop-color="#91897f"/>
+  </linearGradient>
+  <linearGradient id="redPlate" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#9b6659"/>
+    <stop offset="100%" stop-color="#6f433c"/>
+  </linearGradient>
+  <linearGradient id="glassBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#d8edf9"/>
+    <stop offset="50%" stop-color="#8db3c8"/>
+    <stop offset="100%" stop-color="#506775"/>
+  </linearGradient>
+  <linearGradient id="engineBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ccfbff"/>
+    <stop offset="50%" stop-color="#59d6ff"/>
+    <stop offset="100%" stop-color="#1277d2"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="1.6" result="b"/>
+    <feMerge>
+      <feMergeNode in="b"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  <style>
+    .outline{fill:#11151a;stroke:#11151a;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+    .hull{fill:url(#hullPaint);stroke:#272d33;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+    .hull2{fill:url(#hullPaint2);stroke:#2a3037;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+    .dark{fill:url(#darkMetal);stroke:#1d2329;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+    .mid{fill:url(#midMetal);stroke:#20262c;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+    .rim{fill:url(#rimMetal);stroke:#31363d;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+    .accent{fill:url(#redPlate);stroke:#3a2523;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+    .line{fill:none;stroke:#6c716f;stroke-width:1.0;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+    .heavy{fill:none;stroke:#7b817e;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+    .window{fill:url(#glassBlue);stroke:#2a3138;stroke-width:1.15;stroke-linejoin:round}
+    .vent{fill:#262d34;stroke:#d6d0c6;stroke-width:1.35}
+    .hole{fill:#14181d}
+    .engine{fill:url(#engineBlue);filter:url(#glow)}
+  </style>
+</defs>
+
+<g id="silhouette">
+  <path class="outline" d="M59 92 91 25 Q92 23 94 23 H98 Q101 23 101 26 V60 H120 V26 Q120 23 123 23 H128 Q130 23 131 26 L163 92 Q170 97 174 102 L174 96 179 84 Q180 81 184 81 H187 Q191 81 192 85 L196 96 V119 Q196 121 194 122 L187 126 Q192 134 195 143 L185 147 Q191 148 191 153 V167 Q191 170 185 171 L195 174 Q189 199 171 219 L169 220 V226 Q147 249 111 249 Q76 249 52 227 V220 Q34 201 26 176 L35 172 Q30 171 30 167 V153 Q30 149 35 147 L26 144 Q34 112 59 92 Z"/>
+</g>
+
+<g id="mandibles">
+  <path class="hull2" d="M59 92 91.7 25 H99 V74 Q78 79 59 92 Z"/>
+  <path class="hull2" d="M122 25 H128.3 L162 92 Q143 79 122 74 Z"/>
+  <path class="line" d="M61 88 93 26.5 H97.5 M123.5 26.5 H127 L159 88"/>
+  <path class="accent" d="M85 37.5 92 37 90.5 50 82.7 49.2 Z"/>
+  <path class="accent" d="M129.7 37 137.2 37.5 139.5 48.5 132.2 50 Z"/>
+  <g>
+    <circle class="rim" cx="87.3" cy="57.8" r="5.6"/>
+    <circle class="rim" cx="133.7" cy="57.8" r="5.6"/>
+    <circle class="hole" cx="87.3" cy="57.8" r="3.1"/>
+    <circle class="hole" cx="133.7" cy="57.8" r="3.1"/>
+  </g>
+</g>
+
+<g id="hull">
+  <path class="hull" d="M27 143 C37 107 70 74 110.5 73.6 C150 74 184 104 194 143 L180 148 H40 Z"/>
+  <path class="mid" d="M30.5 150 Q32 148 38 148 H183 Q190 149 190 153 V167 Q189 170 183 171 H38 Q31 170 30.5 166 Z"/>
+  <path class="hull" d="M27 176 40 171 H181 L194 175 Q188 201 171 218 L168 220 168 226 Q145 247.5 110.5 247.5 Q76 247.5 53 226 V220 Q34 201 27 176 Z"/>
+  <path class="line" d="M29 142 C40 107 71 76 110.5 76 M192 142 C183 107 151 76 110.5 76 M29 177 Q36 202 52 217 M192 177 Q185 202 170 217 M54 225 Q78 247 111 246 Q145 246 167 225"/>
+  <path class="heavy" d="M39.5 149 C42 116 71 87 110.5 87 C148 87 178 114 182 149 M39.5 169 Q43 192 59 209 M182 169 Q178 191 162 209"/>
+  <path class="heavy" d="M52 219 Q78 243 110.5 243 Q143 243 169 219"/>
+  <path class="line" d="M51 220 96 175 M170 220 125 175"/>
+  <path class="line" d="M54 228 Q77 250 111 249 Q146 249 167 228"/>
+
+  <path class="accent" d="M50 95 61 96.5 59 108 44.5 104.5 Z" opacity=".9"/>
+  <path class="accent" d="M160.5 96.5 172 94.2 176.2 104.8 161.3 108 Z" opacity=".9"/>
+  <path class="accent" d="M46.5 210.5 57.8 205.3 61 215.2 49 219.4 Z"/>
+  <path class="accent" d="M162.5 205.3 174 210.5 171.2 220 159.4 215.2 Z"/>
+</g>
+
+<g id="spine">
+  <path class="hull2" d="M100.5 60.5 H120.5 L125 137 Q124.5 139 122 139 H99 Q96 139 96 137 Z"/>
+  <path class="mid" d="M106.5 83.8 H114.6 V134.8 H106.5 Z"/>
+  <path class="line" d="M101.3 63 H119.7"/>
+  <g>
+    <circle class="rim" cx="76.4" cy="78.3" r="5.3"/>
+    <circle class="rim" cx="144.7" cy="78.3" r="5.3"/>
+    <circle class="hole" cx="76.4" cy="78.3" r="2.8"/>
+    <circle class="hole" cx="144.7" cy="78.3" r="2.8"/>
+  </g>
+  <path class="dark" d="M108.4 66.5 H112.6 V75.2 H108.4 Z"/>
+</g>
+
+<g id="cockpit">
+  <path d="M131.5 136 141 148 194.7 121 Q196 120 196 117 V96 L191.5 84 Q190 81 186.7 81 H183.5 Q180.3 81 179 84 L174 96 V110 Z" fill="#1c2127" stroke="#14191d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="hull2" d="M131.5 136 140 147.5 194.5 120.5 V96 L190 84 Q189 82 186.5 82 H183.5 Q181 82 180 84 L175 96 V110 Z"/>
+  <path class="window" d="M177 97 Q185 90 192.5 97 L191 107.5 H178 Z"/>
+  <path class="line" d="M133.7 137 184 108.5 V94.5 Q185 92.5 186 94.5 V111 L136 141"/>
+  <path class="mid" d="M136 141 140 147 146 139 142 136 Z"/>
+  <path class="line" d="M178 94 181.5 84 M191 94 188.5 84"/>
+  <path class="dark" d="M183 85.2 H184.5 V91 H183 Z M186 85.2 H187.5 V91 H186 Z"/>
+</g>
+
+<g id="docking-ring">
+  <path class="mid" d="M40 149 91 150.5 V167.5 L40 169 Z"/>
+  <path class="mid" d="M130 150.5 181.5 149 V169 L130 167.5 Z"/>
+  <path class="line" d="M40 147 91 148.7 M40 171 92 169.2 M130 148.7 181.5 147 M130 169.2 181.5 171"/>
+  <circle class="rim" cx="49" cy="159.5" r="2.6"/><circle class="rim" cx="68.8" cy="159.5" r="2.6"/><circle class="rim" cx="159.8" cy="159.5" r="2.6"/>
+  <circle class="hole" cx="49" cy="159.5" r="1.15"/><circle class="hole" cx="68.8" cy="159.5" r="1.15"/><circle class="hole" cx="159.8" cy="159.5" r="1.15"/>
+  <path class="line" d="M33 152 V166 M188 152 V166"/>
+</g>
+
+<g id="central-hub">
+  <circle class="mid" cx="110.5" cy="159.5" r="20.5"/>
+  <circle class="rim" cx="110.5" cy="151.7" r="8.3"/>
+  <circle class="hole" cx="110.5" cy="151.7" r="3"/>
+  <circle class="hole" cx="116.000" cy="151.700" r="1.05"/><circle class="hole" cx="114.389" cy="155.589" r="1.05"/><circle class="hole" cx="110.500" cy="157.200" r="1.05"/><circle class="hole" cx="106.611" cy="155.589" r="1.05"/><circle class="hole" cx="105.000" cy="151.700" r="1.05"/><circle class="hole" cx="106.611" cy="147.811" r="1.05"/><circle class="hole" cx="110.500" cy="146.200" r="1.05"/><circle class="hole" cx="114.389" cy="147.811" r="1.05"/>
+</g>
+
+<g id="upper-details">
+  <path class="heavy" d="M70 139 Q78 126 91.5 119"/>
+  <path class="line" d="M68 110 L69 117 Q70 121 74 121 Q79 121 80 116 L80 109 M71 110 72 116 Q74 119 77 116 L78 110"/>
+  <ellipse cx="74.4" cy="106.4" rx="10" ry="3.15" fill="#5a5e64" stroke="#d8d2c8" stroke-width="1.25"/>
+  <path class="line" d="M74.4 101.9 V107.3"/>
+  <path d="M72.9 101.8 H76 V105.6 H72.9 Z" fill="#ddd7cd"/>
+  <path class="dark" d="M131.5 112.5 136 104.9 Q145 109 152.1 116.7 L146 122.1 Z"/>
+</g>
+
+<g id="rear-details">
+  <path class="dark" d="M54.6 181.7 69.7 175.7 74.1 183.6 61.5 194 Z M147 183.6 151.4 175.7 166.4 181.7 159.5 194 Z"/>
+  <g>
+    <circle class="vent" cx="95.2" cy="192.2" r="7.1"/><circle class="vent" cx="110.5" cy="194" r="7.1"/><circle class="vent" cx="125.8" cy="192.2" r="7.1"/>
+    <circle class="vent" cx="89.8" cy="207.6" r="7.1"/><circle class="vent" cx="110.5" cy="211.2" r="7.1"/><circle class="vent" cx="131.2" cy="207.6" r="7.1"/>
+    <path d="M89 192.2h12.4M104.3 194h12.4M119.6 192.2h12.4M83.6 207.6H96M104.3 211.2h12.4M125 207.6h12.4" stroke="#6f8aa0" stroke-width="1" opacity=".45"/>
+  </g>
+</g>
+
+<g id="engine-strip">
+  <path class="mid" d="M75 228.8 Q110.5 237.8 146 228.8 L145.2 236.2 Q110.5 243 75.8 236.1 Z"/>
+  <path class="engine" d="M79 230.8 Q110.5 236.8 142 230.8 L141.6 234.2 Q110.5 239.8 79.4 234.2 Z"/>
+  <path d="M84 231.8 84 234.7 M92 232.7 92 235.6 M100 233.7 100 236.1 M108 234.1 108 236.6 M116 234.1 116 236.6 M124 233.5 124 236.1 M132 232.8 132 235.7 M140 231.9 140 234.6" stroke="#dffcff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+</g>
+</svg>

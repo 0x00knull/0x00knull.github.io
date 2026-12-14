@@ -1,0 +1,85 @@
+/* Star Wars • amber starlight and deep indigo */
+:root[data-writeup-theme=starwars] {
+    --bg-void:#070a13; --bg-surface:#101622; --bg-surface-elevated:#1a2132; --bg-surface-hover:#232c43;
+    --text-primary:#fff6e5; --text-secondary:#d5dbea; --text-muted:#b8c3d7; --text-dim:#9ea8c1;
+    --red:#ffd077; --red-neon:#ffe7a4; --cyan:#90cbff; --amber:#ffb374; --detail-accent:#fbbe70;
+    --border:#36405a; --border-subtle:#222a3d; --dusk:#191b32; --mist:#111b2d;
+    --season-logo-filter:brightness(0) saturate(100%) invert(87%) sepia(36%) saturate(744%) hue-rotate(333deg);
+}
+:root.season-light[data-writeup-theme=starwars] {
+    --bg-void:#f8f3e9; --bg-surface:#fffaf3; --bg-surface-elevated:#eee5d4; --bg-surface-hover:#e5d8c4;
+    --text-primary:#1a2333; --text-secondary:#353953; --text-muted:#5f5564; --text-dim:#635b6c;
+    --red:#88430e; --red-neon:#6f3107; --cyan:#145084; --amber:#823b1e; --detail-accent:#94521c;
+    --border:#c8bba8; --border-subtle:#e0d4be; --dusk:#d9c9bf; --mist:#e4dfde;
+    --season-logo-filter:brightness(0) saturate(100%) invert(27%) sepia(33%) saturate(1070%) hue-rotate(328deg);
+}
+[data-writeup-theme=starwars] .christmas-toggle .season-icon,
+[data-writeup-theme=starwars] .writeup-article h2::before {
+    width:24px; height:18px; transform:none; background:var(--red);
+    mask:url('../Assets/space/city/wing.svg') center / contain no-repeat;
+}
+@media screen {
+    :root.reader-has-scenery[data-writeup-theme=starwars] .hero-header-row {
+        --bg-void:#070a13; --text-primary:#fff6e5; --text-secondary:#d5dbea; --border:#36405a;
+        background:var(--bg-void);
+    }
+    :root.reader-has-scenery[data-writeup-theme=starwars] .insignia-identity.personal .insignia-name { color:#ff8b83; }
+    :root.reader-has-scenery[data-writeup-theme=starwars] .team-insignia-badge .v1olet-wrap { background:none; padding:0; }
+}
+.reader-scenery[data-scene=starwars] {
+    background:#070a13;
+}
+.reader-scenery[data-scene=starwars] > :is(svg,canvas) {
+    position:absolute; width:100%; height:100%; inset:0; mask:none; opacity:1;
+}
+.reader-scenery[data-scene=starwars] > .orbit-film { transform:translateZ(0); }
+.reader-scenery[data-scene=starwars]::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg,var(--bg-void),transparent 62%),
+        linear-gradient(0deg,var(--bg-void),transparent 17%);
+}
+@media screen and (min-width:761px) {
+    :root.reader-has-scenery[data-writeup-theme=starwars] .hero-header-row { min-height:clamp(358px,35.2vw,694px); }
+    :root.reader-has-scenery[data-writeup-theme=starwars] .hero-info-col { width:min(40%,570px); }
+    .reader-scenery[data-scene=starwars]::after {
+        background:linear-gradient(90deg,var(--bg-void) 0%,color-mix(in srgb,var(--bg-void) 98%,transparent) 25%,
+            color-mix(in srgb,var(--bg-void) 87%,transparent) 39%,transparent 53%),
+            linear-gradient(0deg,var(--bg-void),transparent 14%);
+    }
+}
+@media screen and (max-width:760px) {
+    :root.reader-has-scenery[data-writeup-theme=starwars] .hero-header-row { padding-bottom:61vw; }
+    .reader-scenery[data-scene=starwars] { height:61vw; top:auto; }
+    .reader-scenery[data-scene=starwars]::after {
+        background:linear-gradient(180deg,var(--bg-void),transparent 18% 86%,var(--bg-void));
+    }
+}
+:root:not(.fx-starfield) .orbit-stars,:root:not(.fx-constellations) .orbit-chart,
+:root:not(.fx-planets) .orbit-worlds,:root:not(.fx-weather) .orbit-weather,
+:root:not(.fx-aurora) .orbit-aurora { display:none; }
+.orbit-controls { display:none; }
+@media screen {
+    [data-writeup-theme=starwars].reader-has-scenery .orbit-controls {
+        position:absolute; right:max(18px,var(--reader-gutter)); bottom:14px;
+        display:flex; align-items:center; padding:2px;
+        border:1px solid #e9f5ff33; border-radius:32px;
+        background:#060a17db; color:#ffedbd;
+    }
+}
+.orbit-controls button {
+    display:grid; place-items:center; width:36px; height:36px; padding:0;
+    border:0; border-radius:50%; background:transparent; color:inherit; cursor:pointer;
+}
+.orbit-controls button[hidden],.orbit-controls:not(.is-paused) .port-play,
+.orbit-controls.is-paused .port-pause { display:none; }
+.orbit-controls button:hover,.orbit-controls button:focus-visible { background:#ffffff19; color:#ffd077; }
+.orbit-controls button:focus-visible { outline:2px solid #ffd077; }
+.orbit-controls svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round; }
+.orbit-controls .port-pause { stroke-width:3; }
+.orbit-controls .port-play { fill:currentColor; }
+@media screen and (max-width:760px) {
+    [data-writeup-theme=starwars].reader-has-scenery .orbit-controls { right:10px; bottom:5px; padding:0; }
+    .orbit-controls button { width:32px; height:32px; }
+    .orbit-controls svg { width:16px; height:16px; }
+}
+@media print { :root[data-writeup-theme=starwars] .reader-scenery { display:none; } }

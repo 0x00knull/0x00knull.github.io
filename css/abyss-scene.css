@@ -1,0 +1,95 @@
+/* Abyss • The text column and the water meet in shadow. */
+:root[data-writeup-theme=abyss] {
+    --bg-void:#020910; --bg-surface:#08151e; --bg-surface-elevated:#0d212d; --bg-surface-hover:#0f2a37;
+    --text-primary:#eaf6fb; --text-secondary:#c1d6df; --text-muted:#95b6c1; --text-dim:#82a5b1;
+    --red:#81dbd7; --red-neon:#c3fbf4; --cyan:#88bfd5; --amber:#f0b577; --detail-accent:#e3a66f;
+    --border:#254451; --border-subtle:#132d38; --dusk:#071925; --mist:#040f18;
+    --season-logo-filter:brightness(0) saturate(100%) invert(80%) sepia(10%) saturate(960%) hue-rotate(134deg);
+}
+:root.season-light[data-writeup-theme=abyss] {
+    --bg-void:#e6eff0; --bg-surface:#f7fbfb; --bg-surface-elevated:#dcebec; --bg-surface-hover:#cde0e5;
+    --text-primary:#092d3e; --text-secondary:#1e414d; --text-muted:#345b6b; --text-dim:#436570;
+    --red:#00615f; --red-neon:#034e58; --cyan:#1a5f81; --amber:#944305; --detail-accent:#9d4f1f;
+    --border:#9cb9bf; --border-subtle:#c0d6db; --dusk:#b0d6dc; --mist:#ddebed;
+    --season-logo-filter:brightness(0) saturate(100%) invert(26%) sepia(67%) saturate(785%) hue-rotate(139deg);
+}
+:root[data-writeup-theme=abyss] body.writeup-body {
+    background: radial-gradient(ellipse 42vw 75vh at 0 15%,var(--mist),transparent),var(--bg-void);
+}
+[data-writeup-theme=abyss] .christmas-toggle .season-icon {
+    background:url('../Assets/abyss/trench/echo.svg') center / contain no-repeat; width:25px; mask:none;
+}
+[data-writeup-theme=abyss] .writeup-article h2::before {
+    width:25px; height:17px; border:none; transform:none; border-radius:0;
+    background:var(--red); mask:url('../Assets/abyss/trench/echo.svg') center / contain no-repeat;
+}
+[data-writeup-theme=abyss] .hero-info-col .writeup-title {
+    letter-spacing:-.042em; color:var(--text-primary);
+}
+[data-writeup-theme=abyss] .hud-label { color:var(--text-muted); }
+[data-writeup-theme=abyss] .hud-card-body { position:relative; }
+[data-writeup-theme=abyss] .writeup-body .hud-spec-card {
+    position:relative; border-top-color:var(--border); padding-block:21px;
+}
+[data-writeup-theme=abyss] .writeup-body .hud-spec-card::before {
+    content:""; display:block; position:absolute; height:5px; top:0; left:0; right:0; width:auto;
+    background:repeating-linear-gradient(90deg,var(--border) 0 1px,transparent 1px 12px);
+    mask-image:linear-gradient(90deg,#000,transparent 35% 65%,#000); pointer-events:none; opacity:.74;
+}
+[data-writeup-theme=abyss] .writeup-article :is(a, strong) { text-shadow:none; }
+.reader-scenery[data-scene=abyss] { background:var(--bg-void); }
+.hadal-view {
+    position:absolute; width:min(65%,1350px); aspect-ratio:16/9; top:50%; right:0;
+    transform:translateY(-50%); overflow:hidden;
+    background:radial-gradient(ellipse 78% 103% at 28% -16%,#0e4656,#022035 48%,#010b13);
+    mask-image:linear-gradient(90deg,transparent 0%,#0002 10%,#000a 22%,#000 34%);
+}
+.hadal-floor,.hadal-view canvas,.hadal-view::after { position:absolute; inset:0; width:100%; height:100%; }
+.hadal-floor { background:url('../Assets/abyss/trench/hadal.webp') center / cover no-repeat; }
+.hadal-floor::after { content:""; position:absolute; inset:0; background:linear-gradient(140deg,#00101b35,transparent 35%,#00081149); }
+:root:not(.fx-reef) .hadal-floor { display:none; }
+.hadal-view::after {
+    content:"";
+    background:linear-gradient(to top,var(--bg-void) .5%,transparent 13%),
+        linear-gradient(to bottom,#00091137,transparent 12%);
+}
+@media screen and (min-width:761px) {
+    :root.reader-has-scenery[data-writeup-theme=abyss] .hero-info-col { width:min(40.5%,565px); }
+    :root.reader-has-scenery[data-writeup-theme=abyss] .hero-header-row { min-height:clamp(335px,36.5vw,756px); }
+}
+@media screen and (min-width:761px) and (max-width:1070px) {
+    .hadal-view { mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(0deg,transparent,#000 14% 87%,transparent); mask-composite:intersect; }
+}
+@media screen and (max-width:760px) {
+    :root.reader-has-scenery[data-writeup-theme=abyss] .hero-header-row { padding-bottom:60vw; }
+    .reader-scenery[data-scene=abyss] { height:60vw; top:auto; }
+    .hadal-view { top:auto; bottom:0; transform:none; width:100%; height:60vw; mask-image:linear-gradient(0deg,black 79%,transparent 100%); }
+}
+.dive-controls { display:none; }
+@media screen {
+    :root.reader-has-scenery[data-writeup-theme=abyss] .dive-controls:not([hidden]) {
+        position:absolute; right:max(16px,var(--reader-gutter)); bottom:12px;
+        display:flex; align-items:center; border:1px solid #97d4e040; border-radius:24px;
+        background:#020f19bb; color:#def7fa; padding:2px;
+    }
+}
+.dive-controls button {
+    background:transparent; color:inherit; border:none; cursor:pointer; width:36px; height:36px; border-radius:50%;
+    display:grid; place-items:center; padding:0;
+}
+.dive-controls button:hover,.dive-controls button:focus-visible { background:#b1f7f71c; color:#a1fcf4; }
+.dive-controls button:focus-visible { outline:2px solid #acf6ed; }
+.dive-controls svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+.dive-controls .dive-pause { stroke-width:3.6; }
+.dive-controls .dive-resume { fill:currentColor; }
+.dive-controls.is-paused .dive-pause,.dive-controls:not(.is-paused) .dive-resume { display:none; }
+@media screen and (max-width:520px) { .dive-controls { bottom:6px; } }
+/* Even in the light reader the water column stays dark. */
+@media screen {
+    :root.season-light.reader-has-scenery[data-writeup-theme=abyss] .hero-header-row {
+        --bg-void:#020910; --text-primary:#eaf6fb; --text-secondary:#c1d6df; --border:#254451;
+        background:var(--bg-void);
+    }
+    :root.season-light.reader-has-scenery[data-writeup-theme=abyss] .insignia-identity.personal .insignia-name { color:#ff8b83; }
+    :root.season-light.reader-has-scenery[data-writeup-theme=abyss] .team-insignia-badge .v1olet-wrap { background:none; padding:0; }
+}

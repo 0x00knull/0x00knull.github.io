@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -190 520 190">
+<defs>
+ <linearGradient id="titanium" x1=".4" y1="0" x2=".55" y2="1"><stop stop-color="#9eafae"/><stop offset=".18" stop-color="#576974"/><stop offset=".69" stop-color="#23333f"/><stop offset="1" stop-color="#10171c"/></linearGradient>
+ <linearGradient id="plate" x1=".1" y1=".3" x2=".8" y2="1"><stop stop-color="#4b606a"/><stop offset=".39" stop-color="#242f38"/><stop offset="1" stop-color="#0c1118"/></linearGradient>
+ <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#fff8d8"/><stop offset=".13" stop-color="#95ebf9"/><stop offset=".35" stop-color="#387289"/><stop offset=".77" stop-color="#112437"/><stop offset="1" stop-color="#131b24"/></linearGradient>
+ <linearGradient id="heat"><stop stop-color="#1f2a31"/><stop offset=".36" stop-color="#5c6e78"/><stop offset=".59" stop-color="#212d38"/><stop offset="1" stop-color="#13191d"/></linearGradient>
+ <pattern id="fins" width="5" height="13" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)"><path d="M0 0v13" stroke="#45565c" stroke-width="2"/><path d="M2 0v13" stroke="#060b14" stroke-width="3"/></pattern>
+ <pattern id="rivets" width="10" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".65" fill="#c2d9e3"/></pattern>
+ <path id="hull" d="M-206-104-169-123-34-126 17-118 94-121 182-91 244-73 231-55 175-43 115-42 72-33-135-36-204-62Z"/>
+</defs>
+<!-- Far stabiliser and radio masts -->
+<path fill="#19202a" d="M-153-97-177-163-154-167-81-117-20-113-3-157 2-157 3-107Z"/>
+<path d="M-60-124v-32m8 30v-18m86 28 14-29m69 27 16-9m80 60 45-5" fill="none" stroke="#8298a1" stroke-width="1.9"/>
+<path d="M-100-111-81-134H-9L0-117 64-120 85-136 112-135 145-110" fill="#0f171c"/>
+<path d="m78-127 11-7h21l22 15" fill="none" stroke="#ebcc9c" stroke-width="1.6"/>
+<use href="#hull" fill="url(#titanium)"/>
+<path fill="#0b1118" d="m-204-83 237-3 13 11 137-7 61 9-13 18-60 13-42 4-55 8H-124l-80-32Z"/>
+<path fill="#25313c" d="m-80-49 189-6 22-13 91-2 11 6-64 14-81 6-14 12H-73Z"/>
+<path d="M-88-36H63m17-5h31m31-5 45-5m21-7 24-7" stroke="#8da4b0" stroke-width="1.6"/>
+<path fill="url(#heat)" d="M-190-62h59l-1 19-13 8h-36l-9-5ZM74-50h45l-3 15-9 5H83l-5-4Z"/>
+<path d="M-180-36h37m226 5h26" stroke="#adf9ff" stroke-width="2"/>
+<!-- Cockpit glazing -->
+<path d="m76-118 17-10 28 1 47 22 26 19-87-4Z" fill="#0c1419"/>
+<path d="m87-117 12-7h18l7 11-20 12Zm38-7 32 17-23 8Zm36 20 22 15-43-7Z" fill="url(#glass)"/>
+<path d="m122-126 42 21 29 20 52 11-5 6-69-14-96-4-12-17-19 1 6-10 23-2 21 19 49 3 12 3-23-10 50 10Z" fill="#586671"/>
+<path d="m91-128 30 1 42 21 30 20 52 12" stroke="#ffe2af" fill="none" stroke-width="1.5"/>
+<path d="M5-117 49-120 66-101 82-86 47-84 32-91 8-89Z" fill="#2b3840" stroke="#17232d"/>
+<path d="M24-114h12l24 25H47Z" fill="#a96e43"/>
+<path d="m-39-117 32 2 15 17-22 26-23-7Z" fill="#27343a"/>
+<path d="M132-79h48v6h-48zM-90-126h49v13h-49Z" fill="url(#fins)"/>
+<path d="M-82-128h34m17 3 57 6m28 0 23-2" stroke="#ffc899" stroke-width="1.2"/>
+<!-- Near wing, layered heat shielding and engine housing -->
+<path d="m-190-101-54-82 47 3 81 53 67 30Z" fill="url(#plate)"/>
+<path d="m-239-179 38 4 57 40-55-24-18-3Z" fill="#6d8187"/>
+<path d="m-217-154 17 2 24 21-26-3Z" fill="#b58154"/>
+<path d="m-245-183 48 2 79 53" fill="none" stroke="#b4d0d3" stroke-width="1.5"/>
+<path d="m-231-100 33-23 85-4 98 26 57 29-94 12-162-12Z" fill="#111920"/>
+<path d="M-210-116-141-128-60-121 18-92-6-66-168-72-224-87Z" fill="url(#titanium)"/>
+<path d="m-62-121 39 9 49 23-11 11-54-20Z" fill="#273942"/>
+<path d="m-182-118 68-6 19 17-72 1Z" fill="#314049"/>
+<path d="m-249-100 82-15 102 20 95 6-77 24-103 3-92-20Z" fill="url(#plate)"/>
+<path d="m-250-100 29-5 77-1 86 11 80 5-4 3-158-11-101 4Z" fill="#829397"/>
+<path d="M-244-99-229-102-154-105-56-94 24-89" fill="none" stroke="#dbdfd1"/>
+<path d="M-164-94h73l6 12h-73Z" fill="url(#fins)"/>
+<path d="M-169-77h112v4h-112Z" fill="url(#rivets)"/>
+<path d="M-92-67-40-70 18-85 85-82 69-59-11-45-70-48Z" fill="#131e27"/>
+<path d="m-24-68 51-13 48 2-5 9-87 15Z" fill="#2a3842"/>
+<path d="M-200-99h26l9 23-24 2Z" fill="#29363d"/>
+<path d="m-221-97 9 1 9 17-8-2Zm15 1 5 1 9 18-6-1Z" fill="#a6683a"/>
+<path d="M-234-94h11m155 7h17m4 0h8m110 15h11m116 2h8" stroke="#f3d38e" stroke-width="2.3"/>
+<path d="M-136-60h53m17 4h24m9 0h6m74-12h15" stroke="#74bfce" stroke-width="1.7"/>
+<path d="M-139-102H-75m9 0h9m-31 32h46m-5 22h76m18-50h19m67 19h35" stroke="#b5cdd4" opacity=".56" stroke-width=".8" stroke-dasharray="7 4 2 6"/>
+</svg>

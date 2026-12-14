@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 88">
+  <defs>
+    <linearGradient id="shell" x2=".1" y2="1">
+      <stop stop-color="#c1c9bd"/><stop offset=".26" stop-color="#93a0a2"/><stop offset=".75" stop-color="#465867"/><stop offset="1" stop-color="#24333a"/>
+    </linearGradient>
+    <pattern id="glass" width="19" height="20" patternUnits="userSpaceOnUse">
+      <rect width="15" height="20" fill="#183246"/><path d="M0 1h14" stroke="#c7eeed" stroke-width="2"/>
+      <path d="M4 2h10L0 17V8Z" fill="#355365"/>
+      <path d="M0 16h12" stroke="#d6a775" stroke-width="1.8"/>
+    </pattern>
+  </defs>
+  <path d="M34 12 50 3h83l14 8h46l15 8-157 9Z" fill="#273a47"/>
+  <path d="M10 16h192l26 5 29 26v18l-21 8H10L2 63V35Z" fill="url(#shell)"/>
+  <path d="M13 18h178v24H13Z" fill="#1b2531"/>
+  <path d="M19 20h167v19H19Z" fill="url(#glass)"/>
+  <path d="M200 20h17l13 6 21 20-43-4Z" fill="#163044" stroke="#8cb0bf" stroke-width="2"/>
+  <path d="M210 22h8l9 3 16 16-12-1Z" fill="#537b89"/>
+  <path d="M5 45h201l8 7h43M91 59h65" stroke="#1c5467" stroke-width="6"/>
+  <path d="M9 61h224l-5 13H17Z" fill="#10212b"/>
+  <path d="M76 13h28v50H76Zm97 0h22v50h-22Z" stroke="#152533" stroke-width="3" fill="#41525d"/>
+  <path d="M80 20h19v31H80Zm97 0h14v31h-14Z" fill="#142330"/>
+  <path d="M80 19h19m79 0h13m-82 40h38" stroke="#fac587" stroke-width="2"/>
+  <path d="M244 56h12" stroke="#d8f7ff" stroke-width="4"/><path d="M1 51h8" stroke="#ff8455" stroke-width="4"/>
+</svg>

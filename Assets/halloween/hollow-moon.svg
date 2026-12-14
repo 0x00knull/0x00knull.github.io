@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270">
+  <defs>
+    <linearGradient id="light" x2=".35" y2="1">
+      <stop stop-color="#ffdb9a"/><stop offset=".54" stop-color="#ffb076"/><stop offset="1" stop-color="#dd7559"/>
+    </linearGradient>
+    <pattern id="rake" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M0 0h5" fill="none" stroke="#934c45" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="speck" width="17" height="19" patternUnits="userSpaceOnUse">
+      <path d="M2 4h.7m7 9 1.4-.5m4-11h.4M5 17h.4" stroke="#87443b" stroke-width=".85"/>
+    </pattern>
+    <clipPath id="rim"><circle cx="135" cy="135" r="115"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#e7ad79">
+    <circle cx="135" cy="135" r="123" opacity=".46" stroke-width=".65"/>
+    <circle cx="135" cy="135" r="129" opacity=".32" stroke-width=".8" stroke-dasharray="1 5"/>
+  </g>
+  <circle cx="135" cy="135" r="115" fill="url(#light)"/>
+  <g clip-path="url(#rim)">
+    <path fill="url(#rake)" opacity=".5" d="M12 154Q41 170 62 148q17-25 39-16 16 13 30 5 19-11 24 6 3 16 26 8 15-7 21 5 12 24 47 1l9 38-3 51-215 20ZM36 69q12-4 19-16 8-11 20-11-16 8-18 17-2 8-21 10Zm100-35q23 11 36 4 14-6 30 4 14 13 33 5l4 18q-16 8-30-2-24-18-44-14-11 2-29-15Z"/>
+    <g fill="none" stroke="#975749" opacity=".53" stroke-linecap="round">
+      <path d="M14 162q26 13 46-6t35-18q12-1 24 5t25-1m-129 24q24 15 51-7t37-16m-80 28q23 10 46-7t42-16m27-4q14-11 24 2t25 8m-52-5q14-11 25 1t24 9m11-8q13-10 23 2t25 1"/>
+      <path d="M35 102q12 5 17-2t20-6m-40 11q15 7 24-3 5-6 15-5m128 1q8-8 15-3t18-3m-31 10q6-7 14-3t18-4M74 66q7-6 14-4m-11 7q6-5 12-4m58-19q17 9 34 2t28 6m-92 53q8-7 15-5m-12 7q8-5 16-4"/>
+    </g>
+    <circle cx="135" cy="135" r="116" fill="url(#speck)" opacity=".47"/>
+  </g>
+</svg>

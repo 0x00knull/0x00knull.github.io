@@ -1,0 +1,194 @@
+{
+  "recentBadges": [
+    {
+      "id": "htb",
+      "label": "HTB",
+      "color": "#a9df69"
+    },
+    {
+      "id": "thm",
+      "label": "THM",
+      "color": "#ff8d92"
+    },
+    {
+      "id": "thm-aoc",
+      "label": "THM AOC",
+      "color": "#90d9f1"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "htb",
+      "name": "Hack The Box",
+      "description": "Hands-on cybersecurity labs featuring vulnerable machines, real-world attack scenarios, and penetration-testing challenges. Practice exploitation across Windows, Linux, Active Directory, web, and more.",
+      "image": "Assets/HTB.jpeg",
+      "categories": [
+        {
+          "id": "machine",
+          "name": "Machines",
+          "layout": "cards",
+          "tags": [],
+          "difficulties": [
+            "Easy",
+            "Medium",
+            "Hard",
+            "Insane"
+          ],
+          "editions": [],
+          "items": [
+            {
+              "slug": "forest",
+              "title": "Forest",
+              "displayName": "Forest",
+              "category": "machine",
+              "os": "Windows",
+              "difficulty": "Hard",
+              "tags": [
+                "ActiveDirectory",
+                "Kerberos"
+              ],
+              "image": "Forest.png"
+            },
+            {
+              "slug": "active",
+              "title": "Active",
+              "category": "machine",
+              "os": "Windows",
+              "difficulty": "Easy",
+              "tags": [
+                "AD",
+                "SMB"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "challenge",
+          "name": "Challenges",
+          "layout": "cards",
+          "tags": [],
+          "difficulties": [
+            "Very Easy",
+            "Easy",
+            "Medium",
+            "Hard",
+            "Insane"
+          ],
+          "editions": [],
+          "items": [
+            {
+              "slug": "baby-encryption",
+              "title": "Baby Encryption",
+              "category": "challenge",
+              "difficulty": "Very Easy",
+              "tags": [
+                "Crypto",
+                "Python"
+              ]
+            },
+            {
+              "slug": "shark-trace",
+              "title": "Shark Trace",
+              "category": "challenge",
+              "difficulty": "Medium",
+              "tags": [
+                "Wireshark",
+                "Forensics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thm",
+      "name": "TryHackMe",
+      "description": "Interactive cybersecurity labs covering networking, exploitation, privilege escalation, web security, and more. Learn through practical challenges and real-world environments.",
+      "image": "",
+      "categories": [
+        {
+          "id": "machine",
+          "name": "Rooms",
+          "layout": "cards",
+          "tags": [],
+          "difficulties": [
+            "Easy",
+            "Medium",
+            "Hard",
+            "Insane"
+          ],
+          "editions": [],
+          "items": [
+            {
+              "slug": "wreath",
+              "title": "Wreath",
+              "os": "Network",
+              "difficulty": "Easy",
+              "tags": [
+                "Basics",
+                "Tools"
+              ],
+              "image": "Wreath.png"
+            },
+            {
+              "slug": "blue",
+              "title": "Blue",
+              "os": "Windows",
+              "difficulty": "Easy",
+              "tags": [
+                "EternalBlue",
+                "Windows"
+              ]
+            },
+            {
+              "slug": "holo",
+              "title": "Holo",
+              "os": "Linux",
+              "difficulty": "Hard",
+              "tags": [
+                "Web",
+                "Docker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "advent",
+          "name": "Advent of Cyber",
+          "layout": "editions",
+          "tags": [],
+          "difficulties": [
+            "Easy",
+            "Medium",
+            "Hard",
+            "Insane"
+          ],
+          "editions": [
+            {
+              "id": "2026",
+              "name": "Advent of Cyber 2026",
+              "description": "Wareville has gone on holiday. McSkidy is on call for a December of daily investigations.",
+              "image": "Assets/advent-2026.png",
+              "tags": [],
+              "difficulties": [],
+              "items": [
+                {
+                  "day": 1,
+                  "title": "Who's Home?",
+                  "summary": "McSkidy isn't alone in Wareville. Can she find out who's home by assessing user accounts?",
+                  "image": "Assets/AOC/2026/day1.png",
+                  "os": "Windows",
+                  "tags": [
+                    "User accounts"
+                  ],
+                  "difficulty": "Easy"
+                }
+              ]
+            }
+          ],
+          "items": []
+        }
+      ]
+    }
+  ]
+}

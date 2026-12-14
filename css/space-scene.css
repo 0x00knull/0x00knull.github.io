@@ -1,0 +1,21 @@
+/* Space • survey mission */
+:root[data-writeup-theme=space] {
+    --night:#080c1b; --night-title:#f6f7ff; --night-copy:#d4dcf0; --night-line:#414866; --night-haze:#1b294f8c;
+    --night-sky:linear-gradient(#030915,#0b1230 72%,#292b45 82%,#101621);
+    --bg-void:var(--night); --bg-surface:#11182d; --bg-surface-elevated:#19233c; --bg-surface-hover:#27314f;
+    --text-primary:var(--night-title); --text-secondary:var(--night-copy); --text-muted:#b6c0df; --text-dim:#9faacb;
+    --red:#96dfff; --red-neon:#ccf6ff; --cyan:#c3adff; --amber:#ffcb92; --detail-accent:#baacff;
+    --border:#394769; --border-subtle:#242c49; --dusk:#172445; --mist:#181833;
+    --season-logo-filter:brightness(0) saturate(100%) invert(82%) sepia(24%) saturate(971%) hue-rotate(174deg);
+}
+:root.season-light[data-writeup-theme=space] {
+    --bg-void:#f0f4ff; --bg-surface:#fbfcff; --bg-surface-elevated:#e5ebfa; --bg-surface-hover:#d2d9f1;
+    --text-primary:#151d3e; --text-secondary:#31395a; --text-muted:#474e71; --text-dim:#4e537b;
+    --red:#185979; --red-neon:#223977; --cyan:#574293; --amber:#823b1e; --detail-accent:#5042a1;
+    --border:#adb4d2; --border-subtle:#ccd3e7; --dusk:#c4c3ed; --mist:#e8e7fc;
+    --season-logo-filter:brightness(0) saturate(100%) invert(24%) sepia(32%) saturate(1470%) hue-rotate(161deg);
+}
+[data-writeup-theme=space].fx-terrain .season-panorama { background-image:url('../Assets/space/expedition/surface.webp'); }
+[data-writeup-theme=space] .christmas-toggle .season-icon { mask:url('../Assets/space/eclipse.svg') center / contain no-repeat; background:var(--red); }
+[data-writeup-theme=space] .writeup-article h2::before { width:17px; height:17px; transform:none; mask:url('../Assets/space/meridian.svg') center / contain no-repeat; }
+

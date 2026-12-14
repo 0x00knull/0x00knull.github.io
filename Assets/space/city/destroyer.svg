@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 850 607" role="img" aria-labelledby="title desc"><title id="title">Imperial Star Destroyer — metallic edition</title><desc id="desc">Hand-refined vector spacecraft with layered titanium armor, blue viewport lights and a transparent background.</desc><defs>
+<linearGradient id="hull" x1="0" y1="0" x2=".83" y2="1"><stop stop-color="#dbe4e9"/><stop offset=".43" stop-color="#a6b4c0"/><stop offset="1" stop-color="#526779"/></linearGradient>
+<linearGradient id="left" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#e7edf0"/><stop offset=".45" stop-color="#aabac7"/><stop offset="1" stop-color="#758898"/></linearGradient>
+<linearGradient id="right" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#a4b4c0"/><stop offset=".5" stop-color="#748796"/><stop offset="1" stop-color="#435565"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#536676"/><stop offset=".35" stop-color="#293b4a"/><stop offset="1" stop-color="#101b27"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#f2f5f6"/><stop offset=".3" stop-color="#c0cbd2"/><stop offset="1" stop-color="#8293a1"/></linearGradient>
+<linearGradient id="recess" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#111d29"/><stop offset="1" stop-color="#43586b"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e5fbff"/><stop offset=".4" stop-color="#76ddff"/><stop offset="1" stop-color="#227fbe"/></linearGradient>
+<radialGradient id="dome" cx=".3" cy=".25" r=".8"><stop stop-color="#f4f7f9"/><stop offset=".45" stop-color="#bac9d3"/><stop offset="1" stop-color="#526779"/></radialGradient>
+</defs>
+<g id="main-hull">
+<path d="M14 552 L379 152 L500 130 L741 165 L833 207 L825 233 L53 593 L31 594 L17 585 L14 574 L22 563 L13 563 Z" fill="url(#edge)" stroke="#0e1924" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15 552 L378 153 L455 148 L503 139 L739 166 L833 207 L46 565 L21 572 Z" fill="url(#hull)" stroke="#142331" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M21 552 L344 179 L375 157 L417 160 L515 219 L46 550 Z" fill="url(#left)" stroke="#23303c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46 550 L515 219 L740 168 L826 207 L47 562 Z" fill="url(#right)" stroke="#23303c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M34 550 L386 177 L467 202 L62 535 Z" fill="url(#steel)" stroke="#425363" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M76 527 L486 229 L536 245 L415 336 L385 344 L340 381 L305 394 L270 427 Z" fill="url(#left)" stroke="#374956" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M102 520 L566 250 L732 184 L812 208 L649 281 L603 291 L560 318 L509 336 L473 354 L427 370 L392 397 Z" fill="url(#right)" stroke="#2e4253" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M19 551 L377 155 L414 158" fill="none" stroke="#f0f5f8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M46 562 L831 207" fill="none" stroke="#e4ecf1" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M50 574 L825 221" fill="none" stroke="#687d8d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M82.1 559.115 L99.1 551.415 L100.1 556.615 L83.1 564.315 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M85.1 559.615 L86.9 558.815" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M89.1 557.815 L90.9 557.015" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M93.1 556.015 L94.9 555.215" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M111.74 545.701 L128.74 538.001 L129.74 543.201 L112.74 550.901 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M141.38 532.287 L158.38 524.587 L159.38 529.787 L142.38 537.487 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M144.38 532.787 L146.18 531.987" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M148.38 530.987 L150.18 530.187" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M152.38 529.187 L154.18 528.387" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M171.02 518.873 L188.02 511.173 L189.02 516.373 L172.02 524.073 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M174.02 519.373 L175.82 518.573" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M178.02 517.573 L179.82 516.773" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M182.02 515.773 L183.82 514.973" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M200.66 505.459 L217.66 497.759 L218.66 502.959 L201.66 510.659 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M230.3 492.045 L247.3 484.345 L248.3 489.545 L231.3 497.245 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M233.3 492.545 L235.1 491.745" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M237.3 490.745 L239.1 489.945" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M241.3 488.945 L243.1 488.145" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M259.94 478.631 L276.94 470.931 L277.94 476.131 L260.94 483.831 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M262.94 479.131 L264.74 478.331" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M266.94 477.331 L268.74 476.531" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M270.94 475.531 L272.74 474.731" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M289.58 465.217 L306.58 457.517 L307.58 462.717 L290.58 470.417 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M319.22 451.803 L336.22 444.103 L337.22 449.303 L320.22 457.003 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M322.22 452.303 L324.02 451.503" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M326.22 450.503 L328.02 449.703" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M330.22 448.703 L332.02 447.903" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M348.86 438.389 L365.86 430.689 L366.86 435.889 L349.86 443.589 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M351.86 438.889 L353.66 438.089" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M355.86 437.089 L357.66 436.289" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M359.86 435.289 L361.66 434.489" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M378.5 424.975 L395.5 417.275 L396.5 422.475 L379.5 430.175 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M408.14 411.561 L425.14 403.861 L426.14 409.061 L409.14 416.761 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M411.14 412.061 L412.94 411.261" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M415.14 410.261 L416.94 409.461" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M419.14 408.461 L420.94 407.661" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M437.78 398.147 L454.78 390.447 L455.78 395.647 L438.78 403.347 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M440.78 398.647 L442.58 397.847" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444.78 396.847 L446.58 396.047" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M448.78 395.047 L450.58 394.247" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M467.42 384.733 L484.42 377.033 L485.42 382.233 L468.42 389.933 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M497.06 371.319 L514.06 363.619 L515.06 368.819 L498.06 376.519 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500.06 371.819 L501.86 371.019" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M504.06 370.019 L505.86 369.219" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M508.06 368.219 L509.86 367.419" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M526.7 357.905 L543.7 350.205 L544.7 355.405 L527.7 363.105 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M529.7 358.405 L531.5 357.605" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M533.7 356.605 L535.5 355.805" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M537.7 354.805 L539.5 354.005" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M556.34 344.491 L573.34 336.791 L574.34 341.991 L557.34 349.691 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M585.98 331.077 L602.98 323.377 L603.98 328.577 L586.98 336.277 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M588.98 331.577 L590.78 330.777" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M592.98 329.777 L594.78 328.977" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M596.98 327.977 L598.78 327.177" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M615.62 317.663 L632.62 309.963 L633.62 315.163 L616.62 322.863 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M618.62 318.163 L620.42 317.363" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M622.62 316.363 L624.42 315.563" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M626.62 314.563 L628.42 313.763" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M645.26 304.249 L662.26 296.549 L663.26 301.749 L646.26 309.449 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M674.9 290.835 L691.9 283.135 L692.9 288.335 L675.9 296.035 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M677.9 291.335 L679.7 290.535" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M681.9 289.535 L683.7 288.735" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M685.9 287.735 L687.7 286.935" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M704.54 277.421 L721.54 269.721 L722.54 274.921 L705.54 282.621 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M707.54 277.921 L709.34 277.121" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M711.54 276.121 L713.34 275.321" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M715.54 274.321 L717.34 273.521" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M734.18 264.007 L751.18 256.307 L752.18 261.507 L735.18 269.207 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M763.82 250.593 L780.82 242.893 L781.82 248.093 L764.82 255.793 Z" fill="#263846" stroke="#12202b" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M766.82 251.093 L768.62 250.293" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M770.82 249.293 L772.62 248.493" fill="none" stroke="#85dfff" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M774.82 247.493 L776.62 246.693" fill="none" stroke="#a9bcca" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M55 542 L414 228 L491 225 L433 272 L405 271 L378 300 L376 315 L280 388 L244 402 L215 425 L188 434 Z" fill="url(#recess)" stroke="#263747" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M64 535 L412 233 L480 230" fill="none" stroke="#dce7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M92 511 L433 251 L456 251 L420 280 L398 280 L365 306 L365 316 L277 381 L246 385 L221 407 L191 420 Z" fill="url(#steel)" stroke="#334858" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M172 383 L199 353 L229 353 L204 382 Z" fill="url(#recess)" stroke="#536a7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M177.22 379.188 L199.36 356.688 L223.96 356.688 L203.46 378.438 Z" fill="url(#steel)" stroke="#203546" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M207 344 L231 317 L267 319 L242 345 Z" fill="url(#recess)" stroke="#536a7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M212.355 340.812 L232.035 320.562 L261.555 322.062 L241.055 341.562 Z" fill="url(#steel)" stroke="#203546" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M239 307 L264 279 L304 280 L275 307 Z" fill="url(#recess)" stroke="#536a7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M244.67 303.562 L265.17 282.562 L297.97 283.312 L274.19 303.562 Z" fill="url(#steel)" stroke="#203546" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M273 269 L298 242 L344 243 L313 269 Z" fill="url(#recess)" stroke="#536a7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M279.12 265.688 L299.62 245.438 L337.34 246.188 L311.92 265.688 Z" fill="url(#steel)" stroke="#203546" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M309 232 L336 204 L387 204 L355 232 Z" fill="url(#recess)" stroke="#536a7b" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M315.795 228.5 L337.935 207.5 L379.755 207.5 L353.515 228.5 Z" fill="url(#steel)" stroke="#203546" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M244 373 L266 368 L276 360 L254 365 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M248 371 L263 367" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M261 359 L283 354 L293 346 L271 351 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M265 357 L280 353" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M278 345 L300 340 L310 332 L288 337 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M282 343 L297 339" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M295 331 L317 326 L327 318 L305 323 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M299 329 L314 325" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M312 317 L334 312 L344 304 L322 309 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M316 315 L331 311" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M329 303 L351 298 L361 290 L339 295 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M333 301 L348 297" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M346 289 L368 284 L378 276 L356 281 Z" fill="#253b4b" stroke="#172c3b" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350 287 L365 283" fill="none" stroke="#9fb3c1" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M136 469 L200 418 L243 409 L227 425 L189 433 Z" fill="url(#steel)" stroke="#344a5a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M199 455 L276 397 L327 389 L289 414 Z" fill="url(#steel)" stroke="#344a5a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M309 381 L378 334 L405 331 L423 315 L470 291 L483 301 L448 326 L406 344 L382 360 Z" fill="url(#steel)" stroke="#344a5a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M482 286 L511 268 L545 245 L552 266 L521 285 Z" fill="url(#steel)" stroke="#344a5a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M715 218 L755 198 L801 209 L748 232 L727 230 Z" fill="url(#steel)" stroke="#344a5a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="366" cy="226" rx="14" ry="12" fill="#293e4d" stroke="#182a39" stroke-width="1.3"/>
+<ellipse cx="366" cy="224" rx="11" ry="10" fill="url(#dome)" stroke="#4d6272" stroke-width="1"/>
+<path d="M359 226 L373 222" fill="none" stroke="#8497a4" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="367" cy="223" rx="3" ry="2" fill="#bdeaff" stroke="#8cbed1" stroke-width="0.6"/>
+<ellipse cx="388" cy="204" rx="14" ry="12" fill="#293e4d" stroke="#182a39" stroke-width="1.3"/>
+<ellipse cx="388" cy="202" rx="11" ry="10" fill="url(#dome)" stroke="#4d6272" stroke-width="1"/>
+<path d="M381 204 L395 200" fill="none" stroke="#8497a4" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="389" cy="201" rx="3" ry="2" fill="#bdeaff" stroke="#8cbed1" stroke-width="0.6"/>
+<ellipse cx="635" cy="248" rx="14" ry="12" fill="#293e4d" stroke="#182a39" stroke-width="1.3"/>
+<ellipse cx="635" cy="246" rx="11" ry="10" fill="url(#dome)" stroke="#4d6272" stroke-width="1"/>
+<path d="M628 248 L642 244" fill="none" stroke="#8497a4" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="636" cy="245" rx="3" ry="2" fill="#bdeaff" stroke="#8cbed1" stroke-width="0.6"/>
+<ellipse cx="662" cy="226" rx="14" ry="12" fill="#293e4d" stroke="#182a39" stroke-width="1.3"/>
+<ellipse cx="662" cy="224" rx="11" ry="10" fill="url(#dome)" stroke="#4d6272" stroke-width="1"/>
+<path d="M655 226 L669 222" fill="none" stroke="#8497a4" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="663" cy="223" rx="3" ry="2" fill="#bdeaff" stroke="#8cbed1" stroke-width="0.6"/>
+<ellipse cx="688" cy="205" rx="14" ry="12" fill="#293e4d" stroke="#182a39" stroke-width="1.3"/>
+<ellipse cx="688" cy="203" rx="11" ry="10" fill="url(#dome)" stroke="#4d6272" stroke-width="1"/>
+<path d="M681 205 L695 201" fill="none" stroke="#8497a4" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="689" cy="202" rx="3" ry="2" fill="#bdeaff" stroke="#8cbed1" stroke-width="0.6"/>
+<path d="M704 239 L714 235 L709 245 L699 249 Z" fill="url(#steel)" stroke="#344b5c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M721 231 L731 227 L726 237 L716 241 Z" fill="url(#steel)" stroke="#344b5c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M738 223 L748 219 L743 229 L733 233 Z" fill="url(#steel)" stroke="#344b5c" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M553 247 L575 233 L605 252 L605 278 L576 294 L553 280 Z" fill="#263948" stroke="#182b39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M561 253 L573 245 L573 260 L561 260 Z" fill="url(#steel)" stroke="#536b7a" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M580 245 L598 255 L598 261 L580 261 Z" fill="url(#steel)" stroke="#536b7a" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M561 268 L573 268 L573 283 L561 277 Z" fill="url(#steel)" stroke="#536b7a" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M580 268 L598 268 L598 275 L580 283 Z" fill="url(#steel)" stroke="#536b7a" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M66 518 L116 471 L143 468" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M118 486 L141 465 L157 461" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M269 402 L297 395 L308 385" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M391 369 L412 355 L444 350" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M620 287 L645 270 L654 269" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M761 245 L770 235 L792 228" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M284 238 L304 215 L324 213" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M343 190 L362 169 L375 170" fill="none" stroke="#455b6c" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g id="superstructure">
+<path d="M405 172 L501 129 L601 104 L701 153 L677 182 L652 181 L613 225 L595 228 L581 242 L535 231 L484 250 L466 239 L441 248 L420 241 L430 221 L405 221 Z" fill="url(#edge)" stroke="#162737" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M405 172 L500 128 L600 104 L701 153 L685 173 L666 173 L627 212 L612 211 L595 225 L548 209 L495 218 Z" fill="url(#right)" stroke="#263d4c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M700 153 L684 171 L666 171 L628 210 L612 209 L596 224" fill="none" stroke="#b3c6d1" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M405 172 L500 147 L596 174 L596 223 L581 239 L552 230 L519 245 L466 232 L441 245 L423 239 L435 221 L405 220 Z" fill="url(#edge)" stroke="#142534" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M405 172 L500 147 L596 174 L596 186 L500 160 L405 185 Z" fill="url(#steel)" stroke="#304656" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M408 185 L499 162 L594 188 L594 223 L582 235 L552 227 L519 241 L468 228 L442 242 L426 237 L441 218 L408 217 Z" fill="url(#right)" stroke="#26394a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M423 189 L497 183 L575 205 L543 221 L490 210 L416 209 Z" fill="url(#recess)" stroke="#d5e2e8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481 207 L500 185 L573 205 L543 219 Z" fill="url(#steel)" stroke="#8e9eaa" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M429 196 L431.5 195.8" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M434 195.62 L436.5 195.42" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M439 195.24 L441.5 195.04" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 194.86 L446.5 194.66" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M449 194.48 L451.5 194.28" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M454 194.1 L456.5 193.9" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M459 193.72 L461.5 193.52" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M464 193.34 L466.5 193.14" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M469 192.96 L471.5 192.76" fill="none" stroke="#7cdcff" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M596 174 L678 142 L678 158 L663 174 L649 174 L615 211 L596 223 Z" fill="url(#edge)" stroke="#223646" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M600 180 L673 149" fill="none" stroke="#aebfc9" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 148 L519 126 L575 145 L652 104 L651 126 L601 174 L575 169 L520 143 L444 167 Z" fill="url(#edge)" stroke="#263a49" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 148 L520 117 L600 92 L652 104 L600 155 L575 153 L520 132 L444 157 Z" fill="url(#steel)" stroke="#3b5060" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444 157 L520 132 L575 153 L575 169 L520 146 L444 167 Z" fill="url(#right)" stroke="#43596a" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M450 160 L452.5 159.2" fill="none" stroke="#d6e6ed" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M455.2 158.4 L457.7 157.6" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M460.4 156.8 L462.9 156" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M465.6 155.2 L468.1 154.4" fill="none" stroke="#d6e6ed" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M470.8 153.6 L473.3 152.8" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M476 152 L478.5 151.2" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481.2 150.4 L483.7 149.6" fill="none" stroke="#d6e6ed" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M486.4 148.8 L488.9 148" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M491.6 147.2 L494.1 146.4" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M496.8 145.6 L499.3 144.8" fill="none" stroke="#d6e6ed" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M502 144 L504.5 143.2" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M507.2 142.4 L509.7 141.6" fill="none" stroke="#91e0ff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M457 131 L550 91 L600 87 L650 104 L599 147 L558 134 L520 129 Z" fill="url(#left)" stroke="#273d4c" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M550 91 L600 87 L650 104 L599 147 L558 134 Z" fill="url(#right)" stroke="#3b5060" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M457 131 L550 91 L558 134 L599 147 L650 104" fill="none" stroke="#d6e1e8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481 124 L523 109 L537 111" fill="none" stroke="#647a8a" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M601 136 L630 112 L619 108" fill="none" stroke="#415867" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g id="bridge">
+<path d="M545 78 L582 75 L600 85 L582 104 L553 99 L545 94 Z" fill="url(#edge)" stroke="#243948" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M550 82 L580 80 L580 99 L553 95 Z" fill="url(#steel)" stroke="#435867" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M495 53 L511 43 L631 43 L649 53 L649 75 L636 81 L581 89 L495 78 Z" fill="url(#edge)" stroke="#142634" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M495 53 L511 43 L631 43 L649 53 L576 60 Z" fill="url(#steel)" stroke="#3e5263" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M495 58 L575 65 L649 58 L649 75 L636 81 L581 89 L495 78 Z" fill="url(#right)" stroke="#263b4b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500 63 L575 69 L644 62 L644 68 L575 75 L500 69 Z" fill="#142838" stroke="#233b4b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M504 65 L506.7 65" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M509.6 65.4424 L512.3 65.4424" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M515.2 65.8848 L517.9 65.8848" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M520.8 66.3272 L523.5 66.3272" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M526.4 66.7696 L529.1 66.7696" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M532 67.212 L534.7 67.212" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M537.6 67.6544 L540.3 67.6544" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M543.2 68.0968 L545.9 68.0968" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M548.8 68.5392 L551.5 68.5392" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M554.4 68.9816 L557.1 68.9816" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M560 69.424 L562.7 69.424" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M565.6 69.8664 L568.3 69.8664" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M571.2 70.3088 L573.9 70.3088" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M576.8 70.429 L579.5 70.429" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M582.4 69.897 L585.1 69.897" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M588 69.365 L590.7 69.365" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M593.6 68.833 L596.3 68.833" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M599.2 68.301 L601.9 68.301" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M604.8 67.769 L607.5 67.769" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M610.4 67.237 L613.1 67.237" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M616 66.705 L618.7 66.705" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M621.6 66.173 L624.3 66.173" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M627.2 65.641 L629.9 65.641" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M632.8 65.109 L635.5 65.109" fill="none" stroke="#8ae6ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M638.4 64.577 L641.1 64.577" fill="none" stroke="#d6f7ff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="523" cy="73" rx="5" ry="5" fill="#263b4d" stroke="#a3b3bd" stroke-width="0.7"/>
+<ellipse cx="523" cy="73" rx="3" ry="3" fill="url(#blue)" stroke="#5884a0" stroke-width="0.6"/>
+<ellipse cx="556" cy="77" rx="7" ry="7" fill="#263b4d" stroke="#a3b3bd" stroke-width="0.7"/>
+<ellipse cx="556" cy="77" rx="5" ry="5" fill="url(#blue)" stroke="#5884a0" stroke-width="0.6"/>
+<ellipse cx="575" cy="78" rx="7" ry="7" fill="#263b4d" stroke="#a3b3bd" stroke-width="0.7"/>
+<ellipse cx="575" cy="78" rx="5" ry="5" fill="url(#blue)" stroke="#5884a0" stroke-width="0.6"/>
+<ellipse cx="618" cy="73" rx="5" ry="5" fill="#263b4d" stroke="#a3b3bd" stroke-width="0.7"/>
+<ellipse cx="618" cy="73" rx="3" ry="3" fill="url(#blue)" stroke="#5884a0" stroke-width="0.6"/>
+<path d="M507 46 L508 34 L518 34 L519 46 Z" fill="url(#edge)" stroke="#263a49" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="513" cy="32" rx="12" ry="12" fill="url(#dome)" stroke="#273b4a" stroke-width="1.5"/>
+<path d="M502 31 Q513 27 524 31 M504 37 Q513 40 522 37 M513 21 Q505 32 513 43 M513 21 Q521 32 513 43" fill="none" stroke="#748a9a" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M622 46 L623 34 L633 34 L634 46 Z" fill="url(#edge)" stroke="#263a49" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<ellipse cx="628" cy="32" rx="12" ry="12" fill="url(#dome)" stroke="#273b4a" stroke-width="1.5"/>
+<path d="M617 31 Q628 27 639 31 M619 37 Q628 40 637 37 M628 21 Q620 32 628 43 M628 21 Q636 32 628 43" fill="none" stroke="#748a9a" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M546 45 L551 35 L560 35 L560 26 L573 26 L573 35 L585 35 L590 45 Z" fill="url(#right)" stroke="#273b49" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M544 18 L593 18 L582 23 L555 23 Z" fill="url(#steel)" stroke="#263948" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M554 24 L563 31 L577 31 L584 24" fill="none" stroke="#526879" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M540 17 L597 17" fill="none" stroke="#d0dbe2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

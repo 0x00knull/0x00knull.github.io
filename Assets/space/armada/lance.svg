@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="176" viewBox="0 0 160 88">
+ <defs>
+  <linearGradient id="hull" x1=".6" y1="0" x2=".53" y2="1">
+   <stop stop-color="#f4fcff"/><stop offset=".38" stop-color="#bbd8ea"/><stop offset=".68" stop-color="#5686a9"/><stop offset="1" stop-color="#243e59"/>
+  </linearGradient>
+  <linearGradient id="canopy" x1=".75" y1="0" x2=".52" y2="1">
+   <stop stop-color="#94e9ff"/><stop offset=".38" stop-color="#2d84ae"/><stop offset=".64" stop-color="#1a405f"/><stop offset="1" stop-color="#0a1829"/>
+  </linearGradient>
+ </defs>
+ <path fill="#193753" d="m7 44 16-15L16 5l8-1 45 17 28 3 50 7-3 6-43 2-11 6 17 6 50 4-6 6-49 5-34-2-45 20-11-1 9-25Z"/>
+ <path fill="url(#hull)" d="m15 4 12 2 43 16 32 1 47 8-45 3-34 11-43-10Z"/>
+ <path fill="#effaff" d="M15 4 60 20l-8 1-18-4ZM55 24l50-1 44 8-52-3Z"/>
+ <path fill="#46779e" d="m21 12 19 6 8 15-18-2ZM80 24l9-1 5 9-10 2Z"/>
+ <path fill="#17273b" d="m37 23 32 1 13 9-25 7-26-6Z"/>
+ <path fill="#5983a3" d="m37 23 24-2 14 5-28 2Z"/>
+ <path fill="#0b192b" d="m15 34 28-6 22 2 25 7 17 8-15 9-29 5-46-5Z"/>
+ <path fill="#607588" d="m5 34 21-3 17 3v18l-17 6-20-3Z"/>
+ <path fill="#1a263a" d="m5 34 8 4 1 14-8 3-4-6V39Z"/>
+ <path fill="#49c8fb" d="m6 36 4 2 1 13-5 2-2-4V39Z"/>
+ <path fill="#ecffff" d="M6 39h2v11H6Z"/>
+ <path fill="url(#hull)" d="m13 33 28-6 30 2 32 11 5 5-43 9-34-3-17-4 4-6Z"/>
+ <path fill="#243c55" d="m13 47 31 2 28 1 35-5-15 7-34 5-35-3Z"/>
+ <path fill="#e3f4fa" d="m17 33 26-6 24 3-16 6-15 3-17-2Z"/>
+ <path fill="#203951" d="M51 36 65 29l13 1 17 10-24 4-17-2Z"/>
+ <path fill="url(#canopy)" d="m56 36 11-5 10 1 15 7-21 3-13-2Z"/>
+ <path fill="#b2eafa" d="m61 35 6-4 10 1 8 4-13-2Z"/>
+ <path fill="#2c5675" d="m28 30 9-2 7 13-8 8-9-1 7-8Z"/>
+ <path d="m31 30 6 10-6 8M97 38l-10 7-13 2" stroke="#4fdcff" stroke-width="2" fill="none"/>
+ <path fill="#173452" d="m49 48 29-2 29 6 51 3-10 7-44 5-36-2-45 19-11-1Z"/>
+ <path fill="url(#hull)" d="m43 46 36-2 21 6 58 5-52 7-40-2-44 20-10 3 12-22Z"/>
+ <path fill="#ecfaff" d="M37 51 63 46l16-2 22 6 57 5-56-1-27-4-23 4ZM26 59l30-7-26 13-18 18Z"/>
+ <path fill="#365d83" d="M35 64 56 53l-6 11-28 15ZM81 47l12 2-8 12-10-1Z"/>
+ <path fill="#4fdcff" d="m44 62 7-4-3 5-19 11Zm38-13 5 1-7 10-5-1Z"/>
+ <path fill="none" d="m29 32 2 6-4 6m-4-11 2 5-3 6m49-13 4 6-1 5m37 10-5 9m4-36-2 7" stroke="#30536b" stroke-width="1.7"/>
+ <path fill="#d4faff" d="m98 56 34-1-30 3Z"/>
+</svg>

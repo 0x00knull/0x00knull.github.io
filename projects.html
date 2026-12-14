@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Red Team Ops</title>
+    
+    <link rel="icon" href="Assets/knull-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><img src="Assets/knull-logo.png" alt="" class="logo-mark"></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="writeups.html">Write-Ups</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <section class="projects-section">
+        <div class="container">
+            <h1 class="sec-title">My <em>projects</em></h1>
+            <p class="sec-lead">Independent lab work on Windows identity and network security.</p>
+
+            <div class="projects-grid">
+
+                <div class="project-card" id="ad-lab">
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <img src="Assets/windows.png" alt="Windows" class="windows-logo-img">
+                        </div>
+                        <div class="project-meta">
+                            <span class="project-status completed">COMPLETED</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-body">
+                        <h2>Active Directory lab assessment</h2>
+                        <p class="project-desc">
+                            I built a Windows Server domain to examine how an internal user could gain access beyond their assigned role. The assessment covered service accounts, local name resolution, and delegated permissions on directory objects.
+                        </p>
+
+                        <p class="project-desc">
+                            I tested the domain’s exposure to Kerberoasting and LLMNR poisoning, then used BloodHound to trace access paths created by excessive permissions. The report documented the evidence for each finding and the configuration changes I recommended.
+                        </p>
+
+                        <div class="tech-stack">
+                            <h3>Environment and tools</h3>
+                            <div class="stack-tags">
+                                <span><i class="fa-solid fa-server"></i> Windows Server</span>
+                                <span><i class="fa-solid fa-network-wired"></i> BloodHound</span>
+                                <span><i class="fa-solid fa-terminal"></i> Mimikatz</span>
+                                <span><i class="fa-brands fa-powershell"></i> PowerShell</span>
+                                <span><i class="fa-solid fa-shield-halved"></i> Group Policy</span>
+                            </div>
+                        </div>
+
+                        <!--
+                        <div class="project-actions">
+                            <a href="#" class="btn primary-btn"><i class="fa-solid fa-file-pdf"></i> View report</a>
+                            <a href="#" class="btn secondary-btn"><i class="fa-brands fa-github"></i> Repo</a>
+                        </div>
+                        -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer></footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
