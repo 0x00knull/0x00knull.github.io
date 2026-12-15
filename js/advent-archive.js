@@ -215,6 +215,11 @@ function initAdventArchive() {
             for (const picker of pickers) picker.open = false;
         }
         activeYear = year;
+        const back = document.querySelector('.htb-archive .page-back');
+        if (back) {
+            back.href = year ? '#advent-of-cyber' : advent ? '#rooms' : 'writeups.html';
+            back.textContent = 'Back to ' + (year ? 'Advent of Cyber' : advent ? 'TryHackMe' : 'Write-Ups');
+        }
         collectionSwitch.hidden = year === 2026;
         rooms.hidden = advent;
         editions.hidden = !advent || !!year;

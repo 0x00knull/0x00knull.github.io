@@ -652,8 +652,42 @@ body.writeup-body::before {
 }
 
 .writeup-article strong {
-    color: #ffffff;
-    font-weight: 600;
+    color: var(--text-primary, #fff);
+    font-weight: 700;
+}
+
+/* A regular Markdown heading keeps the closing section in Contents. */
+.writeup-article h2#end-of-writeup {
+    margin: 3.25rem 0 1rem;
+    padding: 0;
+    border: 0;
+    gap: 1rem;
+    font: 600 .8rem/1.5 var(--font-mono);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+}
+.writeup-article h2#end-of-writeup::before,
+.writeup-article h2#end-of-writeup::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    mask: none;
+    transform: none;
+    background: linear-gradient(to right, transparent, var(--border) 65%, var(--red));
+}
+.writeup-article h2#end-of-writeup::after {
+    transform: scaleX(-1);
+}
+.writeup-article #end-of-writeup .heading-anchor {
+    position: absolute;
+    right: 0;
+}
+.writeup-article #end-of-writeup + p {
+    text-align: center;
+    font-size: 1.15rem;
+    text-wrap: balance;
 }
 
 .writeup-article em {

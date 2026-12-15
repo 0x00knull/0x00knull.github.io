@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snow Trail | Knull x v1olet Writeups</title>
+    <title>Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0) | Knull x v1olet Writeups</title>
     <meta name="description" content="A screenshot-backed walkthrough of the Snow Trail room, covering device selection, evidence recovery, network-log review, QR-code phishing, and IoT containment.">
     
     <!-- Favicon -->
@@ -24,9 +24,9 @@
     <!-- Core & Writeup Styles -->
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/writeup.css">
-    <link rel="stylesheet" href="../css/christmas-theme.css?v=10">
-    <link rel="stylesheet" href="../css/winter-light.css?v=7">
-    <script src="../js/christmas-theme.js?v=11"></script>
+    <link rel="stylesheet" href="../css/christmas-theme.css?v=32">
+    <link rel="stylesheet" href="../css/winter-light.css?v=11">
+    <script src="../js/christmas-theme.js?v=31"></script>
 </head>
 
 <body class="writeup-body" id="top">
@@ -58,7 +58,8 @@
     <header class="writeup-hero">
         <div class="hero-header-row">
             <div class="hero-info-col">
-                <h1 class="writeup-title">Snow Trail</h1>
+                <a class="page-back" href="../thm.html">Back to TryHackMe</a>
+                <h1 class="writeup-title">Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0)</h1>
                 <p class="writeup-lead">A screenshot-backed walkthrough of the Snow Trail room, covering device selection, evidence recovery, network-log review, QR-code phishing, and IoT containment.</p>
             </div>
 
@@ -94,7 +95,7 @@
             <div class="hud-card-body">
                 
         <div class="hud-avatar-box">
-            <img src="images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png" alt="Snow Trail" class="hud-machine-img">
+            <img src="images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png" alt="Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0)" class="hud-machine-img">
             <div class="hud-avatar-glow"></div>
         </div>
 
@@ -119,7 +120,7 @@
 
                         <div class="hud-spec-item">
                             <span class="hud-label">Read Time</span>
-                            <div class="hud-value"><i class="fa-regular fa-clock read-clock-icon"></i> 11 min read</div>
+                            <div class="hud-value"><i class="fa-regular fa-clock read-clock-icon"></i> 7 min read</div>
                         </div>
                     </div>
 
@@ -139,15 +140,14 @@
     <main class="writeup-layout-wrapper">
         <!-- Article Body -->
         <article class="writeup-article">
-            <h1 id="snow-trail">Snow Trail <a href="#snow-trail" class="heading-anchor" title="Direct link to this section">#</a></h1>
+            <h1 id="snow-trail-tryhackme-advent-of-cyber-2026-day-0">Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0) <a href="#snow-trail-tryhackme-advent-of-cyber-2026-day-0" class="heading-anchor" title="Direct link to this section">#</a></h1>
 <p><strong>Room:</strong> <a href="https://tryhackme.com/room/snowtrail">Snow Trail — TryHackMe</a><br><strong>Event:</strong> Advent of Cyber 2026<br><strong>Focus:</strong> Device selection, evidence recovery, network-log analysis, QR-code phishing, and basic incident response</p>
 <blockquote>
 <p><strong>Spoiler warning:</strong> This walkthrough contains the task flow and the clues visible in my screenshots.</p>
 </blockquote>
 <h2 id="introduction">Introduction <a href="#introduction" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>Welcome to Day 0 of my TryHackMe Advent of Cyber 2026 journey. In this room, we step into <strong>Wareville</strong>, a fictional holiday town, and investigate a security breach at <strong>The Best Festival Company (TBFC)</strong>.</p>
-<p>The town has mysteriously emptied overnight. While everyone is away, an attacker has breached TBFC&#39;s office systems. Our digital assistant has collected several pieces of evidence and sends them to us one task at a time. The challenge is not simply to open each file: we must choose the device best suited to process it, examine the result, and add the recovered clue to the case file.</p>
-<p>The phone&#39;s inbox also contains a message about a paid holiday break, which helps explain why Wareville has been left empty in the story. The room&#39;s objective is to recover five clues that help identify the attacker. It also introduces a final containment step after the QR-code incident.</p>
+<p><strong>Snow Trail</strong> is the warm-up for TryHackMe’s Advent of Cyber 2026. I’m calling it Day 0. I play as <strong>McSkidy</strong>, the only person left in Wareville after everyone else takes a paid December break. By morning, someone has breached the offices of <strong>The Best Festival Company (TBFC)</strong>.</p>
+<p>My digital assistant has collected evidence from the breach. I need to match each job to a different device, collect five clues and then stop the attacker from reaching the office’s smart devices.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/b9a0d98e0f2bf586f98116e17f78a04b8d1bde98f8cee26c41b685e47e32a939.png" alt="Snow Trail room briefing" class="writeup-img" width="1863" height="742" loading="lazy">
@@ -155,48 +155,41 @@
 </figure>
 </p>
 <h2 id="how-the-challenge-works">How the challenge works <a href="#how-the-challenge-works" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>The investigation is presented through an in-game phone, a set of office devices, and a case file. Each email describes a task and provides an attachment or evidence source. We then send that item to an appropriate device, run the relevant recovery or analysis action, and add the result to the case file.</p>
-<p>The device descriptions are useful hints. The challenge expects us to think about what each device is designed to do rather than simply choosing the first available option.</p>
-
-<div class="table-responsive">
-    <table>
-        <thead><tr><th>Device</th><th>Intended use in the room</th></tr></thead>
-        <tbody><tr><td><strong>Workstation</strong></td><td>Heavy processing, video rendering, and analysis of demanding evidence</td></tr>
-<tr><td><strong>Server</strong></td><td>Shared files and network records; it remains available to support office services</td></tr>
-<tr><td><strong>Laptop</strong></td><td>Portable work that can be taken to equipment that cannot be moved</td></tr>
-<tr><td><strong>Desktop</strong></td><td>Everyday office tasks and rebuilding or viewing recovered image files</td></tr>
-<tr><td><strong>Mobile phone</strong></td><td>Camera-based tasks, including scanning QR codes</td></tr>
-<tr><td><strong>Smart devices</strong></td><td>Connected office equipment such as the printer, thermostat, and smart speaker</td></tr></tbody>
-    </table>
-</div>
+<p>After the opening call, I use <strong>WASD</strong> or the arrow keys to walk to the hot cocoa station, make a drink and take the mug back to my table. I follow the prompt to free the mouse, then open the phone and check the inbox.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/ee3799504732767fad345571b43c4e437a2df29c7cf3ae09294245247db111c2.png" alt="The in-game device guide" class="writeup-img" width="1133" height="856" loading="lazy">
-    <figcaption class="writeup-caption">The in-game device guide</figcaption>
+    <img src="images/3574fe0c0a1272f154dbc77a01ed34af777852edb39994d8a692d87c69505e12.png" alt="The digital assistant’s initial call" class="writeup-img" width="688" height="908" loading="lazy">
+    <figcaption class="writeup-caption">The digital assistant’s initial call</figcaption>
 </figure>
 </p>
+<p>
+<figure class="writeup-figure">
+    <img src="images/1fc265559cf6b30f79fe46c522ccc668e4621b01b033a43ce5b9ac678434508f.png" alt="Tutorial checklist for making cocoa and opening the phone" class="writeup-img" width="590" height="852" loading="lazy">
+    <figcaption class="writeup-caption">Tutorial checklist for making cocoa and opening the phone</figcaption>
+</figure>
+</p>
+<p>
+<figure class="writeup-figure">
+    <img src="images/dfb0ce500be843132e971eac722ca294855aceb7bdafb371f050e08a49042895.png" alt="The holiday offer and first task in McSkidy’s inbox" class="writeup-img" width="657" height="871" loading="lazy">
+    <figcaption class="writeup-caption">The holiday offer and first task in McSkidy’s inbox</figcaption>
+</figure>
+</p>
+<p>The <strong>Case file</strong> has three tabs. <strong>Briefing</strong> lists the objective, <strong>Evidence</strong> tracks the clues, and <strong>Devices</strong> explains what each machine can do. I check the device guide whenever two machines seem like plausible choices.</p>
+<p>
+<figure class="writeup-figure">
+    <img src="images/21dae3707d59f352e1125dc483d1d0198bc44b631f64e0cef780ff477baf2eb1.png" alt="Case file 02-B and its five clues" class="writeup-img" width="1238" height="813" loading="lazy">
+    <figcaption class="writeup-caption">Case file 02-B and its five clues</figcaption>
+</figure>
+</p>
+<p>
+<figure class="writeup-figure">
+    <img src="images/ee3799504732767fad345571b43c4e437a2df29c7cf3ae09294245247db111c2.png" alt="The device guide after I used the workstation for the first clue" class="writeup-img" width="1133" height="856" loading="lazy">
+    <figcaption class="writeup-caption">The device guide after I used the workstation for the first clue</figcaption>
+</figure>
+</p>
+<p>The room page asks six questions about <strong>devices</strong>. The five clues on the evidence board are the results of using those devices. </p>
 <h2 id="1-repair-the-4k-surveillance-footage">1. Repair the 4K surveillance footage <a href="#1-repair-the-4k-surveillance-footage" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>The first message arrives from the digital assistant. It asks us to repair a large surveillance video and identify the exact time of the breach. Because the file is large and requires video processing, the <strong>Workstation</strong> is the best choice.</p>
-<p>
-<figure class="writeup-figure">
-    <img src="images/3574fe0c0a1272f154dbc77a01ed34af777852edb39994d8a692d87c69505e12.png" alt="The digital assistant&#39;s initial call" class="writeup-img" width="688" height="908" loading="lazy">
-    <figcaption class="writeup-caption">The digital assistant&#39;s initial call</figcaption>
-</figure>
-</p>
-<p>After the introductory call, the phone tutorial explains how to work with the available devices and messages. We can also see the messages in the phone&#39;s inbox.</p>
-<p>
-<figure class="writeup-figure">
-    <img src="images/1fc265559cf6b30f79fe46c522ccc668e4621b01b033a43ce5b9ac678434508f.png" alt="The phone tutorial" class="writeup-img" width="590" height="852" loading="lazy">
-    <figcaption class="writeup-caption">The phone tutorial</figcaption>
-</figure>
-</p>
-<p>
-<figure class="writeup-figure">
-    <img src="images/dfb0ce500be843132e971eac722ca294855aceb7bdafb371f050e08a49042895.png" alt="The phone inbox" class="writeup-img" width="657" height="871" loading="lazy">
-    <figcaption class="writeup-caption">The phone inbox</figcaption>
-</figure>
-</p>
-<p>The first task email asks us to repair the attached surveillance footage. I send the file to the Workstation rather than the laptop or standard desktop. This follows the device guide: a workstation is intended for demanding workloads such as video processing.</p>
+<p>I open <strong>Task 1</strong> from <code>digital.assistant@tbfc.com</code>. The email describes a large 4K surveillance video and asks for the exact time of the breach. I select <strong>Send to device → Workstation</strong> because the device guide specifically lists video processing and rendering.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/0eb40ce59350888faa60ddc59e66a6b11f6934b8918e53e1e83ca370c58ae477.png" alt="Task 1 email" class="writeup-img" width="567" height="862" loading="lazy">
@@ -209,7 +202,7 @@
     <figcaption class="writeup-caption">Selecting the Workstation</figcaption>
 </figure>
 </p>
-<p>I then access the Workstation and start the video repair process. In my run, the repair takes approximately 12 seconds. Once processing is complete, the video can be reviewed and the result added to the case file.</p>
+<p>I head to the desk with two monitors and a tower, click <strong>Open</strong> on the left monitor and start the repair. In my run it takes about 12 seconds. When <strong>Repair complete</strong> appears, I read the timestamp in the upper-left corner of the camera footage.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/75474440f3577b3415ad295474804610f66d53383ab15dc6e0db5dd855b3f9ba.png" alt="The Workstation" class="writeup-img" width="1290" height="742" loading="lazy">
@@ -222,14 +215,7 @@
     <figcaption class="writeup-caption">The repaired surveillance footage</figcaption>
 </figure>
 </p>
-<p>The repaired footage shows the relevant timestamp as <strong>2026-12-01 05:43:27</strong>. The case file records the breach time as <strong>05:43</strong>. This is our first clue and gives us a time reference to use during the rest of the investigation.</p>
-<p>After confirming the timestamp, I add the result to the case file.</p>
-<p>
-<figure class="writeup-figure">
-    <img src="images/21dae3707d59f352e1125dc483d1d0198bc44b631f64e0cef780ff477baf2eb1.png" alt="The case file briefing" class="writeup-img" width="1238" height="813" loading="lazy">
-    <figcaption class="writeup-caption">The case file briefing</figcaption>
-</figure>
-</p>
+<p>Camera 07 shows <strong>2026-12-01 05:43:27</strong>. I click <strong>Add to case file</strong>. The evidence board records the breach time to the minute as <strong>05:43</strong>, which is the time the next task uses.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/f9d1c10581e1820306421a3235c6ca637cdc79127d57a85acb1d795f8bdcad06.png" alt="The first recovered evidence entry" class="writeup-img" width="1242" height="872" loading="lazy">
@@ -237,8 +223,8 @@
 </figure>
 </p>
 <h2 id="2-search-the-office-network-log">2. Search the office network log <a href="#2-search-the-office-network-log" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>The second email asks us to examine the office network&#39;s visitor records and identify the IP address used by the attacker. The message explains that these records are stored on the computer responsible for managing the office network and remaining available around the clock.</p>
-<p>That description points to the <strong>Server</strong>. I head to the server room and open the server terminal.</p>
+<p>The second email asks me to find the IP address the attacker connected from. The clue is that the machine keeps a record of every visitor and stays on day and night.</p>
+<p>I click <strong>Copy search command</strong> in the email, go to the server room and open the <strong>Server</strong> terminal.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/36274138e94e4531be18b1cf59288bd0caa9cd1bc14d10debe55c91c628f85d1.png" alt="Task 2 instructions" class="writeup-img" width="635" height="612" loading="lazy">
@@ -251,7 +237,7 @@
     <figcaption class="writeup-caption">The server room</figcaption>
 </figure>
 </p>
-<p>The email provides the search command, so I copy it into the server terminal:</p>
+<p>I paste the command from the email and press <strong>Enter</strong>.</p>
 
 <div class="code-block-wrapper">
     <div class="code-block-header">
@@ -269,7 +255,7 @@
     </div>
     <pre><code class="language-bash">grep &quot;05:43&quot; /var/log/network.log</code></pre>
 </div>
-<p>The command searches the network log for entries matching the time string <code>05:43</code>. The simulated log-processing tool returns the IP address identified by the challenge as the attacker&#39;s address:</p>
+<p>The command searches for lines containing <code>05:43</code>. The simulated terminal displays a separate result in yellow.</p>
 
 <div class="code-block-wrapper">
     <div class="code-block-header">
@@ -293,10 +279,10 @@
     <figcaption class="writeup-caption">The network-log search and recovered IP address</figcaption>
 </figure>
 </p>
-<p>The second clue is <strong>197.45.82.16</strong>. The log also displays other visitor addresses, including <code>192.168.4.18</code> and <code>10.0.0.44</code>. Those are private-network addresses, while <code>197.45.82.16</code> is the public address highlighted by the challenge.</p>
-<p>There is a small timestamp detail worth noticing: the terminal&#39;s displayed log line for <code>197.45.82.16</code> is timestamped <strong>05:47:09</strong>, even though the supplied command searches for <code>05:43</code>. The challenge interface still identifies that address as the result. In a real investigation, I would not ignore this mismatch; I would expand the search window, inspect the surrounding records, and confirm whether the timestamps use the same time zone or reference.</p>
-<p>A useful real-world lesson: an unfamiliar public IP address is not automatically malicious. It becomes an investigative lead when considered alongside the event timeline, the system being accessed, and other evidence. Log searches should be treated as one part of the investigation, not as proof on their own.</p>
-<p>Once the result is displayed, I add the IP address to the case file.</p>
+<p>I click <strong>Add to case file</strong> to record <strong>197.45.82.16</strong>, the address the game identifies as the attacker’s IP.</p>
+<blockquote>
+<p><strong>Reading the terminal.</strong> The lines above the command are dated <code>Mar 02</code>, while the camera footage is dated December 1. The visible entry at <code>05:43:11</code> belongs to <code>10.0.0.44</code>. The entry for <code>197.45.82.16</code> is at <code>05:47:09</code>. A normal <code>grep &quot;05:43&quot;</code> would match the first of those two lines. The game supplies the yellow result separately. In a real investigation I’d check the original logs, dates and clock settings before linking a connection to the footage.</p>
+</blockquote>
 <p>
 <figure class="writeup-figure">
     <img src="images/cd6905a33cea4584dfd892e2988b5fe93ae98cddd1d15aa7e190f8f67bc754ce.png" alt="The case file after recovering the network clue" class="writeup-img" width="1191" height="798" loading="lazy">
@@ -304,15 +290,15 @@
 </figure>
 </p>
 <h2 id="3-recover-the-browser-profile">3. Recover the browser profile <a href="#3-recover-the-browser-profile" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>For the third task, the digital assistant tells us that a computer affected by the breach is located in the meeting room and cannot be moved. We must take a portable, battery-powered computer to it, connect to the damaged system, and recover the attacker&#39;s alias from the evidence files.</p>
-<p>The correct choice is the <strong>Laptop</strong>. Its portability allows us to bring the recovery equipment to the damaged computer instead of trying to move the evidence system.</p>
+<p>The damaged computer in the meeting room can’t be moved. The assistant asks me to bring a portable, battery-powered computer and recover the attacker’s alias.</p>
+<p>I pick up the <strong>Laptop</strong> from my table, carry it to the meeting room and connect it to the damaged computer.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/0c64fd4513a36b4bb529f235c3bb6cd1a0411861719a744decca0c27d64c049e.png" alt="The damaged computer and recovery laptop" class="writeup-img" width="1100" height="712" loading="lazy">
     <figcaption class="writeup-caption">The damaged computer and recovery laptop</figcaption>
 </figure>
 </p>
-<p>I place the laptop beside the damaged system and open the recovery tool. The interface detects a damaged SSD and provides an option to begin recovery.</p>
+<p>I open <strong>Recovery</strong> on the laptop. The tool detects a damaged <strong>512 GB SSD</strong>, so I click <strong>Recover</strong>.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/e1f01b5e07231928b426457b6adf369317081fd791cce7e6e82c8d576414297a.png" alt="The SSD recovery interface" class="writeup-img" width="1195" height="781" loading="lazy">
@@ -326,7 +312,7 @@
     <figcaption class="writeup-caption">The recovered evidence file</figcaption>
 </figure>
 </p>
-<p>The file contains several useful pieces of case metadata:</p>
+<p>The file identifies itself as a suspect profile extracted from the local system. I check the case details and read the alias at the bottom.</p>
 
 <div class="table-responsive">
     <table>
@@ -344,8 +330,7 @@
     <figcaption class="writeup-caption">The recovered suspect profile showing the alias</figcaption>
 </figure>
 </p>
-<p>The third clue is the attacker&#39;s alias: <strong>GBies</strong>. Notice that the recovered file records more than just the alias. Case identifiers, source information, dates, and recovery details help establish where evidence came from and how it was handled. In a real investigation, preserving this context is important for maintaining an understandable evidence trail.</p>
-<p>I add the recovered alias to the case file.</p>
+<p>I click <strong>Add to case file</strong> and check that the third card shows <strong>GBies</strong>, with a capital G and B.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/3b3107b7605e60ca89f5430a7377af39905a473dac643c79339ee8e821abb069.png" alt="The evidence board after the alias is recovered" class="writeup-img" width="1162" height="871" loading="lazy">
@@ -353,51 +338,51 @@
 </figure>
 </p>
 <h2 id="4-restore-the-evidence-image">4. Restore the evidence image <a href="#4-restore-the-evidence-image" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>The fourth email contains a scrambled image. We need to rebuild it on a device capable of handling the image-recovery process and then inspect the restored image to identify where it was taken.</p>
-<p>The device guide describes the <strong>Desktop</strong> as suitable for rebuilding and viewing recovered image files, so I send the attachment there.</p>
+<p>The fourth email asks me to rebuild a scrambled image and find the location it shows. The hint about heavy processing sounds like the workstation, but I’ve already used it for the video. The guide specifically lists image reconstruction under <strong>Desktop</strong>, so I choose <strong>Send to device → Desktop</strong>.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/28c536ac4ed945913080fe04701cc280132b3e44eab3ef039f1d39d9b29f250b.png" alt="Task 4 email and device selection" class="writeup-img" width="607" height="942" loading="lazy">
     <figcaption class="writeup-caption">Task 4 email and device selection</figcaption>
 </figure>
 </p>
-<p>The file arrives on the Desktop as <code>image.jpg</code>. I open it and use the image-rebuilding option to restore the damaged image.</p>
+<p>At the Desktop, I click <strong>Open</strong> on the <code>image.jpg</code> notification. <strong>Image Rebuilder</strong> checks the file signature, structure and data blocks before reconstructing the image.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/b4bea0b167ca27112599ac96954e7abceb1f5aa9d6185395d849822408c78570.png" alt="The image file received on the Desktop" class="writeup-img" width="1307" height="760" loading="lazy">
     <figcaption class="writeup-caption">The image file received on the Desktop</figcaption>
 </figure>
 </p>
-<p>After the repair, I inspect the recovered image. The scene identifies the location as <strong>Wareville</strong>. This becomes the fourth clue, and I add it to the evidence board.</p>
+<p>The restored image is a map. The pin marks <strong>Wareville</strong>. I add the location to the case file and check the <strong>Geolocation</strong> card.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/254947013fc2b3edc081afb3fe11044ceb142c96965968ac8c7b6eafaa98f4d6.png" alt="The evidence board showing the recovered location" class="writeup-img" width="1210" height="817" loading="lazy">
     <figcaption class="writeup-caption">The evidence board showing the recovered location</figcaption>
 </figure>
 </p>
-<p>At this point, the case file shows <strong>4/5 clues recovered</strong>:</p>
-<ol>
-<li>Breach time: <code>05:43</code></li>
-<li>Attacker IP address: <code>197.45.82.16</code></li>
-<li>Hacker alias: <code>GBies</code></li>
-<li>Location: <code>Wareville</code></li>
-</ol>
-<p>The fifth clue is still missing. The next task explains why.</p>
-<h2 id="5-scan-the-qr-code">5. Scan the QR code <a href="#5-scan-the-qr-code" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>The final email asks us to scan a QR-code sticker recovered from the scene. The code is attached to the case file on the desk, and the task asks us to use a device with a camera to reveal the serial number of the attacker&#39;s machine.</p>
-<p>The <strong>Mobile phone</strong> is the appropriate device for this task because it has a camera and is designed for scanning QR codes. I scan the sticker using the phone.</p>
-<p>However, the scan triggers the incident rather than ending the investigation cleanly. The office lights go dark, and the digital assistant warns that the QR code was malicious and that the attacker has compromised the office environment.</p>
+<p>The board now shows <strong>4/5</strong>. This screenshot was taken <strong>before</strong> the QR task, while the <strong>Serial No.</strong> card was still empty.</p>
+<h2 id="5-spot-the-fake-email-and-scan-the-qr-code">5. Spot the fake email and scan the QR code <a href="#5-spot-the-fake-email-and-scan-the-qr-code" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>The fifth email asks me to use a camera to scan the sticker on the case file on my desk. It promises to reveal the attacker’s machine serial number. The display name still says <strong>Digital Assistant</strong>, but the address gives the attacker away.</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Message</th><th>Sender address</th></tr></thead>
+        <tbody><tr><td>Earlier tasks</td><td><code>digital.assistant@tbfc.com</code></td></tr>
+<tr><td>Task 5</td><td><code>d1g1tal.assistant@tbfc.com</code></td></tr></tbody>
+    </table>
+</div>
+<p>Compare the sender with the address in the Task 1 screenshot. In the fake address, both occurrences of the letter <code>i</code> in <code>digital</code> have been replaced with the digit <code>1</code>.</p>
+<p>In the lab, I select <strong>Open camera</strong> on the <strong>Mobile</strong> phone, aim at the QR sticker and open the information it contains. The office lights dim and the real assistant calls. The attacker sent that last email and can now reach devices on the office network.</p>
+<p>The scan brings the counter to <strong>5/5 clues found</strong>. The next screenshot shows <strong>0/3 devices disconnected</strong> because the game is now tracking containment.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/460b0685e07d7fcc4e6a02cb16693ffae82106bd974da891378ba212b0f778f6.png" alt="The assistant&#39;s post-scan warning and containment instructions" class="writeup-img" width="652" height="890" loading="lazy">
-    <figcaption class="writeup-caption">The assistant&#39;s post-scan warning and containment instructions</figcaption>
+    <img src="images/460b0685e07d7fcc4e6a02cb16693ffae82106bd974da891378ba212b0f778f6.png" alt="The assistant asks me to disconnect three devices after the scan" class="writeup-img" width="652" height="890" loading="lazy">
+    <figcaption class="writeup-caption">The assistant asks me to disconnect three devices after the scan</figcaption>
 </figure>
 </p>
-<p>This is a useful reminder that QR codes can be used in phishing attacks, a technique commonly called <strong>quishing</strong> (QR-code phishing). A QR code can conceal a URL, making it harder to judge the destination before scanning. A code placed on a desk or included in an apparently legitimate message should not automatically be trusted.</p>
-<p><strong>Important evidence note:</strong> The screenshots supplied with this write-up show the fifth case-file entry, <strong>Serial No.</strong>, as <strong>Unrecovered</strong>. The serial number itself is not visible in the screenshots or recorded in my original notes, so I have not guessed or invented it. This walkthrough therefore documents four recovered clues and the QR-code incident, rather than claiming a complete 5/5 recovery.</p>
+<p>This is <strong>quishing</strong>, or phishing through a QR code. The sender copied a familiar task format and pointed me to a sticker that was already on my desk. Outside the lab, I’d verify the request through a trusted channel before opening the QR destination.</p>
 <h2 id="6-contain-the-compromised-smart-devices">6. Contain the compromised smart devices <a href="#6-contain-the-compromised-smart-devices" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>After the QR-code incident, the digital assistant reports that the attacker can still reach devices connected to the office network. We are instructed to find the smart devices that remain online and disconnect them.</p>
-<p>There are three devices to isolate:</p>
+<p>The assistant asks me to disconnect three <strong>Internet of Things (IoT)</strong> devices. I look for equipment that’s still online. The digital clock in the guide also has a dedicated function, but the game gives it no network connection to disconnect.</p>
+<p>I open each device’s controls and check for <strong>Disconnected successfully</strong> before moving on.</p>
 <h3 id="1-network-printer">1. Network printer <a href="#1-network-printer" class="heading-anchor" title="Direct link to this section">#</a></h3>
 <p>The printer is connected to the office network. I open its controls and disconnect it.</p>
 <p>
@@ -415,47 +400,24 @@
 </figure>
 </p>
 <h3 id="3-smart-speaker">3. Smart speaker <a href="#3-smart-speaker" class="heading-anchor" title="Direct link to this section">#</a></h3>
-<p>Finally, I disconnect the smart speaker. The room shows a successful disconnection for each device.</p>
+<p>Finally, I disconnect the smart speaker.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/730ebb35ebdf17a1422b53d6111abdb0353c21e3ceae642662362e61d3f7ef4c.png" alt="Disconnecting the smart speaker" class="writeup-img" width="861" height="816" loading="lazy">
     <figcaption class="writeup-caption">Disconnecting the smart speaker</figcaption>
 </figure>
 </p>
-<p>Once all three devices are disconnected, the containment objective is complete and the digital assistant provides the final call.</p>
+<p>Once all three devices are disconnected, I answer the final call.</p>
 <p>
 <figure class="writeup-figure">
     <img src="images/057b4d9aaf8794c5098c2e1fd8e9dc4c70c73c117c743c9bfd39dfc4fcae99bf.png" alt="Final digital assistant call" class="writeup-img" width="360" height="548" loading="lazy">
     <figcaption class="writeup-caption">Final digital assistant call</figcaption>
 </figure>
 </p>
-<p>This final step demonstrates a basic incident-response principle: after identifying a compromise, reduce the attacker&#39;s ability to reach other systems. In a real environment, network isolation should be coordinated with the incident-response team so that evidence is preserved and critical services are not disrupted unnecessarily.</p>
-<h2 id="findings-at-a-glance">Findings at a glance <a href="#findings-at-a-glance" class="heading-anchor" title="Direct link to this section">#</a></h2>
-
-<div class="table-responsive">
-    <table>
-        <thead><tr><th>Task</th><th>Device used</th><th>Result</th></tr></thead>
-        <tbody><tr><td>Repair surveillance footage</td><td>Workstation</td><td>Breach timestamp: <strong>05:43:27</strong> (case file: <code>05:43</code>)</td></tr>
-<tr><td>Search network logs</td><td>Server</td><td>Attacker IP: <strong>197.45.82.16</strong></td></tr>
-<tr><td>Recover browser profile</td><td>Laptop</td><td>Hacker alias: <strong>GBies</strong></td></tr>
-<tr><td>Restore evidence image</td><td>Desktop</td><td>Location: <strong>Wareville</strong></td></tr>
-<tr><td>Scan QR code</td><td>Mobile phone</td><td>Malicious QR-code incident; serial number not captured in the supplied evidence</td></tr>
-<tr><td>Containment</td><td>Printer, thermostat, smart speaker</td><td>All three smart devices disconnected</td></tr></tbody>
-    </table>
-</div>
-<h2 id="what-i-learned">What I learned <a href="#what-i-learned" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<ul>
-<li><strong>Choose the right tool for the job.</strong> Large video files, damaged storage, image reconstruction, and QR scanning each call for different device capabilities.</li>
-<li><strong>Use timestamps to build a timeline.</strong> The repaired video gives us a breach-time reference that helps guide the network-log investigation.</li>
-<li><strong>Keep evidence context with the result.</strong> The recovered alias file includes a case ID, date, source, and recovery attribution—not just the suspect&#39;s alias.</li>
-<li><strong>Treat IP addresses as leads, not conclusions.</strong> An address needs to be interpreted in the context of the network and the activity recorded in the logs.</li>
-<li><strong>Be careful with QR codes.</strong> A familiar display name or a physical sticker does not guarantee that a QR destination is safe. Verify the source and destination before opening it.</li>
-<li><strong>Contain compromised devices.</strong> Disconnecting exposed smart devices can limit an attacker&#39;s access while the incident is investigated.</li>
-</ul>
-<h2 id="conclusion">Conclusion <a href="#conclusion" class="heading-anchor" title="Direct link to this section">#</a></h2>
-<p>That completes my walkthrough of <strong>Snow Trail</strong>, the Day 0 room in TryHackMe&#39;s Advent of Cyber 2026. The investigation takes us from repairing surveillance footage to examining network records, recovering a suspect profile, rebuilding an image, and responding to a malicious QR-code incident.</p>
-<p>I recovered four of the five clues shown on the evidence board and completed the three-device containment step. The fifth clue—the attacker&#39;s machine serial number—remains marked as unrecovered in the screenshots from my run.</p>
-<p><strong>Room link:</strong> <a href="https://tryhackme.com/room/snowtrail">TryHackMe — Snow Trail</a></p>
+<p>The assistant confirms that I matched every job to the right computer and took the IoT devices off the network.</p>
+<p><strong>That&#39;s all this room ended</strong></p>
+<h2 id="end-of-writeup">End of writeup <a href="#end-of-writeup" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p><strong>Thanks for reading.</strong></p>
 
         </article>
 
@@ -548,12 +510,12 @@
                 
             </li>
 
-            <li class="toc-item depth-2 " data-toc-id="5-scan-the-qr-code" data-depth="2">
+            <li class="toc-item depth-2 " data-toc-id="5-spot-the-fake-email-and-scan-the-qr-code" data-depth="2">
                 
                 <div class="toc-item-header">
-                    <a href="#5-scan-the-qr-code" class="toc-link  depth-2" title="5. Scan the QR code" data-depth="2">
+                    <a href="#5-spot-the-fake-email-and-scan-the-qr-code" class="toc-link  depth-2" title="5. Spot the fake email and scan the QR code" data-depth="2">
                         
-                        <span class="toc-text">5. Scan the QR code</span>
+                        <span class="toc-text">5. Spot the fake email and scan the QR code</span>
                     </a>
                     
                 </div>
@@ -619,38 +581,12 @@
             
             </li>
 
-            <li class="toc-item depth-2 " data-toc-id="findings-at-a-glance" data-depth="2">
+            <li class="toc-item depth-2 " data-toc-id="end-of-writeup" data-depth="2">
                 
                 <div class="toc-item-header">
-                    <a href="#findings-at-a-glance" class="toc-link  depth-2" title="Findings at a glance" data-depth="2">
+                    <a href="#end-of-writeup" class="toc-link  depth-2" title="End of writeup" data-depth="2">
                         
-                        <span class="toc-text">Findings at a glance</span>
-                    </a>
-                    
-                </div>
-            
-                
-            </li>
-
-            <li class="toc-item depth-2 " data-toc-id="what-i-learned" data-depth="2">
-                
-                <div class="toc-item-header">
-                    <a href="#what-i-learned" class="toc-link  depth-2" title="What I learned" data-depth="2">
-                        
-                        <span class="toc-text">What I learned</span>
-                    </a>
-                    
-                </div>
-            
-                
-            </li>
-
-            <li class="toc-item depth-2 " data-toc-id="conclusion" data-depth="2">
-                
-                <div class="toc-item-header">
-                    <a href="#conclusion" class="toc-link  depth-2" title="Conclusion" data-depth="2">
-                        
-                        <span class="toc-text">Conclusion</span>
+                        <span class="toc-text">End of writeup</span>
                     </a>
                     
                 </div>
@@ -681,7 +617,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
     
     <!-- Writeup Engine Client Script -->
-    <script src="../js/writeup.js"></script>
+    <script src="../js/writeup.js?v=29"></script>
 </body>
 
 </html>

@@ -35,8 +35,20 @@
 
     <section class="writeups-hub">
         <div class="container">
-            <h1 class="sec-title">Write-<em>ups</em></h1>
-            <p class="sec-lead">Browse writeups by platform.</p>
+            <a class="page-back" href="index.html">Back to Home</a>
+            <div class="ws-hub-head">
+                <div>
+                    <h1 class="sec-title">Write-<em>ups</em></h1>
+                    <p class="sec-lead">Browse by platform or search inside every writeup.</p>
+                </div>
+                <div class="ws-field" role="search" aria-label="All published writeups">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <input id="ws-query" type="search" maxlength="160" autocomplete="off" spellcheck="false" aria-label="Search all writeups" placeholder="Search titles, tags, and full text…" enterkeyhint="search">
+                    <button type="button" class="ws-clear" hidden>Clear</button>
+                    <kbd>/</kbd>
+                </div>
+            </div>
+            <section class="ws-results" aria-label="Writeup search results" hidden></section>
 
             <div class="platforms-grid">
                 <div class="platform-card htb-card">

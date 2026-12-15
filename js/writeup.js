@@ -9,6 +9,29 @@
 // Also applies catalog edits to articles built before the catalog was introduced.
 (() => {
     const base = new URL('../',document.currentScript.src);
+    // Earlier releases have no link in their template.
+    const info = document.querySelector('.writeup-hero .hero-info-col');
+    let back = info?.querySelector('.page-back');
+    function setParent(url, name) {
+        if (!back) return;
+        back.href = new URL(url,base).href;
+        back.textContent = 'Back to ' + name;
+    }
+    if (info && !back) {
+        back = document.createElement('a');
+        back.className = 'page-back';
+        setParent('writeups.html','Write-Ups');
+        info.prepend(back);
+    }
+
+    // A browser referrer omits the fragment. Use the previous same-site URL
+    // when available so a section or search can be restored on the way back.
+    const previous = window.navigation?.entries?.()[window.navigation.currentEntry.index - 1]?.url || document.referrer;
+    const from = previous && new URL(previous);
+    const cameFrom = path => from && from.origin === base.origin && from.pathname === new URL(path,base).pathname;
+    const search = from && from.searchParams.get('q') && ['writeups.html','htb.html','thm.html'].some(cameFrom);
+    if (search) setParent(from,'search results');
+
     const script = document.createElement('script');
     script.src = new URL('js/catalog.js',base);
     script.onload = async () => {
@@ -16,7 +39,16 @@
             const [catalog, entries] = await Promise.all([ArchiveCatalog.ready,fetch(new URL('writeups/manifest.json',base),{cache:'no-cache'}).then(r=>r.json())]);
             const item = entries.find(e=>new URL(e.url,base).pathname===location.pathname);
             if (!item) return;
-            const {tags,platform} = ArchiveCatalog.scope(catalog,item);
+            const {tags,platform,category,edition} = ArchiveCatalog.scope(catalog,item);
+            if (platform && !search) {
+                const place = ArchiveCatalog.placement(item);
+                const path = ArchiveCatalog.link(platform.id);
+                const route = ArchiveCatalog.route(platform.id,place.category,place.edition);
+                const section = cameFrom(path) && edition?.sections?.find(s => from.hash === '#' + route + '/' + s.id);
+                const label = section?.name || edition?.name || (place.category === 'advent' && place.edition && 'Advent of Cyber ' + place.edition)
+                    || category?.name || platform.name;
+                setParent(path + (route ? '#' + route : '') + (section ? '/' + section.id : ''),label);
+            }
             const badge = document.querySelector('.badge-platform');
             if (platform && badge) badge.textContent=platform.name;
             for (const chip of document.querySelectorAll('.hud-tags-list .hud-tag')) {

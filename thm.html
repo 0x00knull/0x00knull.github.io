@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=platform-search">
     <link rel="stylesheet" href="css/advent-calendar.css?v=multi-filters">
     <link rel="stylesheet" href="css/thm-rooms.css?v=edition-sections">
     
@@ -35,10 +35,22 @@
     <section class="htb-archive">
         <div class="container">
             
-            <div class="archive-header">
-                <p class="sec-kicker">TryHackMe</p>
-                <h1>Write-ups</h1>
+            <a class="page-back" href="writeups.html">Back to Write-Ups</a>
+            <div class="ws-hub-head ws-platform-head">
+                <div class="archive-header">
+                    <p class="sec-kicker">TryHackMe</p>
+                    <h1>Write-ups</h1>
+                </div>
+                <div class="ws-field" role="search" aria-label="All categories">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <input id="ws-query" type="search" maxlength="160" autocomplete="off" spellcheck="false" aria-label="Search all TryHackMe writeups" placeholder="Search all TryHackMe writeups…" aria-controls="ws-platform-results" enterkeyhint="search">
+                    <button type="button" class="ws-clear" hidden>Clear</button>
+                    <kbd>/</kbd>
+                </div>
             </div>
+            <section class="ws-results" id="ws-platform-results" aria-label="Results across all categories" hidden></section>
+        </div>
+        <div class="container ws-collections">
 
             <nav class="thm-switch" aria-label="Writeup collection">
                 <a href="#rooms" aria-current="page">Rooms</a>
@@ -47,7 +59,6 @@
 
             <section id="aoc-editions" aria-label="Advent of Cyber editions" hidden></section>
             <section id="aoc-year" aria-labelledby="aoc-heading" hidden>
-                <a class="aoc-back" href="#advent-of-cyber" aria-label="Back to Advent of Cyber editions"><span aria-hidden="true">←</span> Back</a>
                 <div class="aoc-heading-row">
                     <h2 id="aoc-heading" tabindex="-1"></h2>
                     <a class="aoc-source"></a>
@@ -100,10 +111,10 @@
                         <div><dt>Showing</dt><dd id="count-display">0</dd></div>
                     </dl>
                 </div>
-                <div class="room-toolbar" role="search" aria-label="Search and filter rooms">
+                <div class="room-toolbar" role="search" aria-label="Search and filter room writeups">
                     <label class="room-search">
                         <span class="room-magnifier" aria-hidden="true"></span>
-                        <input type="search" id="searchInput" aria-label="Search rooms" placeholder="Search rooms…">
+                        <input type="search" id="searchInput" aria-label="Search room writeups" placeholder="Search room writeups…" aria-controls="writeupGrid">
                     </label>
                     <div class="custom-dropdown" id="dd-tags">
                         <button class="room-filter" type="button" onclick="toggleDD('dd-tags')" aria-expanded="false" aria-controls="room-tags-options">
@@ -183,10 +194,10 @@
     <footer></footer>
 
     <script src="js/catalog.js"></script>
-    <script src="js/catalog-archive.js?v=edition-sections"></script>
+    <script src="js/catalog-archive.js?v=platform-search"></script>
     <script src="js/archive-cards.js?v=recent-platform"></script>
     <script src="js/thm-rooms.js?v=archive-layout"></script>
     <script src="js/advent-archive.js?v=recent-platform"></script>
-    <script src="js/main.js?v=archive-layout"></script>
+    <script src="js/main.js?v=platform-search"></script>
 </body>
 </html>

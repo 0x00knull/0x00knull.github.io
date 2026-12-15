@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=platform-search">
     <link rel="stylesheet" href="css/advent-calendar.css">
     <link rel="stylesheet" href="css/thm-rooms.css?v=edition-sections">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -37,10 +37,22 @@
     <section class="htb-archive">
         <div class="container">
 
-            <div class="archive-header">
-                <p class="sec-kicker">Hack The Box</p>
-                <h1>Write-ups</h1>
+            <a class="page-back" href="writeups.html">Back to Write-Ups</a>
+            <div class="ws-hub-head ws-platform-head">
+                <div class="archive-header">
+                    <p class="sec-kicker">Hack The Box</p>
+                    <h1>Write-ups</h1>
+                </div>
+                <div class="ws-field" role="search" aria-label="All categories">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <input id="ws-query" type="search" maxlength="160" autocomplete="off" spellcheck="false" aria-label="Search all Hack The Box writeups" placeholder="Search all Hack The Box writeups…" aria-controls="ws-platform-results" enterkeyhint="search">
+                    <button type="button" class="ws-clear" hidden>Clear</button>
+                    <kbd>/</kbd>
+                </div>
             </div>
+            <section class="ws-results" id="ws-platform-results" aria-label="Results across all categories" hidden></section>
+        </div>
+        <div class="container ws-collections">
 
             <div class="htb-modes" role="group" aria-label="Writeup collection">
                 <button type="button" data-mode="machine" aria-pressed="true">Machines</button>
@@ -55,10 +67,10 @@
                         <div><dt>Showing</dt><dd id="count-display">0</dd></div>
                     </dl>
                 </div>
-                <div class="room-toolbar" role="search" aria-label="Search and filter rooms">
+                <div class="room-toolbar" role="search" aria-label="Search and filter machine writeups">
                     <label class="room-search">
                         <span class="room-magnifier" aria-hidden="true"></span>
-                        <input type="search" id="searchInput" aria-label="Search writeups" placeholder="Search writeups…">
+                        <input type="search" id="searchInput" aria-label="Search machine writeups" placeholder="Search machine writeups…" aria-controls="writeupGrid">
                     </label>
                     <div class="custom-dropdown" id="dd-tags">
                         <button class="room-filter" type="button" onclick="toggleDD('dd-tags')" aria-expanded="false" aria-controls="room-tags-options">
@@ -138,9 +150,9 @@
     <footer></footer>
 
     <script src="js/catalog.js"></script>
-    <script src="js/catalog-archive.js?v=edition-sections"></script>
+    <script src="js/catalog-archive.js?v=platform-search"></script>
     <script src="js/archive-cards.js"></script>
     <script src="js/htb-archive.js?v=manifest-links"></script>
-    <script src="js/main.js?v=archive-layout"></script>
+    <script src="js/main.js?v=platform-search"></script>
 </body>
 </html>

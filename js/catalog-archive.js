@@ -1,8 +1,38 @@
 function platformRecords(catalog, platform, manifest) {
     if (!platform) return [];
     const curated = platform.categories.flatMap(c => c.items.map(item => ({...item,category:c.id})));
-    return archiveWithWriteups(curated, manifest.filter(x => x.platform === platform.id))
+    const rows = archiveWithWriteups(curated, manifest.filter(x => x.platform === platform.id))
         .map(item => ArchiveCatalog.decorate(catalog, {platform:platform.id, ...item}));
+    const targets = new Map(manifest.map(item=>[item.slug,item]));
+    for (const category of platform.categories) {
+        for (const owner of [category,...(category.editions || [])]) {
+            const edition=owner===category ? null : owner;
+            const inGroup=row=>row.category===category.id && row.edition===(edition?.id || '');
+            const sameCard=(row,item)=>archiveCardKey(row,edition)===archiveCardKey(item,edition);
+            for (const item of owner.items) {
+                if (!item.linkedSlug) continue;
+                const target=targets.get(item.linkedSlug);
+                const readable=target && /^[\w-]+$/.test(target.slug) && target.url==='writeups/'+target.slug+'.html' &&
+                    !target.hidden && !target.unpublished && /^(?:public|published|live)?$/i.test(target.status || '');
+                // Keep the card's own identity, day, art and position. Only the
+                // destination comes from a visible article in this site's manifest.
+                const linked=ArchiveCatalog.decorate(catalog,{...item,slug:item.slug || 'day-'+item.day,
+                    platform:platform.id,category:category.id,edition:edition?.id || '',
+                    url:readable ? target.url : null, status:readable ? 'Published' : item.status});
+                const existing=rows.findIndex(row=>inGroup(row) && sameCard(row,item));
+                if (existing<0) rows.push(linked);
+                else rows[existing]=linked;
+                // An automatic listing in the same collection would duplicate
+                // the destination. Keep other days, curated and sectioned cards.
+                const duplicate=rows.findIndex(row=>row!==linked && inGroup(row) && row.slug===item.linkedSlug &&
+                    !Number.isInteger(row.day) &&
+                    !owner.items.some(other=>sameCard(row,other)) &&
+                    !edition?.sections?.some(section=>section.cards.includes(archiveCardKey(row,edition))));
+                if (duplicate>=0) rows.splice(duplicate,1);
+            }
+        }
+    }
+    return rows;
 }
 
 function archiveCardKey(item, edition) {
@@ -10,6 +40,7 @@ function archiveCardKey(item, edition) {
 }
 
 function archiveOrderKey(item, edition) {
+    if (item.linkedSlug) return archiveCardKey(item,edition);
     return item.url || item.unpublished || ['Unpublished','Under editing'].includes(item.status) && item.url === null ? item.slug : archiveCardKey(item, edition);
 }
 
@@ -42,18 +73,37 @@ function collectionCards(catalog, id, category, edition, records) {
     return entries;
 }
 
+// The platform directory and its cross-category search use the same snapshot.
+let platformManifest;
+function loadPlatformManifest() {
+    return platformManifest ??= fetch('writeups/manifest.json', {cache:'no-cache'}).then(r => {
+        if (!r.ok) throw Error('Manifest unavailable.');
+        return r.json();
+    }).catch(error => { platformManifest = null; throw error; });
+}
+
 async function showCatalogArchive(grid, showRecords) {
-    const [catalog, manifest] = await Promise.all([ArchiveCatalog.ready, fetch('writeups/manifest.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : [])]);
+    const [catalog, manifest] = await Promise.all([ArchiveCatalog.ready, loadPlatformManifest().catch(() => [])]);
     const id = new URLSearchParams(location.search).get('platform') || grid.dataset.page;
     const platform = catalog.platforms.find(p => p.id === id);
     const directory = grid.closest('.archive-directory');
     const tabs = document.querySelector('.htb-modes,.thm-switch');
     const heading = document.getElementById('room-directory-title');
     const emptyHeading = directory.querySelector('#noResults h3');
-    const defaultEmptyHeading = emptyHeading.textContent;
     const resetFilters = directory.querySelector('#reset-room-filters');
     const kicker = document.querySelector('.archive-header .sec-kicker');
     kicker.textContent = platform?.name || 'Unknown platform';
+    const mainSearch = document.getElementById('ws-query');
+    if (mainSearch) {
+        const label = 'Search all ' + (platform?.name || 'platform') + ' writeups';
+        mainSearch.setAttribute('aria-label',label);
+        const narrow = window.matchMedia('(max-width: 380px)');
+        const updateHint = () => {
+            mainSearch.placeholder = narrow.matches || label.length > 40 ? 'Search all categories…' : label + '…';
+        };
+        updateHint();
+        narrow.addEventListener('change', updateHint);
+    }
     function description(text) {
         const p = document.createElement('p');
         p.className = 'catalog-description';
@@ -64,10 +114,8 @@ async function showCatalogArchive(grid, showRecords) {
     tabs.replaceChildren();
     const groups = document.createElement('div');
     groups.className = 'catalog-editions';
-    const back = document.createElement('a');
-    back.className = 'aoc-back';
-    back.textContent = '← Back';
-    directory.before(groups, back);
+    const back = document.querySelector('.htb-archive .page-back');
+    directory.before(groups);
     const intro = document.createElement('div');
     const sectionLinks = document.createElement('nav');
     sectionLinks.className = 'edition-sections';
@@ -102,10 +150,12 @@ async function showCatalogArchive(grid, showRecords) {
         buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(categories[i] === c)));
         tabs.hidden = !!edition || categories.length <= 1;
         groups.replaceChildren(); groups.hidden = !grouped;
-        back.hidden = !edition;
-        if (edition) {
-            back.href = '#' + (section ? editionRoute(c,edition) : routeId(c));
-            back.setAttribute('aria-label','Back to ' + (section ? edition.name : c.name));
+        if (back) {
+            const list = grouped && c !== categories[0];
+            const parent = section ? edition : edition ? c : list ? platform : null;
+            const route = section ? editionRoute(c,edition) : edition ? routeId(c) : list ? routeId(categories[0]) : '';
+            back.href = route ? '#' + route : 'writeups.html';
+            back.textContent = 'Back to ' + (parent?.name || 'Write-Ups');
         }
         directory.hidden = !!grouped;
         sectionLinks.replaceChildren();
@@ -153,9 +203,10 @@ async function showCatalogArchive(grid, showRecords) {
         const allCards = collectionCards(catalog,id,c,edition,records);
         const cards = section ? cardsInSection(allCards,edition,section) : allCards;
         const emptySection = Boolean(section) && !cards.length;
-        emptyHeading.textContent = emptySection ? 'No writeups in this section yet.' : defaultEmptyHeading;
+        emptyHeading.textContent = emptySection ? 'No writeups in this section yet.' :
+            !edition && c?.name === 'Rooms' ? 'No matching rooms' : 'No matching writeups';
         resetFilters.hidden = emptySection;
-        showRecords(cards, c, edition, id);
+        showRecords(cards, c, edition, id, section);
     }
     window.addEventListener('hashchange', render);
     render();

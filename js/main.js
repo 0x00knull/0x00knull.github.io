@@ -398,6 +398,14 @@ if (writeupGrid) {
     const countDisplay = document.getElementById('count-display');
     const noResults = document.getElementById('noResults');
 
+    function labelDirectorySearch(name) {
+        const singular = /^(machines|challenges|rooms)$/i.test(name) && name.slice(0, -1).toLowerCase();
+        const scope = singular ? singular + ' writeups' : name ? 'writeups in ' + name : 'this collection';
+        searchInput.placeholder = 'Search ' + scope + '…';
+        searchInput.setAttribute('aria-label', 'Search ' + scope);
+        searchInput.closest('.room-toolbar').setAttribute('aria-label', 'Search and filter ' + scope);
+    }
+
     function setRoomRecords(entries, configured) {
         options = renderRoomRecords(writeupGrid, entries);
         if (configured) for (const key of Object.keys(options)) {
@@ -429,6 +437,7 @@ if (writeupGrid) {
         currentMode = button.dataset.mode;
         for (const tab of toggleBtns) tab.setAttribute('aria-pressed', String(tab === button));
         document.getElementById('room-directory-title').textContent = button.textContent;
+        labelDirectorySearch(button.textContent);
         ddOS.hidden = currentMode === 'challenge';
         filters = { tags: [], os: [], diff: [] };
         searchInput.value = '';
@@ -623,7 +632,8 @@ if (writeupGrid) {
         }
     }
 
-    showCatalogArchive(writeupGrid, (entries, category, edition, platform) => {
+    showCatalogArchive(writeupGrid, (entries, category, edition, platform, section) => {
+        labelDirectorySearch(section?.name || edition?.name || category?.name);
         filters = { tags: [], os: [], diff: [] };
         searchInput.value = '';
         document.getElementById('tag-search').value = '';
@@ -650,6 +660,13 @@ if (menu) {
     menu.addEventListener('click', () => {
         nav.classList.toggle('active');
     });
+}
+
+// Keep search shortcuts available on older compiled articles and subpaths.
+if (nav && document.currentScript) {
+    const search = document.createElement('script');
+    search.src = new URL('writeup-search.js', document.currentScript.src);
+    document.head.append(search);
 }
 
 const contactSection = document.getElementById('contact');
