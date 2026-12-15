@@ -4,29 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--local-assets--><link rel="stylesheet" href="../optimized/font-local.css?v=822e7ae0f499">
+    <link rel="stylesheet" href="../optimized/icons-local.css?v=9a36604aba9a">
+    <link rel="stylesheet" href="../optimized/prism-tomorrow.css?v=f08aeb9c5b43">
+    <script defer src="../optimized/prism-229396db268ea086.js"></script>
+    <link rel="preload" href="../js/christmas-theme.js?v=47cb7426ef7c" as="script"><!--/local-assets-->
     <title>Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0) | Knull x v1olet Writeups</title>
     <meta name="description" content="A screenshot-backed walkthrough of the Snow Trail room, covering device selection, evidence recovery, network-log review, QR-code phishing, and IoT containment.">
     
     <!-- Favicon -->
-    <link rel="icon" href="../Assets/knull-logo.png">
+    <link rel="icon" href="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp">
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-
     <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <!-- Prism Syntax Highlighting (Dark Theme) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-
     <!-- Core & Writeup Styles -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/writeup.css">
-    <link rel="stylesheet" href="../css/christmas-theme.css?v=32">
-    <link rel="stylesheet" href="../css/winter-light.css?v=11">
-    <script src="../js/christmas-theme.js?v=31"></script>
+    <link rel="stylesheet" href="../css/style.css?v=bcf12cea7de0">
+    <link rel="stylesheet" href="../css/writeup.css?v=2bab4ab97c0c">
+    <link rel="stylesheet" href="../css/christmas-theme.css?v=247731d7101e">
+    <link rel="stylesheet" href="../css/winter-light.css?v=268cc173bbc1">
+    <link rel="stylesheet" data-reader-sheet="reader-atmosphere.css" href="../css/reader-atmosphere.css?v=621d0a7dc67f">
+    <script src="../js/christmas-theme.js?v=47cb7426ef7c"></script>
 </head>
 
 <body class="writeup-body" id="top">
@@ -38,7 +36,7 @@
     <nav class="navbar">
         <div class="logo">
             <a href="../index.html">
-                <img src="../Assets/knull-logo.png" alt="Knull" class="logo-mark">
+                <img src="../Assets/knull-logo.png" alt="Knull" class="logo-mark" data-responsive sizes="44px" srcset="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp 96w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-192.webp 192w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-384.webp 384w, ../Assets/knull-logo.png 1254w">
             </a>
         </div>
         <ul class="nav-links">
@@ -73,7 +71,7 @@
 
                 <div class="insignia-identity personal">
                     <div class="insignia-logo-wrap knull-wrap">
-                        <img src="../Assets/knull-logo.png" alt="0x00KNULL" class="insignia-logo knull">
+                        <img src="../Assets/knull-logo.png" alt="0x00KNULL" class="insignia-logo knull" data-responsive sizes="44px" srcset="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp 96w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-192.webp 192w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-384.webp 384w, ../Assets/knull-logo.png 1254w">
                     </div>
                     <span class="insignia-name">0x00KNULL</span>
                 </div>
@@ -84,7 +82,7 @@
 
                 <div class="insignia-identity team">
                     <div class="insignia-logo-wrap v1olet-wrap">
-                        <img src="../Assets/v1icon.webp" alt="v1olet Security" class="insignia-logo v1olet">
+                        <img src="../Assets/v1icon.webp" alt="v1olet Security" class="insignia-logo v1olet" data-responsive sizes="96px" srcset="../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-96.webp 96w, ../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-192.webp 192w, ../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-384.webp 384w, ../Assets/v1icon.webp 1100w">
                     </div>
                 </div>
             </div>
@@ -95,7 +93,7 @@
             <div class="hud-card-body">
                 
         <div class="hud-avatar-box">
-            <img src="images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png" alt="Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0)" class="hud-machine-img">
+            <img src="images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png" alt="Snow Trail — TryHackMe Advent of Cyber 2026 (Day 0)" class="hud-machine-img" data-responsive sizes="96px" srcset="../optimized/preview-36bb64f64ce2f2508517fcbc57e9fba4-96.webp 96w, ../optimized/preview-36bb64f64ce2f2508517fcbc57e9fba4-192.webp 192w, ../optimized/preview-36bb64f64ce2f2508517fcbc57e9fba4-384.webp 384w, ../writeups/images/icon-fcfd4b53f27d0cafd4f6511d6da36d066b3d110b16075cb4eca9788bcfe82cb3.png 1800w">
             <div class="hud-avatar-glow"></div>
         </div>
 
@@ -113,7 +111,7 @@
 
                         <div class="hud-spec-item">
                             <span class="hud-label">Operating System</span>
-                            <div class="hud-value"><span class="os-badge-val"><img src="../Assets/windows.png" alt="Windows" class="windows-logo-img"> Windows</span></div>
+                            <div class="hud-value"><span class="os-badge-val"><img src="../Assets/windows.png" alt="Windows" class="windows-logo-img" data-responsive sizes="40px" srcset="../optimized/preview-44afa33927df72e6fbac8967dfe67db7-48.webp 48w, ../optimized/preview-44afa33927df72e6fbac8967dfe67db7-96.webp 96w, ../Assets/windows.png 512w"> Windows</span></div>
                         </div>
 
                         
@@ -150,7 +148,7 @@
 <p>My digital assistant has collected evidence from the breach. I need to match each job to a different device, collect five clues and then stop the attacker from reaching the office’s smart devices.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/b9a0d98e0f2bf586f98116e17f78a04b8d1bde98f8cee26c41b685e47e32a939.png" alt="Snow Trail room briefing" class="writeup-img" width="1863" height="742" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221863%22%20height=%22742%22/%3E"><img src="images/b9a0d98e0f2bf586f98116e17f78a04b8d1bde98f8cee26c41b685e47e32a939.png" alt="Snow Trail room briefing" class="writeup-img" width="1863" height="742" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-78beeb902e9cfcc59fac1234d3dfc05e-480.webp 480w, ../optimized/preview-78beeb902e9cfcc59fac1234d3dfc05e-960.webp 960w, ../writeups/images/b9a0d98e0f2bf586f98116e17f78a04b8d1bde98f8cee26c41b685e47e32a939.png 1863w"></picture>
     <figcaption class="writeup-caption">Snow Trail room briefing</figcaption>
 </figure>
 </p>
@@ -158,32 +156,32 @@
 <p>After the opening call, I use <strong>WASD</strong> or the arrow keys to walk to the hot cocoa station, make a drink and take the mug back to my table. I follow the prompt to free the mouse, then open the phone and check the inbox.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/3574fe0c0a1272f154dbc77a01ed34af777852edb39994d8a692d87c69505e12.png" alt="The digital assistant’s initial call" class="writeup-img" width="688" height="908" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22688%22%20height=%22908%22/%3E"><img src="images/3574fe0c0a1272f154dbc77a01ed34af777852edb39994d8a692d87c69505e12.png" alt="The digital assistant’s initial call" class="writeup-img" width="688" height="908" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-289b97c9554eb527047e976de1f2eff0-480.webp 480w, ../optimized/preview-289b97c9554eb527047e976de1f2eff0-688.webp 688w"></picture>
     <figcaption class="writeup-caption">The digital assistant’s initial call</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/1fc265559cf6b30f79fe46c522ccc668e4621b01b033a43ce5b9ac678434508f.png" alt="Tutorial checklist for making cocoa and opening the phone" class="writeup-img" width="590" height="852" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22590%22%20height=%22852%22/%3E"><img src="images/1fc265559cf6b30f79fe46c522ccc668e4621b01b033a43ce5b9ac678434508f.png" alt="Tutorial checklist for making cocoa and opening the phone" class="writeup-img" width="590" height="852" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-1e811ddbef71c1dd7597e863750a3609-480.webp 480w, ../optimized/preview-1e811ddbef71c1dd7597e863750a3609-590.webp 590w"></picture>
     <figcaption class="writeup-caption">Tutorial checklist for making cocoa and opening the phone</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/dfb0ce500be843132e971eac722ca294855aceb7bdafb371f050e08a49042895.png" alt="The holiday offer and first task in McSkidy’s inbox" class="writeup-img" width="657" height="871" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22657%22%20height=%22871%22/%3E"><img src="images/dfb0ce500be843132e971eac722ca294855aceb7bdafb371f050e08a49042895.png" alt="The holiday offer and first task in McSkidy’s inbox" class="writeup-img" width="657" height="871" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-8827a1d7e177d20f728fb6cd8aee7cc6-480.webp 480w, ../optimized/preview-8827a1d7e177d20f728fb6cd8aee7cc6-657.webp 657w"></picture>
     <figcaption class="writeup-caption">The holiday offer and first task in McSkidy’s inbox</figcaption>
 </figure>
 </p>
 <p>The <strong>Case file</strong> has three tabs. <strong>Briefing</strong> lists the objective, <strong>Evidence</strong> tracks the clues, and <strong>Devices</strong> explains what each machine can do. I check the device guide whenever two machines seem like plausible choices.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/21dae3707d59f352e1125dc483d1d0198bc44b631f64e0cef780ff477baf2eb1.png" alt="Case file 02-B and its five clues" class="writeup-img" width="1238" height="813" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221238%22%20height=%22813%22/%3E"><img src="images/21dae3707d59f352e1125dc483d1d0198bc44b631f64e0cef780ff477baf2eb1.png" alt="Case file 02-B and its five clues" class="writeup-img" width="1238" height="813" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-46c2da82203a680cbd63ce04c7d4b7f1-480.webp 480w, ../optimized/preview-46c2da82203a680cbd63ce04c7d4b7f1-960.webp 960w, ../writeups/images/21dae3707d59f352e1125dc483d1d0198bc44b631f64e0cef780ff477baf2eb1.png 1238w"></picture>
     <figcaption class="writeup-caption">Case file 02-B and its five clues</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/ee3799504732767fad345571b43c4e437a2df29c7cf3ae09294245247db111c2.png" alt="The device guide after I used the workstation for the first clue" class="writeup-img" width="1133" height="856" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221133%22%20height=%22856%22/%3E"><img src="images/ee3799504732767fad345571b43c4e437a2df29c7cf3ae09294245247db111c2.png" alt="The device guide after I used the workstation for the first clue" class="writeup-img" width="1133" height="856" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-1677c60e119442dff67164325f5f8f94-480.webp 480w, ../optimized/preview-1677c60e119442dff67164325f5f8f94-960.webp 960w, ../writeups/images/ee3799504732767fad345571b43c4e437a2df29c7cf3ae09294245247db111c2.png 1133w"></picture>
     <figcaption class="writeup-caption">The device guide after I used the workstation for the first clue</figcaption>
 </figure>
 </p>
@@ -192,33 +190,33 @@
 <p>I open <strong>Task 1</strong> from <code>digital.assistant@tbfc.com</code>. The email describes a large 4K surveillance video and asks for the exact time of the breach. I select <strong>Send to device → Workstation</strong> because the device guide specifically lists video processing and rendering.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/0eb40ce59350888faa60ddc59e66a6b11f6934b8918e53e1e83ca370c58ae477.png" alt="Task 1 email" class="writeup-img" width="567" height="862" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22567%22%20height=%22862%22/%3E"><img src="images/0eb40ce59350888faa60ddc59e66a6b11f6934b8918e53e1e83ca370c58ae477.png" alt="Task 1 email" class="writeup-img" width="567" height="862" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-8d77859c561842415e039de0569fab81-480.webp 480w, ../optimized/preview-8d77859c561842415e039de0569fab81-567.webp 567w"></picture>
     <figcaption class="writeup-caption">Task 1 email</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/5c3253b05b5e8bc6be72cd6b6282cdb60c370a9ec1915e263fbf2232d152b538.png" alt="Selecting the Workstation" class="writeup-img" width="622" height="866" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22622%22%20height=%22866%22/%3E"><img src="images/5c3253b05b5e8bc6be72cd6b6282cdb60c370a9ec1915e263fbf2232d152b538.png" alt="Selecting the Workstation" class="writeup-img" width="622" height="866" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-af682b01a6c019c0fac5088912ae7ae4-480.webp 480w, ../optimized/preview-af682b01a6c019c0fac5088912ae7ae4-622.webp 622w"></picture>
     <figcaption class="writeup-caption">Selecting the Workstation</figcaption>
 </figure>
 </p>
 <p>I head to the desk with two monitors and a tower, click <strong>Open</strong> on the left monitor and start the repair. In my run it takes about 12 seconds. When <strong>Repair complete</strong> appears, I read the timestamp in the upper-left corner of the camera footage.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/75474440f3577b3415ad295474804610f66d53383ab15dc6e0db5dd855b3f9ba.png" alt="The Workstation" class="writeup-img" width="1290" height="742" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221290%22%20height=%22742%22/%3E"><img src="images/75474440f3577b3415ad295474804610f66d53383ab15dc6e0db5dd855b3f9ba.png" alt="The Workstation" class="writeup-img" width="1290" height="742" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-4123a7bf74d6199f95a75f1c02bb5701-480.webp 480w, ../optimized/preview-4123a7bf74d6199f95a75f1c02bb5701-960.webp 960w, ../writeups/images/75474440f3577b3415ad295474804610f66d53383ab15dc6e0db5dd855b3f9ba.png 1290w"></picture>
     <figcaption class="writeup-caption">The Workstation</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/72742bbedbb80cb32b8467a5a0faa77f3e167d887bb82a4f3dbd4bf1d8d99a42.png" alt="The repaired surveillance footage" class="writeup-img" width="1310" height="725" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221310%22%20height=%22725%22/%3E"><img src="images/72742bbedbb80cb32b8467a5a0faa77f3e167d887bb82a4f3dbd4bf1d8d99a42.png" alt="The repaired surveillance footage" class="writeup-img" width="1310" height="725" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-14f36a659d0f9c0a8cd35d4a967b37ad-480.webp 480w, ../optimized/preview-14f36a659d0f9c0a8cd35d4a967b37ad-960.webp 960w, ../writeups/images/72742bbedbb80cb32b8467a5a0faa77f3e167d887bb82a4f3dbd4bf1d8d99a42.png 1310w"></picture>
     <figcaption class="writeup-caption">The repaired surveillance footage</figcaption>
 </figure>
 </p>
 <p>Camera 07 shows <strong>2026-12-01 05:43:27</strong>. I click <strong>Add to case file</strong>. The evidence board records the breach time to the minute as <strong>05:43</strong>, which is the time the next task uses.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/f9d1c10581e1820306421a3235c6ca637cdc79127d57a85acb1d795f8bdcad06.png" alt="The first recovered evidence entry" class="writeup-img" width="1242" height="872" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221242%22%20height=%22872%22/%3E"><img src="images/f9d1c10581e1820306421a3235c6ca637cdc79127d57a85acb1d795f8bdcad06.png" alt="The first recovered evidence entry" class="writeup-img" width="1242" height="872" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-37a27c91cbc2622ff114eb87117f9d8b-480.webp 480w, ../optimized/preview-37a27c91cbc2622ff114eb87117f9d8b-960.webp 960w, ../writeups/images/f9d1c10581e1820306421a3235c6ca637cdc79127d57a85acb1d795f8bdcad06.png 1242w"></picture>
     <figcaption class="writeup-caption">The first recovered evidence entry</figcaption>
 </figure>
 </p>
@@ -227,13 +225,13 @@
 <p>I click <strong>Copy search command</strong> in the email, go to the server room and open the <strong>Server</strong> terminal.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/36274138e94e4531be18b1cf59288bd0caa9cd1bc14d10debe55c91c628f85d1.png" alt="Task 2 instructions" class="writeup-img" width="635" height="612" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22635%22%20height=%22612%22/%3E"><img src="images/36274138e94e4531be18b1cf59288bd0caa9cd1bc14d10debe55c91c628f85d1.png" alt="Task 2 instructions" class="writeup-img" width="635" height="612" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-9414231413c42b10fad6ee4492904993-480.webp 480w, ../optimized/preview-9414231413c42b10fad6ee4492904993-635.webp 635w"></picture>
     <figcaption class="writeup-caption">Task 2 instructions</figcaption>
 </figure>
 </p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/695621078f7f04b2cc3c1390bc852f8c9198f66ccbba37bedbb470aa7aabf2e1.png" alt="The server room" class="writeup-img" width="1401" height="906" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221401%22%20height=%22906%22/%3E"><img src="images/695621078f7f04b2cc3c1390bc852f8c9198f66ccbba37bedbb470aa7aabf2e1.png" alt="The server room" class="writeup-img" width="1401" height="906" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-3304ab450360950a55ca3ab218ad5ebf-480.webp 480w, ../optimized/preview-3304ab450360950a55ca3ab218ad5ebf-960.webp 960w, ../writeups/images/695621078f7f04b2cc3c1390bc852f8c9198f66ccbba37bedbb470aa7aabf2e1.png 1401w"></picture>
     <figcaption class="writeup-caption">The server room</figcaption>
 </figure>
 </p>
@@ -275,7 +273,7 @@
 </div>
 <p>
 <figure class="writeup-figure">
-    <img src="images/b4766d6742f6a9deae16b8784059d9c2fc8f6a24b610e0657fe3482b2604bdea.png" alt="The network-log search and recovered IP address" class="writeup-img" width="1091" height="622" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221091%22%20height=%22622%22/%3E"><img src="images/b4766d6742f6a9deae16b8784059d9c2fc8f6a24b610e0657fe3482b2604bdea.png" alt="The network-log search and recovered IP address" class="writeup-img" width="1091" height="622" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-d71dc4b834e6acc6ef5fc50a1997bc0a-480.webp 480w, ../optimized/preview-d71dc4b834e6acc6ef5fc50a1997bc0a-960.webp 960w, ../optimized/preview-d71dc4b834e6acc6ef5fc50a1997bc0a-1091.webp 1091w"></picture>
     <figcaption class="writeup-caption">The network-log search and recovered IP address</figcaption>
 </figure>
 </p>
@@ -285,7 +283,7 @@
 </blockquote>
 <p>
 <figure class="writeup-figure">
-    <img src="images/cd6905a33cea4584dfd892e2988b5fe93ae98cddd1d15aa7e190f8f67bc754ce.png" alt="The case file after recovering the network clue" class="writeup-img" width="1191" height="798" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221191%22%20height=%22798%22/%3E"><img src="images/cd6905a33cea4584dfd892e2988b5fe93ae98cddd1d15aa7e190f8f67bc754ce.png" alt="The case file after recovering the network clue" class="writeup-img" width="1191" height="798" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-ea34d0dc4bd3dd32e0726111d45e6069-480.webp 480w, ../optimized/preview-ea34d0dc4bd3dd32e0726111d45e6069-960.webp 960w, ../writeups/images/cd6905a33cea4584dfd892e2988b5fe93ae98cddd1d15aa7e190f8f67bc754ce.png 1191w"></picture>
     <figcaption class="writeup-caption">The case file after recovering the network clue</figcaption>
 </figure>
 </p>
@@ -294,21 +292,21 @@
 <p>I pick up the <strong>Laptop</strong> from my table, carry it to the meeting room and connect it to the damaged computer.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/0c64fd4513a36b4bb529f235c3bb6cd1a0411861719a744decca0c27d64c049e.png" alt="The damaged computer and recovery laptop" class="writeup-img" width="1100" height="712" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221100%22%20height=%22712%22/%3E"><img src="images/0c64fd4513a36b4bb529f235c3bb6cd1a0411861719a744decca0c27d64c049e.png" alt="The damaged computer and recovery laptop" class="writeup-img" width="1100" height="712" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-37ff79d9a6303fad965379a10f17540f-480.webp 480w, ../optimized/preview-37ff79d9a6303fad965379a10f17540f-960.webp 960w, ../optimized/preview-37ff79d9a6303fad965379a10f17540f-1100.webp 1100w"></picture>
     <figcaption class="writeup-caption">The damaged computer and recovery laptop</figcaption>
 </figure>
 </p>
 <p>I open <strong>Recovery</strong> on the laptop. The tool detects a damaged <strong>512 GB SSD</strong>, so I click <strong>Recover</strong>.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/e1f01b5e07231928b426457b6adf369317081fd791cce7e6e82c8d576414297a.png" alt="The SSD recovery interface" class="writeup-img" width="1195" height="781" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221195%22%20height=%22781%22/%3E"><img src="images/e1f01b5e07231928b426457b6adf369317081fd791cce7e6e82c8d576414297a.png" alt="The SSD recovery interface" class="writeup-img" width="1195" height="781" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-a5afb674149df882e568a3026b7b5737-480.webp 480w, ../optimized/preview-a5afb674149df882e568a3026b7b5737-960.webp 960w, ../writeups/images/e1f01b5e07231928b426457b6adf369317081fd791cce7e6e82c8d576414297a.png 1195w"></picture>
     <figcaption class="writeup-caption">The SSD recovery interface</figcaption>
 </figure>
 </p>
 <p>After the recovery process finishes, a file named <code>evidence_alias.txt</code> becomes available. I open it and review the recovered information.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/b1c354f2d1eb1c29dd76bb138749c2d2442b9feb2d24fa1cc43138a4ad1cdfe8.png" alt="The recovered evidence file" class="writeup-img" width="1142" height="690" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221142%22%20height=%22690%22/%3E"><img src="images/b1c354f2d1eb1c29dd76bb138749c2d2442b9feb2d24fa1cc43138a4ad1cdfe8.png" alt="The recovered evidence file" class="writeup-img" width="1142" height="690" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-27745e702ec45e0ddbe5757e9865963d-480.webp 480w, ../optimized/preview-27745e702ec45e0ddbe5757e9865963d-960.webp 960w, ../writeups/images/b1c354f2d1eb1c29dd76bb138749c2d2442b9feb2d24fa1cc43138a4ad1cdfe8.png 1142w"></picture>
     <figcaption class="writeup-caption">The recovered evidence file</figcaption>
 </figure>
 </p>
@@ -326,14 +324,14 @@
 </div>
 <p>
 <figure class="writeup-figure">
-    <img src="images/503c0858ef421cba1e47079bd4c7a86faf2c6737a0f58dde1c88f989eaca9d54.png" alt="The recovered suspect profile showing the alias" class="writeup-img" width="1192" height="727" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221192%22%20height=%22727%22/%3E"><img src="images/503c0858ef421cba1e47079bd4c7a86faf2c6737a0f58dde1c88f989eaca9d54.png" alt="The recovered suspect profile showing the alias" class="writeup-img" width="1192" height="727" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-62cc0314c2cd112746a3df3bb9deb3c3-480.webp 480w, ../optimized/preview-62cc0314c2cd112746a3df3bb9deb3c3-960.webp 960w, ../writeups/images/503c0858ef421cba1e47079bd4c7a86faf2c6737a0f58dde1c88f989eaca9d54.png 1192w"></picture>
     <figcaption class="writeup-caption">The recovered suspect profile showing the alias</figcaption>
 </figure>
 </p>
 <p>I click <strong>Add to case file</strong> and check that the third card shows <strong>GBies</strong>, with a capital G and B.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/3b3107b7605e60ca89f5430a7377af39905a473dac643c79339ee8e821abb069.png" alt="The evidence board after the alias is recovered" class="writeup-img" width="1162" height="871" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221162%22%20height=%22871%22/%3E"><img src="images/3b3107b7605e60ca89f5430a7377af39905a473dac643c79339ee8e821abb069.png" alt="The evidence board after the alias is recovered" class="writeup-img" width="1162" height="871" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-00c2dc4e8e670789b3579602bbf5769b-480.webp 480w, ../optimized/preview-00c2dc4e8e670789b3579602bbf5769b-960.webp 960w, ../writeups/images/3b3107b7605e60ca89f5430a7377af39905a473dac643c79339ee8e821abb069.png 1162w"></picture>
     <figcaption class="writeup-caption">The evidence board after the alias is recovered</figcaption>
 </figure>
 </p>
@@ -341,21 +339,21 @@
 <p>The fourth email asks me to rebuild a scrambled image and find the location it shows. The hint about heavy processing sounds like the workstation, but I’ve already used it for the video. The guide specifically lists image reconstruction under <strong>Desktop</strong>, so I choose <strong>Send to device → Desktop</strong>.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/28c536ac4ed945913080fe04701cc280132b3e44eab3ef039f1d39d9b29f250b.png" alt="Task 4 email and device selection" class="writeup-img" width="607" height="942" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22607%22%20height=%22942%22/%3E"><img src="images/28c536ac4ed945913080fe04701cc280132b3e44eab3ef039f1d39d9b29f250b.png" alt="Task 4 email and device selection" class="writeup-img" width="607" height="942" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-0d5bf5fb4d8688f0084da15d50d1cbbe-480.webp 480w, ../optimized/preview-0d5bf5fb4d8688f0084da15d50d1cbbe-607.webp 607w"></picture>
     <figcaption class="writeup-caption">Task 4 email and device selection</figcaption>
 </figure>
 </p>
 <p>At the Desktop, I click <strong>Open</strong> on the <code>image.jpg</code> notification. <strong>Image Rebuilder</strong> checks the file signature, structure and data blocks before reconstructing the image.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/b4bea0b167ca27112599ac96954e7abceb1f5aa9d6185395d849822408c78570.png" alt="The image file received on the Desktop" class="writeup-img" width="1307" height="760" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221307%22%20height=%22760%22/%3E"><img src="images/b4bea0b167ca27112599ac96954e7abceb1f5aa9d6185395d849822408c78570.png" alt="The image file received on the Desktop" class="writeup-img" width="1307" height="760" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-10a7faafde5961881bfe7ecfdfacda49-480.webp 480w, ../optimized/preview-10a7faafde5961881bfe7ecfdfacda49-960.webp 960w, ../writeups/images/b4bea0b167ca27112599ac96954e7abceb1f5aa9d6185395d849822408c78570.png 1307w"></picture>
     <figcaption class="writeup-caption">The image file received on the Desktop</figcaption>
 </figure>
 </p>
 <p>The restored image is a map. The pin marks <strong>Wareville</strong>. I add the location to the case file and check the <strong>Geolocation</strong> card.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/254947013fc2b3edc081afb3fe11044ceb142c96965968ac8c7b6eafaa98f4d6.png" alt="The evidence board showing the recovered location" class="writeup-img" width="1210" height="817" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221210%22%20height=%22817%22/%3E"><img src="images/254947013fc2b3edc081afb3fe11044ceb142c96965968ac8c7b6eafaa98f4d6.png" alt="The evidence board showing the recovered location" class="writeup-img" width="1210" height="817" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-bafa8f83e15b0ac8331d0f37a3d4acfa-480.webp 480w, ../optimized/preview-bafa8f83e15b0ac8331d0f37a3d4acfa-960.webp 960w, ../writeups/images/254947013fc2b3edc081afb3fe11044ceb142c96965968ac8c7b6eafaa98f4d6.png 1210w"></picture>
     <figcaption class="writeup-caption">The evidence board showing the recovered location</figcaption>
 </figure>
 </p>
@@ -375,7 +373,7 @@
 <p>The scan brings the counter to <strong>5/5 clues found</strong>. The next screenshot shows <strong>0/3 devices disconnected</strong> because the game is now tracking containment.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/460b0685e07d7fcc4e6a02cb16693ffae82106bd974da891378ba212b0f778f6.png" alt="The assistant asks me to disconnect three devices after the scan" class="writeup-img" width="652" height="890" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22652%22%20height=%22890%22/%3E"><img src="images/460b0685e07d7fcc4e6a02cb16693ffae82106bd974da891378ba212b0f778f6.png" alt="The assistant asks me to disconnect three devices after the scan" class="writeup-img" width="652" height="890" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-2f34f7f26e5851f4bef7145b2a6151e7-480.webp 480w, ../optimized/preview-2f34f7f26e5851f4bef7145b2a6151e7-652.webp 652w"></picture>
     <figcaption class="writeup-caption">The assistant asks me to disconnect three devices after the scan</figcaption>
 </figure>
 </p>
@@ -387,7 +385,7 @@
 <p>The printer is connected to the office network. I open its controls and disconnect it.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/66ff69da54b55b58cdd2f642b935f62693585838f72eb3099ea8ef26b11bbadd.png" alt="Disconnecting the network printer" class="writeup-img" width="1597" height="897" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221597%22%20height=%22897%22/%3E"><img src="images/66ff69da54b55b58cdd2f642b935f62693585838f72eb3099ea8ef26b11bbadd.png" alt="Disconnecting the network printer" class="writeup-img" width="1597" height="897" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-c8a56314c318e0c354ef88bf2e6de1d4-480.webp 480w, ../optimized/preview-c8a56314c318e0c354ef88bf2e6de1d4-960.webp 960w, ../writeups/images/66ff69da54b55b58cdd2f642b935f62693585838f72eb3099ea8ef26b11bbadd.png 1597w"></picture>
     <figcaption class="writeup-caption">Disconnecting the network printer</figcaption>
 </figure>
 </p>
@@ -395,7 +393,7 @@
 <p>Next, I locate the smart thermostat and disconnect it from the network.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/94892ffc94cafc751e695ad4f10f3665dd6a24d9ca365c7dc361f5cf06f3af0a.png" alt="Disconnecting the thermostat" class="writeup-img" width="1182" height="802" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221182%22%20height=%22802%22/%3E"><img src="images/94892ffc94cafc751e695ad4f10f3665dd6a24d9ca365c7dc361f5cf06f3af0a.png" alt="Disconnecting the thermostat" class="writeup-img" width="1182" height="802" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-efd470c30d8043e6d8e4a277cc552791-480.webp 480w, ../optimized/preview-efd470c30d8043e6d8e4a277cc552791-960.webp 960w, ../writeups/images/94892ffc94cafc751e695ad4f10f3665dd6a24d9ca365c7dc361f5cf06f3af0a.png 1182w"></picture>
     <figcaption class="writeup-caption">Disconnecting the thermostat</figcaption>
 </figure>
 </p>
@@ -403,14 +401,14 @@
 <p>Finally, I disconnect the smart speaker.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/730ebb35ebdf17a1422b53d6111abdb0353c21e3ceae642662362e61d3f7ef4c.png" alt="Disconnecting the smart speaker" class="writeup-img" width="861" height="816" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22861%22%20height=%22816%22/%3E"><img src="images/730ebb35ebdf17a1422b53d6111abdb0353c21e3ceae642662362e61d3f7ef4c.png" alt="Disconnecting the smart speaker" class="writeup-img" width="861" height="816" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-f4062bb74281822ab45b0a4a437371ce-480.webp 480w, ../optimized/preview-f4062bb74281822ab45b0a4a437371ce-861.webp 861w"></picture>
     <figcaption class="writeup-caption">Disconnecting the smart speaker</figcaption>
 </figure>
 </p>
 <p>Once all three devices are disconnected, I answer the final call.</p>
 <p>
 <figure class="writeup-figure">
-    <img src="images/057b4d9aaf8794c5098c2e1fd8e9dc4c70c73c117c743c9bfd39dfc4fcae99bf.png" alt="Final digital assistant call" class="writeup-img" width="360" height="548" loading="lazy">
+    <picture data-nearby><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22360%22%20height=%22548%22/%3E"><img src="images/057b4d9aaf8794c5098c2e1fd8e9dc4c70c73c117c743c9bfd39dfc4fcae99bf.png" alt="Final digital assistant call" class="writeup-img" width="360" height="548" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-d2b385c462e845130249c4f21883597f-360.webp 360w"></picture>
     <figcaption class="writeup-caption">Final digital assistant call</figcaption>
 </figure>
 </p>
@@ -610,14 +608,13 @@
     <footer class="writeup-footer-blank"></footer>
 
     <!-- Site Core Scripts -->
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=4edbb7771494"></script>
 
     <!-- Prism Syntax Highlighting Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-    
     <!-- Writeup Engine Client Script -->
-    <script src="../js/writeup.js?v=29"></script>
+    <script src="../js/writeup.js?v=a8760ef35d5c"></script>
+<!--nearby--><script>(()=>{const pictures=document.querySelectorAll("picture[data-nearby]");function sizeForDisplay(img){const width=Math.ceil(img.getBoundingClientRect().width);if(width&&img.sizes!==width+"px")img.sizes=width+"px"}const resize="ResizeObserver"in window?new ResizeObserver(entries=>entries.forEach(entry=>sizeForDisplay(entry.target))):null;function reveal(el){const img=el.querySelector("img");if(img.sizes.startsWith("auto")&&resize){sizeForDisplay(img);resize.observe(img)}img.loading="eager";el.querySelector("source")?.remove()}if(!("IntersectionObserver"in window))return pictures.forEach(reveal);const slow=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||"");const observer=new IntersectionObserver(entries=>{for(const{target,isIntersecting}of entries){if(!isIntersecting)continue;observer.unobserve(target);reveal(target.parentElement)}},{rootMargin:slow?"140px 0px":"340px 0px"});pictures.forEach(picture=>observer.observe(picture.querySelector("img")));addEventListener("beforeprint",()=>pictures.forEach(reveal),{once:true});document.addEventListener("error",event=>{const el=event.target;if(el instanceof HTMLImageElement&&el.hasAttribute("data-responsive"))el.removeAttribute("srcset")},true)})();
+</script><!--/nearby-->
 </body>
 
 </html>
