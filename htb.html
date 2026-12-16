@@ -158,5 +158,44 @@
     script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     script.dataset.cfBeacon = JSON.stringify({token});
     document.head.append(script);
-})("https://0x00knull.github.io","5a35686a1005466ab596d27866e07813");</script><!--/studio-web-analytics--></body>
+})("https://0x00knull.github.io","5a35686a1005466ab596d27866e07813");</script><!--/studio-web-analytics--><!--studio-activity--><div style="padding:8px 20px 24px;text-align:center;font-size:0.82rem;color:var(--muted)">We log page opens, writeup clicks and scrolls to the end with time, country and device type for 30 days. No IPs or visitor IDs are stored in this log. Global Privacy Control and Do Not Track are respected.</div><script>(function collect(origin,workerURL) {
+    if (location.origin!==origin || window.top!==window.self || navigator.globalPrivacyControl ||
+        navigator.doNotTrack==='1' || window.doNotTrack==='1') return;
+    const page=location.pathname==='/index.html'?'/':location.pathname;
+    const article=/^\/writeups\/[\w-]{1,160}\.html$/;
+    function send(kind,path) {
+        fetch(workerURL+'/events',{
+            method:'POST',body:JSON.stringify({kind,page:path}),keepalive:true,
+            credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
+        }).catch(()=>{});
+    }
+    if (!article.test(page) && !['/','/htb.html','/thm.html','/projects.html','/writeups.html'].includes(page)) return;
+    function start() {
+        if (document.visibilityState!=='visible') return;
+        document.removeEventListener('visibilitychange',start);
+        send('view',page);
+        function link(event) {
+            if (!event.isTrusted || event.defaultPrevented || event.button>1) return;
+            const anchor=event.target.closest?.('a[href]');
+            if (!anchor) return;
+            const url=new URL(anchor.href,location.href);
+            if (url.origin===origin && article.test(url.pathname) && url.pathname!==page) send('click',url.pathname);
+        }
+        document.addEventListener('click',link);
+        document.addEventListener('auxclick',link);
+        const content=article.test(page) && document.querySelector('article.writeup-article');
+        if (!content || !window.IntersectionObserver) return;
+        const last=content.lastElementChild;
+        if (!last) return;
+        let moved=false;
+        const observer=new IntersectionObserver(entries=>{
+            if (!moved || document.visibilityState!=='visible' || !entries.some(e=>e.isIntersecting)) return;
+            observer.disconnect();
+            send('end',page);
+        });
+        window.addEventListener('scroll',()=>{ moved=true; observer.observe(last); },{passive:true,once:true});
+    }
+    document.addEventListener('visibilitychange',start);
+    start();
+})("https://0x00knull.github.io","https://proud-grass-f88b.rootshadowcypher.workers.dev");</script><!--/studio-activity--></body>
 </html>
