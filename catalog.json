@@ -21,7 +21,7 @@
       "id": "htb",
       "name": "Hack The Box",
       "description": "Hands-on cybersecurity labs featuring vulnerable machines, real-world attack scenarios, and penetration-testing challenges. Practice exploitation across Windows, Linux, Active Directory, web, and more.",
-      "image": "Assets/HTB.jpeg",
+      "image": "Assets/logos/HTB.jpeg",
       "categories": [
         {
           "id": "machine",
@@ -35,32 +35,7 @@
             "Insane"
           ],
           "editions": [],
-          "items": [
-            {
-              "slug": "forest",
-              "title": "Forest",
-              "displayName": "Forest",
-              "category": "machine",
-              "os": "Windows",
-              "difficulty": "Hard",
-              "tags": [
-                "ActiveDirectory",
-                "Kerberos"
-              ],
-              "image": "Forest.png"
-            },
-            {
-              "slug": "active",
-              "title": "Active",
-              "category": "machine",
-              "os": "Windows",
-              "difficulty": "Easy",
-              "tags": [
-                "AD",
-                "SMB"
-              ]
-            }
-          ]
+          "items": []
         },
         {
           "id": "challenge",
@@ -128,7 +103,7 @@
                 "Basics",
                 "Tools"
               ],
-              "image": "Wreath.png"
+              "image": "Assets/machines/Wreath.png"
             },
             {
               "slug": "blue",
@@ -157,20 +132,31 @@
           "name": "Advent of Cyber",
           "layout": "editions",
           "tags": [],
-          "difficulties": [
-            "Easy",
-            "Medium",
-            "Hard",
-            "Insane"
-          ],
+          "difficulties": [],
           "editions": [
             {
               "id": "2026",
               "name": "Advent of Cyber 2026",
               "description": "Wareville has gone on holiday. McSkidy is on call for a December of daily investigations.",
               "image": "Assets/advent-2026.png",
-              "tags": [],
-              "difficulties": [],
+              "tags": [
+                {
+                  "name": "Windows Event Viewer",
+                  "color": "#85cdeb",
+                  "aliases": []
+                },
+                {
+                  "name": "Blue Team",
+                  "color": "#002feb",
+                  "aliases": []
+                }
+              ],
+              "difficulties": [
+                "Easy",
+                "Medium",
+                "Hard",
+                "Insane"
+              ],
               "items": [
                 {
                   "day": 1,

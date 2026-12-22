@@ -1,5 +1,27 @@
 [
   {
+    "platform": "thm",
+    "category": "advent",
+    "edition": "2026",
+    "slug": "aoc-2026-day-01-who-s-home",
+    "title": "Day 01 : Who's Home",
+    "difficulty": "easy",
+    "os": "windows",
+    "ip": "",
+    "date": "Dec 22, 2026",
+    "timestamp": 1797897600000,
+    "tags": [
+      "Windows Event Viewer",
+      "Blue Team",
+      "Advent of Cyber 2026",
+      "TryHackMe"
+    ],
+    "summary": "McSkidy isn't alone in Wareville. Can she find out who's home by assessing user accounts?",
+    "image": "writeups/images/day1.png",
+    "url": "writeups/aoc-2026-day-01-who-s-home.html",
+    "publishedAt": 1797932244990
+  },
+  {
     "edition": "2026",
     "slug": "aoc-2026-day-00-snow-trail",
     "title": "Day 0 : Snow Trail",

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--local-assets--><link rel="stylesheet" href="../optimized/font-local.css?v=822e7ae0f499">
+    <link rel="stylesheet" href="../optimized/icons-local.css?v=9a36604aba9a">
+    <link rel="preload" href="../js/christmas-theme.js?v=c9a11edfa41a" as="script"><!--/local-assets-->
+    <title>Day 01 : Who's Home | Knull x v1olet Writeups</title>
+    <meta name="description" content="McSkidy isn&#39;t alone in Wareville. Can she find out who&#39;s home by assessing user accounts?">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp">
+
+    <!-- Fonts -->
+    <!-- FontAwesome -->
+    <!-- Prism Syntax Highlighting (Dark Theme) -->
+    <!-- Core & Writeup Styles -->
+    <link rel="stylesheet" href="../css/style.css?v=7068b3fce05b">
+    <link rel="stylesheet" href="../css/writeup.css?v=92ea3025d9b3">
+    <link rel="stylesheet" href="../css/christmas-theme.css?v=b3e3f6e7c586">
+    <link rel="stylesheet" href="../css/winter-light.css?v=268cc173bbc1">
+    <link rel="stylesheet" data-reader-sheet="reader-atmosphere.css" href="../css/reader-atmosphere.css?v=ca692b7524e7">
+    <script src="../js/christmas-theme.js?v=c9a11edfa41a"></script>
+</head>
+
+<body class="writeup-body" id="top">
+
+    <!-- Top Reading Progress Indicator -->
+    <div id="readingProgress"></div>
+
+    <!-- Standard Website Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../Assets/knull-logo.png" alt="Knull" class="logo-mark" data-responsive sizes="44px" srcset="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp 96w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-192.webp 192w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-384.webp 384w, ../Assets/knull-logo.png 1254w">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../writeups.html" class="active">Write-Ups</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <!-- Header / Tactical Machine HUD -->
+    <header class="writeup-hero">
+        <div class="hero-header-row">
+            <div class="hero-info-col">
+                <a class="page-back" href="../thm.html">Back to TryHackMe</a>
+                <h1 class="writeup-title">Day 01 : Who&#39;s Home</h1>
+                <p class="writeup-lead">McSkidy isn&#39;t alone in Wareville. Can she find out who&#39;s home by assessing user accounts?</p>
+            </div>
+
+            <!-- Right-Side Advanced Cyber Insignia Badge -->
+            <div class="team-insignia-badge" title="0x00KNULL • v1olet Security">
+                <div class="insignia-shimmer"></div>
+                <div class="insignia-corner tl"></div>
+                <div class="insignia-corner tr"></div>
+                <div class="insignia-corner bl"></div>
+                <div class="insignia-corner br"></div>
+
+                <div class="insignia-identity personal">
+                    <div class="insignia-logo-wrap knull-wrap">
+                        <img src="../Assets/knull-logo.png" alt="0x00KNULL" class="insignia-logo knull" data-responsive sizes="44px" srcset="../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-96.webp 96w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-192.webp 192w, ../optimized/preview-133f10fc08e5c311f8a69af5d47c246a-384.webp 384w, ../Assets/knull-logo.png 1254w">
+                    </div>
+                    <span class="insignia-name">0x00KNULL</span>
+                </div>
+
+                <div class="insignia-sep">
+                    <span class="sep-beam"></span>
+                </div>
+
+                <div class="insignia-identity team">
+                    <div class="insignia-logo-wrap v1olet-wrap">
+                        <img src="../Assets/v1icon.webp" alt="v1olet Security" class="insignia-logo v1olet" data-responsive sizes="96px" srcset="../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-96.webp 96w, ../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-192.webp 192w, ../optimized/preview-225bf919814cc0e498dc1a4794d89d2f-384.webp 384w, ../Assets/v1icon.webp 1100w">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Specification HUD -->
+        <div class="hud-spec-card">
+            <div class="hud-card-body">
+                
+        <div class="hud-avatar-box">
+            <img src="images/day1.png" alt="Day 01 : Who&#39;s Home" class="hud-machine-img" data-responsive sizes="96px" srcset="../optimized/preview-c559dbceb59ac9acfc08aaed67e2afe2-96.webp 96w, ../optimized/preview-c559dbceb59ac9acfc08aaed67e2afe2-192.webp 192w, ../optimized/preview-c559dbceb59ac9acfc08aaed67e2afe2-384.webp 384w, ../writeups/images/day1.png 1800w">
+            <div class="hud-avatar-glow"></div>
+        </div>
+
+                <div class="hud-main-data">
+                    <div class="hud-spec-grid">
+                        <div class="hud-spec-item">
+                            <span class="hud-label">Platform</span>
+                            <div class="hud-value"><span class="badge-pill badge-platform thm">TryHackMe</span></div>
+                        </div>
+
+                        <div class="hud-spec-item">
+                            <span class="hud-label">Difficulty</span>
+                            <div class="hud-value"><span class="badge-pill badge-diff easy">EASY</span></div>
+                        </div>
+
+                        <div class="hud-spec-item">
+                            <span class="hud-label">Operating System</span>
+                            <div class="hud-value"><span class="os-badge-val"><img src="../Assets/windows.png" alt="Windows" class="windows-logo-img" data-responsive sizes="40px" srcset="../optimized/preview-44afa33927df72e6fbac8967dfe67db7-48.webp 48w, ../optimized/preview-44afa33927df72e6fbac8967dfe67db7-96.webp 96w, ../Assets/windows.png 512w"> Windows</span></div>
+                        </div>
+
+                        
+
+                        <div class="hud-spec-item">
+                            <span class="hud-label">Read Time</span>
+                            <div class="hud-value"><i class="fa-regular fa-clock read-clock-icon"></i> 16 min read</div>
+                        </div>
+                    </div>
+
+                    
+<div class="hud-tags-row">
+    <span class="hud-tags-label"><i class="fa-solid fa-tags"></i> TAGS</span>
+    <div class="hud-tags-list">
+        <span class="hud-tag"><span class="tag-hash">#</span>Windows Event Viewer</span><span class="hud-tag"><span class="tag-hash">#</span>Blue Team</span><span class="hud-tag"><span class="tag-hash">#</span>Advent of Cyber 2026</span><span class="hud-tag"><span class="tag-hash">#</span>TryHackMe</span>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content & Right-Side Sticky Table of Contents -->
+    <main class="writeup-layout-wrapper">
+        <!-- Article Body -->
+        <article class="writeup-article">
+            <h1 id="whos-home-tryhackme-advent-of-cyber-2026-day-1">Who’s Home? — TryHackMe Advent of Cyber 2026 (Day 1) <a href="#whos-home-tryhackme-advent-of-cyber-2026-day-1" class="heading-anchor" title="Direct link to this section">#</a></h1>
+<p><strong>Focus</strong> — Windows user accounts, group membership and security logs
+Room: <a href="https://tryhackme.com/room/useraccounts-aoc2026-cynuneio91">Who&#39;s Home? — TryHackMe</a></p>
+<blockquote>
+<p><strong>Spoiler warning</strong> — This walkthrough includes all seven answers and the final flag.</p>
+</blockquote>
+<h2 id="introduction">Introduction <a href="#introduction" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>In <a href="https://0x00knull.github.io/writeups/aoc-2026-day-00-snow-trail.html">Day 0 — Snow Trail</a>, I investigated a breach at the TBFC offices. Today, I’m back as McSkidy. Everyone else has left Wareville for the holidays, but someone is still signing in.</p>
+<p>Here’s the brief for <strong>Who’s Home?</strong></p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">In this year’s Advent of Cyber, a suspicious holiday offer has emptied Wareville, leaving McSkidy home alone to defend the town. Can you help her uncover who’s lurking in Wareville’s systems and stop them before Christmas is ruined?</code></pre>
+</div>
+<h2 id="the-story-so-far">The story so far <a href="#the-story-so-far" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>Everyone in Wareville received the same suspiciously generous email offering them all of December off with full pay. The shops closed, the streets emptied and the entire IT department went on holiday.</p>
+<p>Just as the town was emptying, someone broke into the TBFC network. In <strong>Snow Trail</strong>, I used the office devices to find the time of the breach, an external IP address, the alias <strong>GBIS</strong> and signs of unauthorised connections to the office’s smart devices.</p>
+<p>Now McSkidy is back in the Security Operations Centre (SOC). Here’s what she finds.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">McSkidy stops and takes a deep breath. She has managed to regain access to her SOC (Security Operations Centre), but it seems her worries were true... she&#39;s HOME ALONE! With everyone gone, she would expect the cyberspace across Wareville to be silent, but that&#39;s not quite the case. From her SOC she has detected signs that she&#39;s not quite alone here. This could mean either one of her townspeople also did not fall for the suspicious holiday offer, or... we have an unwanted guest in Wareville. One that means the town harm, and McSkidy is the only one able to stand in their way. Time to get your detective hat on, or a Santa hat if you wish; it is Christmas after all. Whatever you&#39;re sporting on your head, it&#39;s time to put it to use and figure out who&#39;s active by assessing User Accounts.</code></pre>
+</div>
+<p>My job is to figure out which accounts belong to people who still need access, then disable the intruder’s account without locking anyone else out.</p>
+<h2 id="operating-systems">Operating systems <a href="#operating-systems" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>An <strong>operating system (OS)</strong> manages the hardware on a computer or phone. It allocates memory and processor time to apps, organises files and handles input from devices such as keyboards. It also controls who can access files and change settings.</p>
+<p><strong>Q1. What tells hardware what to do?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> Operating system </button></p>
+<h2 id="user-accounts">User accounts <a href="#user-accounts" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>A <strong>user account</strong> gives someone an identity on a computer. A username identifies the account, and a password is one way to verify that the person signing in is allowed to use it.</p>
+<p>Each user can have their own files, settings, permissions and desktop. An account can stay active after someone leaves an organisation, so it’s worth checking who still needs access.</p>
+<h3 id="standard-users-and-administrators">Standard users and administrators <a href="#standard-users-and-administrators" class="heading-anchor" title="Direct link to this section">#</a></h3>
+<ul>
+<li><strong>Standard users</strong> can run applications, manage their own files and change personal settings. Their ability to make system-wide changes is limited.</li>
+<li><strong>Administrators</strong> can install software, change system and security settings, and create, modify or disable other accounts.</li>
+</ul>
+<h3 id="user-groups">User groups <a href="#user-groups" class="heading-anchor" title="Direct link to this section">#</a></h3>
+<p>Windows lets administrators assign permissions to groups. Adding an account to the <strong>Users</strong> group gives it standard user privileges. Members of the <strong>Administrators</strong> group have full control over the computer.</p>
+<p>The <strong>principle of least privilege</strong> means giving each user only the access they need to do their job. That’s why I want to check who belongs to the Administrators group.</p>
+<h3 id="built-in-accounts">Built-in accounts <a href="#built-in-accounts" class="heading-anchor" title="Direct link to this section">#</a></h3>
+<p>Windows also comes with built-in accounts.</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Account</th><th>Purpose</th></tr></thead>
+        <tbody><tr><td><strong>Administrator</strong></td><td>System administration, configuration and recovery</td></tr>
+<tr><td><strong>Guest</strong></td><td>Temporary access with limited permissions</td></tr></tbody>
+    </table>
+</div>
+<p>Both accounts are typically disabled by default on modern Windows installations. If either one is active, I want to know why. Disabling unused or compromised accounts helps prevent unauthorised access.</p>
+<h2 id="windows-event-viewer">Windows Event Viewer <a href="#windows-event-viewer" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p><strong>Event Viewer</strong> is a built-in Windows tool for reading logs. I can use it to investigate an application crash, troubleshoot a driver problem or check when someone signed in.</p>
+<p>An <strong>event ID</strong> is a number that identifies a particular kind of event from a given source. Filtering the Security log by event ID lets me find account changes and sign-ins without reading every entry.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBgCdASogABkAPt1orFCopaQiqAgBEBuJaQDQHJRJk73XgZfkZsFIJg7IKbHDHN/Pg0QnmskK7dahvlQAAP7pGeR1pljCxq33uCyRsSVfUX7gGO5OMXKWnTTxd698YN3fD26KGI1+m/Q79Tx7fLg/JBbAYvf4jK4XWlHKNod2WOCSAQ8xb9DxY8D+mkMUFhqVyePaT3wAAAAA"><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22825%22%20height=%22633%22/%3E"><img src="images/feee618e848f1e05db9c62282fe554e3efc3690888375943a564b0e570d7a817.png" alt="Common Windows security event IDs and what they mean" class="writeup-img" width="825" height="633" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-fb4b5ede3e188f442bf7e145463508bd-825.webp 825w"></picture>
+    <figcaption class="writeup-caption">Common Windows security event IDs and what they mean</figcaption>
+</figure>
+</p>
+<p><strong>Q2. Which group gives an account full control of a Windows machine?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> Administrators </button> </p>
+<p><strong>Q3. Which tool shows a record of events on a Windows machine?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> Event Viewer </button></p>
+<p><strong>Q4. What event ID shows a successful login?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> 4624 </button></p>
+<h2 id="1-check-the-local-accounts-and-groups">1. Check the local accounts and groups <a href="#1-check-the-local-accounts-and-groups" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>Today’s task runs in the browser, so I don’t need to start the AttackBox or a virtual machine. I click <strong>View Site</strong>, then <strong>Power On</strong> to start the ElfOS workstation.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASogAA8APt1cp0yopSOiMAgBEBuJQBYdhOdH/9PeuzmMJVr3913fgAD+6QK4W6OQDkgYC1glWPI2njieMf3Xmpd1NrjTSCUnAOrjNIi+gRmqu0h+ON7KNOMYsbU/G44/k2N+XOH8pUU7BzQrck4+JQ+4fH74EpnVL/6Jppkcp2c6RfTUGnSXPh4AMYJuAsxXKaiar5XZAAA="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221917%22%20height=%22915%22/%3E"><img src="images/54f87920451b3fdcaca3dd0e82500fff2d69cf07e1d00cfb7c1efcc50b51ec11.png" alt="The View Site button and the ElfOS desktop" class="writeup-img" width="1917" height="915" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-46207f114c75e32d85a6f742616dcd28-480.webp 480w, ../optimized/preview-46207f114c75e32d85a6f742616dcd28-960.webp 960w, ../writeups/images/54f87920451b3fdcaca3dd0e82500fff2d69cf07e1d00cfb7c1efcc50b51ec11.png 1917w"></picture>
+    <figcaption class="writeup-caption">The View Site button and the ElfOS desktop</figcaption>
+</figure>
+</p>
+<p>I’m signed in as <code>McSkidy_Admin</code>, the SOC Lead, on <code>MCSKIDY-PC</code>. I open <strong>Local Users and Groups</strong> and select <strong>Users</strong>. There are eight accounts.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBQCdASogAB8APtFYpkyoJSOiMAwBABoJZQC94f/gRiThPhUuoXmJNhtP+BesPxPMXtN4CwAA/tyaPaP5f7r+KnKnVheB/6CflNfBJ4rQO6Bgs2daf6hZLRAHwiAKb0338Th8qU9Gm6g86qHqxVuUfw+dL1WytYwCkDwyWVMhDJzDEof+2eZD75FSmIAwEB1AAA=="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22970%22%20height=%22936%22/%3E"><img src="images/e2a70eac24221e6175c7f6f152d70eb624b1b5a4b271bad54085031bc731c22f.png" alt="The eight local accounts on MCSKIDY-PC" class="writeup-img" width="970" height="936" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-6aaeaddf22f1271c9f962c32b43694fb-480.webp 480w, ../optimized/preview-6aaeaddf22f1271c9f962c32b43694fb-970.webp 970w"></picture>
+    <figcaption class="writeup-caption">The eight local accounts on MCSKIDY-PC</figcaption>
+</figure>
+</p>
+<p>I switch to <strong>Groups</strong> and open each of the four groups to check its members.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASogAB0APt1kqE4opaOiMBgIARAbiWMAtPn/4CNUo2tv2XqwLwZItfI9Rm7Otl4AAP7Nzrph1C8sON9cfYM/BEZ829E3k0YMcGwY5zs72ppHWyqsBtgIWku74/wOIwBEmyS3bE/0UKKDie1AwmCIFWJVbNXXbfEZK6NH53eAAAA="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22963%22%20height=%22875%22/%3E"><img src="images/25ab1047181aa53e42b8e2c98c24788b2ee61c3c7c6ca17e0291e63f2ac77754.png" alt="The four local groups and their descriptions" class="writeup-img" width="963" height="875" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-ca8fb0d3b1b8f7a7007f13f8e1e6cb9c-480.webp 480w, ../optimized/preview-ca8fb0d3b1b8f7a7007f13f8e1e6cb9c-963.webp 963w"></picture>
+    <figcaption class="writeup-caption">The four local groups and their descriptions</figcaption>
+</figure>
+</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Group</th><th>Members</th></tr></thead>
+        <tbody><tr><td>Administrators</td><td><code>Administrator</code>, <code>betti_user</code>, <code>McSkidy_Admin</code>, <code>vihari</code></td></tr>
+<tr><td>Backup Operators</td><td><code>svc_backup</code></td></tr>
+<tr><td>Guests</td><td><code>Guest</code></td></tr>
+<tr><td>Users</td><td><code>buzz</code>, <code>holly</code></td></tr></tbody>
+    </table>
+</div>
+<p>Four accounts have full control of the workstation. The list tells me who has access, but I still need to find out who created those accounts and when they were last used.</p>
+<h2 id="2-find-out-who-created-each-account">2. Find out who created each account <a href="#2-find-out-who-created-each-account" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>I open <strong>Event Viewer</strong> and expand <strong>Windows Logs</strong>.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAwBgCdASogAB4APtFYo0yoJSMiN/qoAQAaCWUAt7gnOr6hVTDUG5ewx1+nByNn0RbdoTnOw1pKdUMAAP7l+lMt9Ry0QXJIbcdsgXxV0lIotH3iN4QES5kNSrxRekIpg+XK4ouplMNVkQ4QU8QX6HSUIGiWXHHYRlUNMFlEWhmV4lgPFG2goLxkq7UbnMOyAjOB1Cubyv7nUSvJAAA="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22965%22%20height=%22913%22/%3E"><img src="images/50e0463de6ccbc08307ae5999c5c1844289e646697fd2dc1e921ca5f39ccc8c3.png" alt="Event Viewer showing 15 events in the Security log" class="writeup-img" width="965" height="913" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-5fcc477424635274ee3dbb966b709861-480.webp 480w, ../optimized/preview-5fcc477424635274ee3dbb966b709861-965.webp 965w"></picture>
+    <figcaption class="writeup-caption">Event Viewer showing 15 events in the Security log</figcaption>
+</figure>
+</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Log</th><th>What it records</th><th>Examples</th></tr></thead>
+        <tbody><tr><td>Application</td><td>Events reported by applications</td><td>Browser crashes, database errors and problems opening files</td></tr>
+<tr><td>Security</td><td>Audited activity involving accounts, permissions and resources</td><td>Successful and failed sign-ins, password changes and access to protected files</td></tr>
+<tr><td>System</td><td>Events reported by Windows components and drivers</td><td>Driver failures, unexpected restarts and Windows updates</td></tr></tbody>
+    </table>
+</div>
+<p>I select <strong>Security</strong>, click <strong>Filter Current Log</strong> and enter event ID <code>4720</code> to find newly created accounts.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBQCdASogAB4APt1aqU8opKOiMBgIARAbiWUAwzQTs9x4sB+xSLItDE/GtYjCxc0/EsR1rAAA/t2SRWYo2kMFHw3D+VHlxTews6Y0zFMWBJOGGJE4z4TuorA59QHHx/szNRnFUJmxlsDLjLUwvHoiDnkKZwH3FXw4o6ie30BGNrYscaBX0PDZgahfRuZXond9aodtQTYAAAAA"><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22977%22%20height=%22925%22/%3E"><img src="images/056724f176ad134e9e55733e070bb2664c9f1f93afa4f1b327d1821e152e702b.png" alt="Three account creation events matching event ID 4720" class="writeup-img" width="977" height="925" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-5bc7c206ddd1f7215d9702115da5cc0d-480.webp 480w, ../optimized/preview-5bc7c206ddd1f7215d9702115da5cc0d-977.webp 977w"></picture>
+    <figcaption class="writeup-caption">Three account creation events matching event ID 4720</figcaption>
+</figure>
+</p>
+<p>I get three results. I start with the oldest entry.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">A user account was created.
+
+Subject:
+	Account Name:		vihari
+
+New Account:
+	Account Name:		holly
+	
+	
+Log Name:
+Security
+Logged:
+18/11/2026 11:20:14
+Task Category:
+User Account Management
+Keywords:
+Audit Success
+Source:
+ElfOS-Security-Auditing
+Event ID:
+4720
+Level:
+Information
+Computer:
+MCSKIDY-PC</code></pre>
+</div>
+<p>The <strong>Subject</strong> field tells me which account performed the action. <strong>New Account</strong> tells me which account it created. In this case, <code>vihari</code> created <code>holly</code> on 18 November 2026 at 11:20:14.</p>
+<p>I open the next entry, dated 29 November.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">A user account was created.
+
+Subject:
+	Account Name:		Administrator
+
+New Account:
+	Account Name:		betti_user
+	
+	
+Log Name:
+Security
+Logged:
+29/11/2026 23:47:36
+Task Category:
+User Account Management
+Keywords:
+Audit Success
+Source:
+ElfOS-Security-Auditing
+Event ID:
+4720
+Level:
+Information
+Computer:
+MCSKIDY-PC
+</code></pre>
+</div>
+<p>This time, the built-in <code>Administrator</code> account created <code>betti_user</code>. I check the last entry to see who created <code>buzz</code>.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">A user account was created.
+
+Subject:
+	Account Name:		vihari
+
+New Account:
+	Account Name:		buzz
+	
+Log Name:
+Security
+Logged:
+30/11/2026 10:05:22
+Task Category:
+User Account Management
+Keywords:
+Audit Success
+Source:
+ElfOS-Security-Auditing
+Event ID:
+4720
+Level:
+Information
+Computer:
+MCSKIDY-PC</code></pre>
+</div>
+<p>So <code>vihari</code> created both <code>holly</code> and <code>buzz</code>. Why did someone use the built-in <code>Administrator</code> account to create <code>betti_user</code>?</p>
+<h2 id="3-review-successful-sign-ins">3. Review successful sign-ins <a href="#3-review-successful-sign-ins" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>I change the filter to event ID <code>4624</code> and get 12 results.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">1. Audit Success	01/12/2026 08:00:12	4624	Logon
+2. Audit Success	01/12/2026 03:12:47	4624	Logon
+3. Audit Success	01/12/2026 02:00:03	4624	Logon
+4. Audit Success	30/11/2026 22:15:31	4624	Logon
+5. Audit Success	30/11/2026 09:58:40	4624	Logon
+6. Audit Success	30/11/2026 08:47:15	4624	Logon
+7. Audit Success	30/11/2026 08:30:02	4624	Logon
+8. Audit Success	30/11/2026 02:00:04	4624	Logon
+9. Audit Success	29/11/2026 23:52:10	4624	Logon
+10. Audit Success	29/11/2026 23:41:09	4624	Logon
+11. Audit Success	29/11/2026 02:00:02	4624	Logon
+12. Audit Success	28/11/2026 02:00:05	4624	Logon</code></pre>
+</div>
+<p>I open the most recent entry.</p>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">An account was successfully logged on.
+
+Logon Information:
+	Logon Type:		2 (Local)
+
+New Logon:
+	Account Name:		McSkidy_Admin</code></pre>
+</div>
+<p>Three details help me read this event.</p>
+<ul>
+<li><strong>An account was successfully logged on</strong> confirms that the sign-in succeeded.</li>
+<li><strong>Logon Type</strong> is <code>2</code>, which means this was an interactive sign-in at the local console.</li>
+<li><strong>Account Name</strong> under <strong>New Logon</strong> shows that <code>McSkidy_Admin</code> signed in.</li>
+</ul>
+<p>That’s my current session. It started at 08:00:12 on 1 December 2026.</p>
+<h3 id="common-windows-logon-types">Common Windows logon types <a href="#common-windows-logon-types" class="heading-anchor" title="Direct link to this section">#</a></h3>
+<p>The logon type helps me tell a remote session from a local sign-in or a background task.</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Type</th><th>Name</th><th>Example</th></tr></thead>
+        <tbody><tr><td>2</td><td>Interactive</td><td>A user signs in at the computer or a virtual machine’s console.</td></tr>
+<tr><td>3</td><td>Network</td><td>A user accesses a shared folder or printer over the network.</td></tr>
+<tr><td>4</td><td>Batch</td><td>A scheduled task runs in the background.</td></tr>
+<tr><td>5</td><td>Service</td><td>A Windows service starts under a service account.</td></tr>
+<tr><td>7</td><td>Unlock</td><td>A user unlocks a workstation.</td></tr>
+<tr><td>10</td><td>RemoteInteractive</td><td>A user signs in through Remote Desktop.</td></tr></tbody>
+    </table>
+</div>
+<h2 id="4-compare-the-logs-with-the-notice-board">4. Compare the logs with the Notice Board <a href="#4-compare-the-logs-with-the-notice-board" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>Everyone left Wareville at <strong>18:00 on 30 November</strong>. Earlier that day, at 10:05:22, <code>vihari</code> created <code>buzz</code>. Was someone really starting a new job just before the holidays? I open the <strong>Notice Board</strong> to check.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACQBgCdASogAB4APsVQnkynpKKiN+gA8BiJbACdMoMsqcAQ1tCpDeUyQMQtAtRprcIXkdQ7EJdIKq2p77zAAP6tQgDtZSFOQP6gw0ojqv720Bmehb1ftP1L+GZqsuO+DyQznwRF8uX83HdsveBwhR5jg4Um0oitOCBg4akzdEf1RA2TN7I6WMGrTfpqjjP/x/FtzWpNBAPF4bOg898hsFS+IafYLXP4afutleY7ejqpgbVI1PpRpOSeNSTVBmPVk9q9HzJBV3tccxdHIiUUxwsGpBLupkXIYX+DToxaE/ucx+rG9O/OG9/wakkoS13AfP4Wb+TkTIRecOxXgNB1bVJ8WsYN8GGe09noAA=="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22965%22%20height=%22913%22/%3E"><img src="images/2164938a8fdc63a4c6089ed83a13cb1685d3f637b84deef49d2ff66acb89cc7e.png" alt="Notice Board welcoming Buzz and explaining the backup schedule, emergency account and Holly’s leave" class="writeup-img" width="965" height="913" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-0ff6006cbdf5d0f711bf82aa4c9a4d6c-480.webp 480w, ../optimized/preview-0ff6006cbdf5d0f711bf82aa4c9a4d6c-965.webp 965w"></picture>
+    <figcaption class="writeup-caption">Notice Board welcoming Buzz and explaining the backup schedule, emergency account and Holly’s leave</figcaption>
+</figure>
+</p>
+<p>The first note welcomes <strong>Buzz</strong>, the new intern. Another says <strong>Holly</strong> is away until 2 January. IT runs backups every night at 02:00, which explains the regular <code>svc_backup</code> sign-ins.</p>
+<p>Then I spot a note from Vihari. The built-in <strong>Administrator</strong> account is for <strong>emergencies only</strong>.</p>
+<p>I put the three account creation events and the 12 successful sign-ins in chronological order.</p>
+
+<div class="table-responsive">
+    <table>
+        <thead><tr><th>Date and time</th><th>Account</th><th>What happened</th></tr></thead>
+        <tbody><tr><td>18/11/2026 11:20:14</td><td><code>holly</code></td><td><code>vihari</code> created Holly’s account.</td></tr>
+<tr><td>28/11/2026 02:00:05</td><td><code>svc_backup</code></td><td>The sign-in matches the nightly backup schedule.</td></tr>
+<tr><td>29/11/2026 02:00:02</td><td><code>svc_backup</code></td><td>The backup account signed in on schedule.</td></tr>
+<tr><td>29/11/2026 23:41:09</td><td><code>Administrator</code></td><td>Someone signed in remotely with the emergency account (type 10).</td></tr>
+<tr><td>29/11/2026 23:47:36</td><td><code>betti_user</code></td><td><code>Administrator</code> created this account.</td></tr>
+<tr><td>29/11/2026 23:52:10</td><td><code>betti_user</code></td><td>The account’s first recorded sign-in was remote.</td></tr>
+<tr><td>30/11/2026 02:00:04</td><td><code>svc_backup</code></td><td>The backup account signed in on schedule.</td></tr>
+<tr><td>30/11/2026 08:30:02</td><td><code>holly</code></td><td>This is Holly’s first recorded sign-in.</td></tr>
+<tr><td>30/11/2026 08:47:15</td><td><code>McSkidy_Admin</code></td><td>McSkidy signed in.</td></tr>
+<tr><td>30/11/2026 09:58:40</td><td><code>vihari</code></td><td>Vihari signed in.</td></tr>
+<tr><td>30/11/2026 10:05:22</td><td><code>buzz</code></td><td><code>vihari</code> created the new intern’s account.</td></tr>
+<tr><td>30/11/2026 22:15:31</td><td><code>vihari</code></td><td>Someone signed in remotely as Vihari after everyone had left.</td></tr>
+<tr><td>01/12/2026 02:00:03</td><td><code>svc_backup</code></td><td>The backup account signed in on schedule.</td></tr>
+<tr><td>01/12/2026 03:12:47</td><td><code>betti_user</code></td><td>Someone signed in again with this account.</td></tr>
+<tr><td>01/12/2026 08:00:12</td><td><code>McSkidy_Admin</code></td><td>My current session began.</td></tr></tbody>
+    </table>
+</div>
+<p>The three entries late on <strong>29 November</strong> stand out. Someone signed in remotely as <code>Administrator</code>. Six minutes later, that account created <code>betti_user</code>. Less than five minutes after that, <code>betti_user</code> signed in remotely.</p>
+<p>That makes <code>betti_user</code> my main suspect. I still need to explain why Vihari signed in after everyone left, so I open <strong>Mail</strong>.</p>
+<h2 id="5-read-mcskidys-mail">5. Read McSkidy’s mail <a href="#5-read-mcskidys-mail" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>There are six emails in the inbox.</p>
+<h3 id="1-your-secret-santa-match-is">1. Your Secret Santa match is... <a href="#1-your-secret-santa-match-is" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## Your Secret Santa match is...
+
+From:
+
+TBFC Secret Santa &lt;santa@tbfc.example&gt;
+
+To:
+
+McSkidy &lt;mcskidy@tbfc.example&gt;
+
+Date:
+
+25 Nov, 10:00
+
+Ho ho ho!
+
+Your Secret Santa match is... Buzz! He&#39;s new, so go easy. Remember: £10 limit, and absolutely no singing fish.
+
+The Secret Santa Elf</code></pre>
+</div>
+<p>McSkidy’s Secret Santa match is Buzz. The email mentions that he’s new, which fits the welcome note on the Notice Board.</p>
+<h3 id="2-reminder-town-hall-closed-2426-dec">2. Reminder: Town Hall closed 24–26 Dec <a href="#2-reminder-town-hall-closed-2426-dec" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## Reminder: Town Hall closed 24–26 Dec
+
+From:
+
+Wareville Town Hall &lt;townhall@wareville.example&gt;
+
+To:
+
+All Residents &lt;residents@wareville.example&gt;
+
+Date:
+
+28 Nov, 09:30
+
+Dear residents,
+
+Wareville Town Hall will be closed from 24 to 26 December. Bin collections will resume on 27 December. Please do not leave wrapping paper on the Town Hall steps again.
+
+Wareville Town Hall</code></pre>
+</div>
+<h3 id="3-christmas-party-venue-change">3. Christmas Party: Venue Change <a href="#3-christmas-party-venue-change" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## Christmas Party: Venue Change
+
+From:
+
+TBFC Events &lt;events@tbfc.example&gt;
+
+To:
+
+All Staff &lt;staff@tbfc.example&gt;
+
+Date:
+
+29 Nov, 11:05
+
+Hi everyone,
+
+Due to a small incident involving the office fairy lights, this year&#39;s party has moved to Wareville Town Hall. Same time, 7pm. Fancy dress optional, festive jumpers mandatory.
+
+TBFC Events</code></pre>
+</div>
+<p>The party announcement matches the note on the board. Neither message explains the remote sign-ins.</p>
+<h3 id="4-mcskidy-december-is-on-us-claim-your-paid-holiday-before-midnight">4. McSkidy, December is on us. Claim your paid holiday before midnight <a href="#4-mcskidy-december-is-on-us-claim-your-paid-holiday-before-midnight" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## McSkidy, December is on us. Claim your paid holiday before midnight
+
+From:
+
+TBFC People &amp; Culture &lt;rewards@tbfc-holidays.example&gt;
+
+Reply-To:
+
+noreply@tbfc-holiday-rewards.example
+
+To:
+
+McSkidy &lt;mcskidy@tbfc.example&gt;
+
+Date:
+
+30 Nov, 07:58
+
+Hi McSkidy,
+
+What a year it&#39;s been in Security Operations! Santa told us how much you put into the Wareville security overhaul, and we noticed every one of those late nights.
+
+So we&#39;re doing something we&#39;ve never done before.
+
+All of December is yours: fully paid, fully covered, no work, no catch.
+
+As part of our Season of Thanks initiative, every eligible employee in Wareville will get:
+
+- A fully paid holiday to the destination of your choice (we know you&#39;ve had your eye on HopSec Island)
+- Your full December salary paid as normal, plus a festive bonus
+- Total disconnection. Out-of-office is switched on automatically, so you won&#39;t need to check in, log on or think about work until 2 January.
+
+Places are limited and given out on a first-come, first-served basis. To lock in your holiday, confirm your details using your usual work login before 23:59 tonight:
+
+ https://tbfc-holiday-rewards.example/claim-december?user=mcskidy
+ 
+ If you don&#39;t claim by the deadline, your place goes to a colleague on the waiting list, and we&#39;d hate for you to miss out after everything you&#39;ve done this year.
+
+Please keep this offer to yourself until you&#39;ve claimed. We want to surprise the rest of the team!
+
+Warmest wishes for the season, The TBFC People &amp; Culture Team The Best Festival Company · Wareville
+
+This is an automated message. Please don&#39;t reply. If the link doesn&#39;t work, copy and paste it into your browser. Ale Enforcement staff are also eligible.</code></pre>
+</div>
+<p>Here’s the phishing email that emptied Wareville. It asks McSkidy to sign in with her usual work credentials before midnight and to keep the offer to herself.</p>
+<p>I compare the sender’s address with the reply address and the link.</p>
+<ul>
+<li><strong>Sender</strong> — <code>rewards@tbfc-holidays.example</code></li>
+<li><strong>Reply-To</strong> — <code>noreply@tbfc-holiday-rewards.example</code></li>
+<li><strong>Claim link</strong> — <code>https://tbfc-holiday-rewards.example/claim-december?user=mcskidy</code></li>
+</ul>
+<p>The sender uses <code>tbfc-holidays.example</code>, while the reply address and claim link use <code>tbfc-holiday-rewards.example</code>. The other internal TBFC messages use <code>tbfc.example</code>.</p>
+<h3 id="5-automatic-reply-town-records-request">5. Automatic reply: Town records request <a href="#5-automatic-reply-town-records-request" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## Automatic reply: Town records request
+
+From:
+
+Holly &lt;holly@tbfc.example&gt;
+
+To:
+
+McSkidy &lt;mcskidy@tbfc.example&gt;
+
+Date:
+
+30 Nov, 14:10
+
+Hi,
+
+I&#39;m out of the office until 2 January with no access to my emails or computer. For anything urgent, please contact Town Hall reception after the holidays.
+
+Merry Christmas! Holly, Town Records</code></pre>
+</div>
+<p>Holly’s automatic reply confirms that she’s away until 2 January. Her only recorded sign-in was on the morning of 30 November, before she left.</p>
+<h3 id="6-employee-of-the-month-vihari">6. Employee of the Month: Vihari! <a href="#6-employee-of-the-month-vihari" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">## Employee of the Month: Vihari!
+
+From:
+
+TBFC HR &lt;hr@tbfc.example&gt;
+
+To:
+
+All Staff &lt;staff@tbfc.example&gt;
+
+Date:
+
+30 Nov, 15:42
+
+Hi all,
+
+We&#39;re delighted to announce that this month&#39;s Employee of the Month is Vihari, our IT Lead!
+
+From onboarding new starters to keeping every machine in Wareville patched and running, Vihari has gone above and beyond all year. And she&#39;s not stopping for the holidays: Vihari will be logging in remotely over the holidays to keep an eye on our systems, so the rest of us can switch off.
+
+Please join us in saying a huge thank you. Mince pies are on HR!
+
+TBFC HR</code></pre>
+</div>
+<p>That explains the remote sign-in at 22:15 on 30 November. Vihari is the IT Lead, and HR says she’ll be checking the systems remotely over the holidays.</p>
+<h2 id="6-check-the-recycle-bin">6. Check the Recycle Bin <a href="#6-check-the-recycle-bin" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>I open the <strong>Recycle Bin</strong> and find three files.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBACdASogABAAPt1apkyopSOiMAgBEBuJYwCw7CdhCdyiwBpHKAZMUPAA/ty8sSkuA60+UsRIx5Z009FmEnnKs5LWDwnk8Rnlex2i+Rbo4sOFIhlH7+tJPD/hJsg9wHRE4vADAXkOoAAA"><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22962%22%20height=%22482%22/%3E"><img src="images/5035b2371ed5401b346067fdd3d4695e4f2fbb28977855b760d4d60279849eb6.png" alt="The Recycle Bin showing three deleted text files and their original locations" class="writeup-img" width="962" height="482" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-fc926fcb0a9a1f7543f4f27a658a8bd0-480.webp 480w, ../optimized/preview-fc926fcb0a9a1f7543f4f27a658a8bd0-962.webp 962w"></picture>
+    <figcaption class="writeup-caption">The Recycle Bin showing three deleted text files and their original locations</figcaption>
+</figure>
+</p>
+<h3 id="1-todotxt">1. <code>todo.txt</code> <a href="#1-todotxt" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">Admin password is STILL the default. Change it after the holidays!</code></pre>
+</div>
+<p>This note came from Buzz’s desktop. It suggests that the built-in administrator account still had its default password. That could explain how the intruder gained access, though the logs don’t show which password was used.</p>
+<h3 id="2-old_party_playlisttxt">2. <code>old_party_playlist.txt</code> <a href="#2-old_party_playlisttxt" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">TBFC PARTY PLAYLIST (2025) — DO NOT PLAY AGAIN
+
+1. Sleigh Bells in the Server Room
+2. All I Want for Christmas Is a Patch
+3. Rockin&#39; Around the Firewall
+4. The Singing Fish Medley (banned)
+5. Last Christmas (I Gave You My Password)</code></pre>
+</div>
+<h3 id="3-secret_santa_ideastxt">3. <code>secret_santa_ideas.txt</code> <a href="#3-secret_santa_ideastxt" class="heading-anchor" title="Direct link to this section">#</a></h3>
+
+<div class="code-block-wrapper">
+    <div class="code-block-header">
+        <div class="code-header-left">
+            <div class="code-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+            </div>
+            <span class="code-lang-badge">TXT</span>
+        </div>
+        <button class="copy-code-btn" type="button" title="Copy code">
+            <i class="fa-regular fa-copy"></i> COPY
+        </button>
+    </div>
+    <pre><code class="language-txt">Secret Santa for Buzz (£10!!)
+
+- mug that says WORLD&#39;S OKAYEST INTERN
+- cable ties (he&#39;ll need them)
+- NOT a singing fish</code></pre>
+</div>
+<p>The gift ideas match the Secret Santa email, right down to the £10 limit and the ban on singing fish.</p>
+<p><strong>Q5. Who is the Employee of the Month?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> Vihari </button></p>
+<p><strong>Q6. Who is the new intern?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> Buzz </button></p>
+<h2 id="7-disable-the-imposters-account">7. Disable the imposter’s account <a href="#7-disable-the-imposters-account" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p>The Notice Board and the emails explain the activity on the other accounts. That leaves <strong><code>betti_user</code></strong>. The emergency account created it late at night, it has administrator privileges, and someone used it to sign in again at 03:12 on 1 December.</p>
+<p>I go back to <strong>Local Users and Groups</strong>, select <strong>Users</strong> and double-click <strong><code>betti_user</code></strong>. On the <strong>General</strong> tab, I tick <strong>Account is disabled</strong> and click <strong>OK</strong>.</p>
+<p>
+<figure class="writeup-figure">
+    <picture data-nearby data-blur="data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBgCdASogAB4APs1SokynpKMiN/qoAPAZiWMApbGrwdq/3L8XQ4M/+x69y091IF26texGI/jWsRSp+jwA/uzCRPrvn/FMspC/3WOVoopCYjUzBW6RW7OYfiYtT54Qtmint2xFpDezd/HFqOIvmdQDWgKESuGPomWYyJ9QrNEU8LcR2EpcZYT+lD2JFHtMpo2A7KtlMtFLknP5Wq7jr2AAxZ3QxFb1hbHcRnsM/uZ1wIiie0Sdqo4JHZX866nriAA="><source media="(scripting: enabled)" srcset="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22967%22%20height=%22901%22/%3E"><img src="images/382570117c1be8aa71ddbf608d6d2e718e327be1ce55fd1262c5270ac7721d99.png" alt="ElfOS confirming that betti_user is disabled and displaying the flag" class="writeup-img" width="967" height="901" loading="lazy" data-responsive sizes="auto, (max-width: 1024px) 100vw, 960px" srcset="../optimized/preview-bf5be9d7b127d3992aebdf4805ba872b-480.webp 480w, ../optimized/preview-bf5be9d7b127d3992aebdf4805ba872b-967.webp 967w"></picture>
+    <figcaption class="writeup-caption">ElfOS confirming that betti_user is disabled and displaying the flag</figcaption>
+</figure>
+</p>
+<p>ElfOS confirms that the account is disabled and displays the flag.</p>
+<p><strong>Q7. What is the flag you receive after disabling the imposter’s account?</strong><br><strong>Answer</strong> — <button type="button" class="flag-chip" aria-label="Reveal hidden text" aria-expanded="false"> THM{b3tt1_d4ngs_l0ck3d_0ut} </button></p>
+<p>That’s Day 1 complete. The clue that made the difference was Vihari’s note about the emergency account. It gave me a reason to look back at what happened <strong>before</strong> everyone left Wareville.</p>
+<h2 id="end-of-writeup">End of writeup <a href="#end-of-writeup" class="heading-anchor" title="Direct link to this section">#</a></h2>
+<p><strong>Thanks for reading.</strong></p>
+
+        </article>
+
+        <!-- Right Sticky TOC -->
+        <aside class="writeup-toc-aside">
+            <div class="toc-card">
+                <div class="toc-header">
+                    <span class="toc-title"><i class="fa-solid fa-bars-staggered"></i> Contents</span>
+                    <button class="toc-toggle-all-btn" id="tocToggleAll" title="Collapse / Expand all sub-sections" type="button">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </button>
+                </div>
+                <ul class="toc-nav-list">
+                    
+            <li class="toc-item depth-2 " data-toc-id="introduction" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#introduction" class="toc-link  depth-2" title="Introduction" data-depth="2">
+                        
+                        <span class="toc-text">Introduction</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="the-story-so-far" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#the-story-so-far" class="toc-link  depth-2" title="The story so far" data-depth="2">
+                        
+                        <span class="toc-text">The story so far</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="operating-systems" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#operating-systems" class="toc-link  depth-2" title="Operating systems" data-depth="2">
+                        
+                        <span class="toc-text">Operating systems</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 has-children expanded" data-toc-id="user-accounts" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#user-accounts" class="toc-link  depth-2" title="User accounts" data-depth="2">
+                        
+                        <span class="toc-text">User accounts</span>
+                    </a>
+                    
+                    <button class="toc-toggle-btn" aria-label="Toggle section" type="button">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+            
+                
+                <ul class="toc-sub-list depth-2">
+                    
+            <li class="toc-item depth-3 " data-toc-id="standard-users-and-administrators" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#standard-users-and-administrators" class="toc-link toc-sub-link depth-3" title="Standard users and administrators" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">Standard users and administrators</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="user-groups" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#user-groups" class="toc-link toc-sub-link depth-3" title="User groups" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">User groups</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="built-in-accounts" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#built-in-accounts" class="toc-link toc-sub-link depth-3" title="Built-in accounts" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">Built-in accounts</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+                </ul>
+            
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="windows-event-viewer" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#windows-event-viewer" class="toc-link  depth-2" title="Windows Event Viewer" data-depth="2">
+                        
+                        <span class="toc-text">Windows Event Viewer</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="1-check-the-local-accounts-and-groups" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#1-check-the-local-accounts-and-groups" class="toc-link  depth-2" title="1. Check the local accounts and groups" data-depth="2">
+                        
+                        <span class="toc-text">1. Check the local accounts and groups</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="2-find-out-who-created-each-account" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#2-find-out-who-created-each-account" class="toc-link  depth-2" title="2. Find out who created each account" data-depth="2">
+                        
+                        <span class="toc-text">2. Find out who created each account</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 has-children expanded" data-toc-id="3-review-successful-sign-ins" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#3-review-successful-sign-ins" class="toc-link  depth-2" title="3. Review successful sign-ins" data-depth="2">
+                        
+                        <span class="toc-text">3. Review successful sign-ins</span>
+                    </a>
+                    
+                    <button class="toc-toggle-btn" aria-label="Toggle section" type="button">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+            
+                
+                <ul class="toc-sub-list depth-2">
+                    
+            <li class="toc-item depth-3 " data-toc-id="common-windows-logon-types" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#common-windows-logon-types" class="toc-link toc-sub-link depth-3" title="Common Windows logon types" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">Common Windows logon types</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+                </ul>
+            
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="4-compare-the-logs-with-the-notice-board" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#4-compare-the-logs-with-the-notice-board" class="toc-link  depth-2" title="4. Compare the logs with the Notice Board" data-depth="2">
+                        
+                        <span class="toc-text">4. Compare the logs with the Notice Board</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 has-children expanded" data-toc-id="5-read-mcskidys-mail" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#5-read-mcskidys-mail" class="toc-link  depth-2" title="5. Read McSkidy’s mail" data-depth="2">
+                        
+                        <span class="toc-text">5. Read McSkidy’s mail</span>
+                    </a>
+                    
+                    <button class="toc-toggle-btn" aria-label="Toggle section" type="button">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+            
+                
+                <ul class="toc-sub-list depth-2">
+                    
+            <li class="toc-item depth-3 " data-toc-id="1-your-secret-santa-match-is" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#1-your-secret-santa-match-is" class="toc-link toc-sub-link depth-3" title="1. Your Secret Santa match is..." data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">1. Your Secret Santa match is...</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="2-reminder-town-hall-closed-2426-dec" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#2-reminder-town-hall-closed-2426-dec" class="toc-link toc-sub-link depth-3" title="2. Reminder: Town Hall closed 24–26 Dec" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">2. Reminder: Town Hall closed 24–26 Dec</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="3-christmas-party-venue-change" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#3-christmas-party-venue-change" class="toc-link toc-sub-link depth-3" title="3. Christmas Party: Venue Change" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">3. Christmas Party: Venue Change</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="4-mcskidy-december-is-on-us-claim-your-paid-holiday-before-midnight" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#4-mcskidy-december-is-on-us-claim-your-paid-holiday-before-midnight" class="toc-link toc-sub-link depth-3" title="4. McSkidy, December is on us. Claim your paid holiday before midnight" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">4. McSkidy, December is on us. Claim your paid holiday before midnight</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="5-automatic-reply-town-records-request" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#5-automatic-reply-town-records-request" class="toc-link toc-sub-link depth-3" title="5. Automatic reply: Town records request" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">5. Automatic reply: Town records request</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="6-employee-of-the-month-vihari" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#6-employee-of-the-month-vihari" class="toc-link toc-sub-link depth-3" title="6. Employee of the Month: Vihari!" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">6. Employee of the Month: Vihari!</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+                </ul>
+            
+            </li>
+
+            <li class="toc-item depth-2 has-children expanded" data-toc-id="6-check-the-recycle-bin" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#6-check-the-recycle-bin" class="toc-link  depth-2" title="6. Check the Recycle Bin" data-depth="2">
+                        
+                        <span class="toc-text">6. Check the Recycle Bin</span>
+                    </a>
+                    
+                    <button class="toc-toggle-btn" aria-label="Toggle section" type="button">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+            
+                
+                <ul class="toc-sub-list depth-2">
+                    
+            <li class="toc-item depth-3 " data-toc-id="1-todotxt" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#1-todotxt" class="toc-link toc-sub-link depth-3" title="1. todo.txt" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">1. todo.txt</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="2-old_party_playlisttxt" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#2-old_party_playlisttxt" class="toc-link toc-sub-link depth-3" title="2. old_party_playlist.txt" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">2. old_party_playlist.txt</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-3 " data-toc-id="3-secret_santa_ideastxt" data-depth="3">
+                
+                <div class="toc-item-header">
+                    <a href="#3-secret_santa_ideastxt" class="toc-link toc-sub-link depth-3" title="3. secret_santa_ideas.txt" data-depth="3">
+                        <span class="toc-bullet depth-3"><span class="toc-bullet-pip"></span></span>
+                        <span class="toc-text">3. secret_santa_ideas.txt</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+                </ul>
+            
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="7-disable-the-imposters-account" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#7-disable-the-imposters-account" class="toc-link  depth-2" title="7. Disable the imposter’s account" data-depth="2">
+                        
+                        <span class="toc-text">7. Disable the imposter’s account</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+
+            <li class="toc-item depth-2 " data-toc-id="end-of-writeup" data-depth="2">
+                
+                <div class="toc-item-header">
+                    <a href="#end-of-writeup" class="toc-link  depth-2" title="End of writeup" data-depth="2">
+                        
+                        <span class="toc-text">End of writeup</span>
+                    </a>
+                    
+                </div>
+            
+                
+            </li>
+                </ul>
+                <div class="toc-actions">
+                    <button id="tocBackToTop" class="toc-action-btn" title="Scroll to top">
+                        <i class="fa-solid fa-arrow-up"></i> Top
+                    </button>
+                    <button id="tocCopyLink" class="toc-action-btn" title="Copy writeup URL">
+                        <i class="fa-solid fa-link"></i> Share
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Blank Minimalist Footer -->
+    <footer class="writeup-footer-blank"><!--studio-privacy--><button type="button" class="site-privacy-link" aria-haspopup="dialog" aria-controls="site-privacy">Privacy &amp; Analytics</button><dialog id="site-privacy" aria-labelledby="site-privacy-heading"><form method="dialog"><h2 id="site-privacy-heading">Privacy &amp; Analytics</h2><button type="submit" aria-label="Close privacy notice" autofocus>×</button></form><p>We use <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> to measure traffic and loading speed without tracking cookies.</p><a href="https://0x00knull.github.io/index.html#contact">Contact the site owner</a></dialog><script>(()=>{const box=document.getElementById("site-privacy");box.previousElementSibling.onclick=()=>box.showModal();box.lastElementChild.onclick=()=>box.close();box.addEventListener("click",e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}})})();</script><!--/studio-privacy--></footer>
+
+    <!-- Site Core Scripts -->
+    <script src="../js/main.js?v=33c08873ccb7"></script>
+
+    <!-- Prism Syntax Highlighting Scripts -->
+    <!-- Writeup Engine Client Script -->
+    <script src="../js/writeup.js?v=a26a9dae93a7"></script>
+<!--nearby--><script>(()=>{const pictures=document.querySelectorAll("picture[data-nearby]");for(const picture of pictures){if(!picture.dataset.blur)continue;const img=picture.querySelector("img");img.style.aspectRatio=img.getAttribute("width")+" / "+img.getAttribute("height")}function sizeForDisplay(img){const width=Math.ceil(img.getBoundingClientRect().width);if(width&&img.sizes!==width+"px")img.sizes=width+"px"}const resize="ResizeObserver"in window?new ResizeObserver(entries=>entries.forEach(entry=>sizeForDisplay(entry.target))):null;function showPreview(el,img){const started=performance.now();el.style.setProperty("--loading-preview",'url("'+el.dataset.blur+'")');el.dataset.loading="waiting";function finish(){delete el.dataset.loading;el.style.removeProperty("--loading-preview")}function detach(){img.removeEventListener("load",loaded);img.removeEventListener("error",failed)}async function loaded(){if(!img.complete||!img.naturalWidth||img.currentSrc.startsWith("data:"))return;const src=img.currentSrc;try{await img.decode()}catch{}if(img.currentSrc!==src||!img.complete)return;detach();if(performance.now()-started<120||matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return}el.dataset.loading="ready";setTimeout(finish,350)}function failed(){detach();finish()}img.addEventListener("load",loaded);img.addEventListener("error",failed)}function reveal(el){const source=el.querySelector("source");if(!source)return;const img=el.querySelector("img");if(el.dataset.blur&&matchMedia(source.media).matches)showPreview(el,img);if(img.sizes.startsWith("auto")&&resize){sizeForDisplay(img);resize.observe(img)}img.loading="eager";source.remove()}document.addEventListener("error",event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.hasAttribute("data-responsive")||!img.hasAttribute("srcset"))return;if(img.currentSrc===img.src)return;img.removeAttribute("srcset");event.stopPropagation()},true);if(!("IntersectionObserver"in window))return pictures.forEach(reveal);const slow=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||"");const observer=new IntersectionObserver(entries=>{for(const{target,isIntersecting}of entries){if(!isIntersecting)continue;observer.unobserve(target);reveal(target.parentElement)}},{rootMargin:slow?"140px 0px":"340px 0px"});pictures.forEach(picture=>observer.observe(picture.querySelector("img")));addEventListener("beforeprint",()=>pictures.forEach(reveal),{once:true})})();
+</script><!--/nearby-->
+<!--studio-web-analytics--><script>(function beacon(origin,token) {
+    if (location.origin !== origin || window.top !== window.self) return;
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.dataset.cfBeacon = JSON.stringify({token});
+    document.head.append(script);
+})("https://0x00knull.github.io","5a35686a1005466ab596d27866e07813");</script><!--/studio-web-analytics--><!--studio-activity--><script>(function collect(origin,workerURL) {
+    if (location.origin!==origin || window.top!==window.self || navigator.globalPrivacyControl ||
+        navigator.doNotTrack==='1' || window.doNotTrack==='1') return;
+    const page=location.pathname==='/index.html'?'/':location.pathname;
+    const article=/^\/writeups\/[\w-]{1,160}\.html$/;
+    function send(kind,path) {
+        fetch(workerURL+'/events',{
+            method:'POST',body:JSON.stringify({kind,page:path}),keepalive:true,
+            credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
+        }).catch(()=>{});
+    }
+    if (!article.test(page) && !['/','/htb.html','/thm.html','/projects.html','/writeups.html'].includes(page)) return;
+    function start() {
+        if (document.visibilityState!=='visible') return;
+        document.removeEventListener('visibilitychange',start);
+        send('view',page);
+        function link(event) {
+            if (!event.isTrusted || event.defaultPrevented || event.button>1) return;
+            const anchor=event.target.closest?.('a[href]');
+            if (!anchor) return;
+            const url=new URL(anchor.href,location.href);
+            if (url.origin===origin && article.test(url.pathname) && url.pathname!==page) send('click',url.pathname);
+        }
+        document.addEventListener('click',link);
+        document.addEventListener('auxclick',link);
+        const content=article.test(page) && document.querySelector('article.writeup-article');
+        if (!content || !window.IntersectionObserver) return;
+        const last=content.lastElementChild;
+        if (!last) return;
+        let moved=false;
+        const observer=new IntersectionObserver(entries=>{
+            if (!moved || document.visibilityState!=='visible' || !entries.some(e=>e.isIntersecting)) return;
+            observer.disconnect();
+            send('end',page);
+        });
+        window.addEventListener('scroll',()=>{ moved=true; observer.observe(last); },{passive:true,once:true});
+    }
+    document.addEventListener('visibilitychange',start);
+    start();
+})("https://0x00knull.github.io","https://proud-grass-f88b.rootshadowcypher.workers.dev");</script><!--/studio-activity--></body>
+
+</html>
