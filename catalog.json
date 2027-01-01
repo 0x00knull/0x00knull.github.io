@@ -85,7 +85,53 @@
           "id": "machine",
           "name": "Rooms",
           "layout": "cards",
-          "tags": [],
+          "tags": [
+            {
+              "name": "Network",
+              "color": "#85cdeb",
+              "aliases": []
+            },
+            {
+              "name": "Web",
+              "color": "#f472b6",
+              "aliases": []
+            },
+            {
+              "name": "Pivoting",
+              "color": "#5eead4",
+              "aliases": []
+            },
+            {
+              "name": "RCE",
+              "color": "#ff858b",
+              "aliases": []
+            },
+            {
+              "name": "Adaptix C2",
+              "color": "#c4a1ff",
+              "aliases": []
+            },
+            {
+              "name": "Persistence",
+              "color": "#f5d16c",
+              "aliases": []
+            },
+            {
+              "name": "Command Injection",
+              "color": "#ffab70",
+              "aliases": []
+            },
+            {
+              "name": "Privilege Escalation",
+              "color": "#a3b6ff",
+              "aliases": []
+            },
+            {
+              "name": "Linux",
+              "color": "#85cdeb",
+              "aliases": []
+            }
+          ],
           "difficulties": [
             "Easy",
             "Medium",
@@ -100,8 +146,14 @@
               "os": "Network",
               "difficulty": "Easy",
               "tags": [
-                "Basics",
-                "Tools"
+                "Network",
+                "Web",
+                "Pivoting",
+                "RCE",
+                "Adaptix C2",
+                "Persistence",
+                "Command Injection",
+                "Privilege Escalation"
               ],
               "image": "Assets/machines/Wreath.png"
             },
@@ -148,6 +200,11 @@
                 {
                   "name": "Blue Team",
                   "color": "#002feb",
+                  "aliases": []
+                },
+                {
+                  "name": "Password attacks",
+                  "color": "#3c0580",
                   "aliases": []
                 }
               ],
